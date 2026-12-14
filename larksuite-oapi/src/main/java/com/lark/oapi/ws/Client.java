@@ -320,29 +320,16 @@ public class Client {
     }
 
     private String getConnUrl() throws Exception {
-        Request.Builder requestBuilder = new Request.Builder();
+        BootstrapPreparedRequest preparedRequest = prepareBootstrapRequest();
+        String body = Jsons.DEFAULT.toJson(preparedRequest.body);
+        Request.Builder requestBuilder = new Request.Builder()
+                .url(preparedRequest.reqUrl);
         applyHeaders(requestBuilder);
-        String body;
-        if (tenantAccessTokenProvider != null) {
-            String token;
-            try {
-                token = tenantAccessTokenProvider.retrieveToken();
-            } catch (Exception e) {
-                throw new ClientException(400, "failed to retrieve tenant access token", e);
-            }
-            if (Strings.isEmpty(token)) {
-                throw new ClientException(400, "tenant access token is empty");
-            }
-            requestBuilder.url(domain + GEN_ENDPOINT_BY_TENANT_ACCESS_TOKEN_URI)
-                    .header("Authorization", "Bearer " + token);
-            body = "{}";
-        } else {
-            BootstrapPreparedRequest preparedRequest = prepareBootstrapRequest();
-            body = Jsons.DEFAULT.toJson(preparedRequest.body);
-            requestBuilder.url(preparedRequest.reqUrl);
-            if (Strings.isNotEmpty(preparedRequest.targetServiceHeader)) {
-                requestBuilder.header(Constants.HEADER_X_TARGET_SERVICE, preparedRequest.targetServiceHeader);
-            }
+        if (Strings.isNotEmpty(preparedRequest.targetServiceHeader)) {
+            requestBuilder.header(Constants.HEADER_X_TARGET_SERVICE, preparedRequest.targetServiceHeader);
+        }
+        if (Strings.isNotEmpty(preparedRequest.authorization)) {
+            requestBuilder.header("Authorization", preparedRequest.authorization);
         }
         Request request = requestBuilder
                 .header("locale", "zh")
@@ -375,6 +362,20 @@ public class Client {
 
     private BootstrapPreparedRequest prepareBootstrapRequest() throws Exception {
         BootstrapRequest body = new BootstrapRequest();
+        if (this.tenantAccessTokenProvider != null) {
+            String token;
+            try {
+                token = this.tenantAccessTokenProvider.retrieveToken();
+            } catch (Exception e) {
+                throw new ClientException(400, "failed to retrieve tenant access token", e);
+            }
+            if (Strings.isEmpty(token)) {
+                throw new ClientException(400, "tenant access token is empty");
+            }
+            return new BootstrapPreparedRequest(body, this.domain + GEN_ENDPOINT_BY_TENANT_ACCESS_TOKEN_URI,
+                    "", "Bearer " + token);
+        }
+
         body.setAppId(this.appId);
         body.setAppSecret("");
         body.setClientAssertion("");
@@ -387,7 +388,7 @@ public class Client {
                         "appSecret and clientAssertionProvider cannot both be empty");
             }
             body.setAppSecret(this.appSecret);
-            return new BootstrapPreparedRequest(body, reqUrl, targetServiceHeader);
+            return new BootstrapPreparedRequest(body, reqUrl, targetServiceHeader, "");
         }
 
         String aud = ClientAssertionUtils.extractAudFromUrl(this.domain);
@@ -410,7 +411,7 @@ public class Client {
                     GEN_ENDPOINT_URI);
             targetServiceHeader = aud;
         }
-        return new BootstrapPreparedRequest(body, reqUrl, targetServiceHeader);
+        return new BootstrapPreparedRequest(body, reqUrl, targetServiceHeader, "");
     }
 
     private String bestEndpointMessage(String responseBody, String fallback) {
@@ -770,11 +771,14 @@ public class Client {
         private final BootstrapRequest body;
         private final String reqUrl;
         private final String targetServiceHeader;
+        private final String authorization;
 
-        private BootstrapPreparedRequest(BootstrapRequest body, String reqUrl, String targetServiceHeader) {
+        private BootstrapPreparedRequest(BootstrapRequest body, String reqUrl, String targetServiceHeader,
+                                         String authorization) {
             this.body = body;
             this.reqUrl = reqUrl;
             this.targetServiceHeader = targetServiceHeader;
+            this.authorization = authorization;
         }
     }
 }
