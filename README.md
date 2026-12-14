@@ -252,6 +252,20 @@ preserve static empty-string behavior, including legacy challenge validation. Wi
 a provider, existing static configuration is unchanged. To roll back, remove provider
 registration and configure static credentials; retain the token validation fix.
 
+## WebSocket authentication with a tenant access token
+
+If your app already obtains a `tenant_access_token`, configure `tenantAccessTokenProvider` on `com.lark.oapi.ws.Client`. AppID is required. You can pass an empty string for AppSecret. Replace `getCurrentTenantAccessToken()` with a method that returns the current token without the `Bearer ` prefix.
+
+```java
+Client client = new Client.Builder(System.getenv("APP_ID"), "")
+    .tenantAccessTokenProvider(() -> getCurrentTenantAccessToken())
+    .eventHandler(eventHandler)
+    .build();
+client.start();
+```
+
+The SDK calls `retrieveToken()` on the initial connection and every reconnect. It sends `Authorization: Bearer <token>` only on `POST /callback/ws/v2/endpoint` with an empty JSON object. This mode ignores AppSecret and cannot be combined with `clientAssertionProvider`.
+
 ## WebSocket connection host and handshake headers
 
 `domain` controls HTTP endpoint discovery. The optional connection host replaces only the WebSocket URL `host[:port]`, preserving scheme, path and query. Default DNS and TLS/SNI follow the resulting hostname; existing custom transport settings still apply. Domains below are placeholders.
