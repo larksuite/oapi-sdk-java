@@ -760,6 +760,20 @@ Provider 必须线程安全且及时返回，建议只读取本地缓存；外�
 空字符串配置的行为，包括原有 challenge 校验。未配置 Provider 时保持已有行为。
 回滚时移除 Provider 注册并配置静态凭证即可，不需要回退此前的 token 校验修复。
 
+## 使用租户访问令牌建立 WebSocket 长连接
+
+如果应用已有获取 `tenant_access_token` 的方式，可以使用 `com.lark.oapi.ws.Client` 的 `tenantAccessTokenProvider`。AppID 必填，AppSecret 可传空字符串。请将示例中的 `getCurrentTenantAccessToken()` 替换为自己的取票方法，返回不带 `Bearer ` 前缀的令牌。
+
+```java
+Client client = new Client.Builder(System.getenv("APP_ID"), "")
+    .tenantAccessTokenProvider(() -> getCurrentTenantAccessToken())
+    .eventHandler(eventHandler)
+    .build();
+client.start();
+```
+
+首次建连和每次重连时，SDK 都会调用 `retrieveToken()`，仅在请求 `POST /callback/ws/v2/endpoint` 时通过 `Authorization: Bearer <token>` 传递令牌，请求体为 `{}`。该模式忽略 AppSecret，不能同时配置 `clientAssertionProvider`。
+
 ## WebSocket 连接 Host 与握手 Header
 
 `domain` 用于 HTTP 获取连接地址。新增的连接 Host 只改写 WebSocket URL 的 `host[:port]`，保留协议、路径和查询参数；默认 DNS、TLS/SNI 跟随最终域名，已有自定义传输配置仍然生效。以下域名仅为占位示例。

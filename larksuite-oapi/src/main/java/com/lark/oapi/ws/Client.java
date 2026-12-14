@@ -54,6 +54,7 @@ public class Client {
     private final String userAgent;
     private final Map<String, String> headers;
     private final ClientAssertionProvider clientAssertionProvider;
+    private final TenantAccessTokenProvider tenantAccessTokenProvider;
     private final OkHttpClient httpClient;
     private final ConnectionConfig connectionConfig;
     private final Cache<String, byte[][]> cache;
@@ -84,6 +85,7 @@ public class Client {
         this.domain = builder.domain != null ? builder.domain : BaseUrlEnum.FeiShu.getUrl();
         this.userAgent = UserAgent.build(builder.source);
         this.clientAssertionProvider = builder.clientAssertionProvider;
+        this.tenantAccessTokenProvider = builder.tenantAccessTokenProvider;
         this.headers = new HashMap<>();
         if (builder.headers != null) {
             this.headers.putAll(builder.headers);
@@ -326,6 +328,9 @@ public class Client {
         if (Strings.isNotEmpty(preparedRequest.targetServiceHeader)) {
             requestBuilder.header(Constants.HEADER_X_TARGET_SERVICE, preparedRequest.targetServiceHeader);
         }
+        if (Strings.isNotEmpty(preparedRequest.authorization)) {
+            requestBuilder.header("Authorization", preparedRequest.authorization);
+        }
         Request request = requestBuilder
                 .header("locale", "zh")
                 .header("User-Agent", resolvedUserAgent())
@@ -357,6 +362,20 @@ public class Client {
 
     private BootstrapPreparedRequest prepareBootstrapRequest() throws Exception {
         BootstrapRequest body = new BootstrapRequest();
+        if (this.tenantAccessTokenProvider != null) {
+            String token;
+            try {
+                token = this.tenantAccessTokenProvider.retrieveToken();
+            } catch (Exception e) {
+                throw new ClientException(400, "failed to retrieve tenant access token", e);
+            }
+            if (Strings.isEmpty(token)) {
+                throw new ClientException(400, "tenant access token is empty");
+            }
+            return new BootstrapPreparedRequest(body, this.domain + GEN_ENDPOINT_BY_TENANT_ACCESS_TOKEN_URI,
+                    "", "Bearer " + token);
+        }
+
         body.setAppId(this.appId);
         body.setAppSecret("");
         body.setClientAssertion("");
@@ -369,7 +388,7 @@ public class Client {
                         "appSecret and clientAssertionProvider cannot both be empty");
             }
             body.setAppSecret(this.appSecret);
-            return new BootstrapPreparedRequest(body, reqUrl, targetServiceHeader);
+            return new BootstrapPreparedRequest(body, reqUrl, targetServiceHeader, "");
         }
 
         String aud = ClientAssertionUtils.extractAudFromUrl(this.domain);
@@ -392,7 +411,7 @@ public class Client {
                     GEN_ENDPOINT_URI);
             targetServiceHeader = aud;
         }
-        return new BootstrapPreparedRequest(body, reqUrl, targetServiceHeader);
+        return new BootstrapPreparedRequest(body, reqUrl, targetServiceHeader, "");
     }
 
     private String bestEndpointMessage(String responseBody, String fallback) {
@@ -644,6 +663,7 @@ public class Client {
         private Runnable onReconnecting;
         private Runnable onReconnected;
         private ClientAssertionProvider clientAssertionProvider;
+        private TenantAccessTokenProvider tenantAccessTokenProvider;
         private OkHttpClient httpClient;
         private String connectionHost;
         private Map<String, String> connectionHeaders;
@@ -683,6 +703,15 @@ public class Client {
 
         public Builder clientAssertionProvider(ClientAssertionProvider provider) {
             this.clientAssertionProvider = provider;
+            return this;
+        }
+
+        /**
+         * Fetch a tenant access token for each connection attempt, including reconnects.
+         * AppID is required. AppSecret is ignored. Cannot be combined with clientAssertionProvider.
+         */
+        public Builder tenantAccessTokenProvider(TenantAccessTokenProvider provider) {
+            this.tenantAccessTokenProvider = provider;
             return this;
         }
 
@@ -726,6 +755,14 @@ public class Client {
         }
 
         public Client build() {
+            if (tenantAccessTokenProvider != null) {
+                if (Strings.isEmpty(appId)) {
+                    throw new IllegalArgumentException("appId is required");
+                }
+                if (clientAssertionProvider != null) {
+                    throw new IllegalArgumentException("tenantAccessTokenProvider and clientAssertionProvider cannot be combined");
+                }
+            }
             return new Client(this);
         }
     }
@@ -734,11 +771,14 @@ public class Client {
         private final BootstrapRequest body;
         private final String reqUrl;
         private final String targetServiceHeader;
+        private final String authorization;
 
-        private BootstrapPreparedRequest(BootstrapRequest body, String reqUrl, String targetServiceHeader) {
+        private BootstrapPreparedRequest(BootstrapRequest body, String reqUrl, String targetServiceHeader,
+                                         String authorization) {
             this.body = body;
             this.reqUrl = reqUrl;
             this.targetServiceHeader = targetServiceHeader;
+            this.authorization = authorization;
         }
     }
 }
