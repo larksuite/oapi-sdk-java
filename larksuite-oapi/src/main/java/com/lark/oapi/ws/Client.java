@@ -74,7 +74,16 @@ public class Client {
     private Integer reconnectInterval;
     private Integer pingInterval;
     private volatile CompletableFuture<Void> readyFuture;
-    private CountDownLatch pingStopSignal;
+    /**
+     * Released by close(); heartbeat and reconnect waits of the current run watch it,
+     * and a later start() gets a fresh one, so restarting cannot revive an old wait.
+     */
+    private CountDownLatch closeSignal;
+    /**
+     * The close signal of the run that owns the active heartbeat loop; null when no loop
+     * is running. Only compared by identity, never counted down.
+     */
+    private CountDownLatch pingLoopOwner;
     private volatile boolean hasEverConnected;
 
 
@@ -100,6 +109,7 @@ public class Client {
         this.userClosed = false;
         this.cache = CacheBuilder.newBuilder().expireAfterWrite(5, TimeUnit.MINUTES).build();
         this.readyFuture = new CompletableFuture<>();
+        this.closeSignal = new CountDownLatch(1);
         this.onReconnecting = builder.onReconnecting;
         this.onReconnected = builder.onReconnected;
         this.hasEverConnected = false;
@@ -109,7 +119,12 @@ public class Client {
         if (this.executor.isShutdown()) {
             throw new IllegalStateException("websocket client executor has been shutdown");
         }
-        this.userClosed = false;
+        synchronized (this) {
+            this.userClosed = false;
+            if (this.closeSignal.getCount() == 0) {
+                this.closeSignal = new CountDownLatch(1);
+            }
+        }
         if (this.readyFuture.isDone()) {
             this.readyFuture = new CompletableFuture<>();
         }
@@ -165,10 +180,7 @@ public class Client {
     public void close() {
         this.userClosed = true;
         synchronized (this) {
-            if (this.pingStopSignal != null) {
-                this.pingStopSignal.countDown();
-                this.pingStopSignal = null;
-            }
+            this.closeSignal.countDown();
         }
         if (!this.readyFuture.isDone()) {
             this.readyFuture.completeExceptionally(new ServerUnreachableException("websocket client closed"));
@@ -221,27 +233,25 @@ public class Client {
     }
 
     private synchronized void startPingLoop() {
-        if (this.userClosed || this.pingStopSignal != null) {
+        CountDownLatch run = this.closeSignal;
+        if (this.userClosed || run.getCount() == 0 || this.pingLoopOwner == run) {
             return;
         }
-        // Each generation owns its stop signal: restarting cannot revive an old loop.
-        CountDownLatch stopSignal = new CountDownLatch(1);
-        this.pingStopSignal = stopSignal;
+        this.pingLoopOwner = run;
         try {
-            this.executor.execute(() -> pingLoop(stopSignal));
+            this.executor.execute(() -> pingLoop(run));
         } catch (RuntimeException e) {
-            this.pingStopSignal = null;
-            stopSignal.countDown();
+            this.pingLoopOwner = null;
             throw e;
         }
     }
 
-    private void pingLoop(CountDownLatch stopSignal) {
+    private void pingLoop(CountDownLatch run) {
         try {
-            if (stopSignal.await(2000, TimeUnit.MILLISECONDS)) {
+            if (awaitClose(run, 2000)) {
                 return;
             }
-            while (stopSignal.getCount() != 0) {
+            do {
                 try {
                     if (this.conn != null) {
                         Pbbp2.Frame frame = newPingFrame(Integer.parseInt(this.serviceId));
@@ -251,19 +261,29 @@ public class Client {
                 } catch (Throwable t) {
                     log.warn(fmtLog("ping failed"), t);
                 }
-                if (stopSignal.await(this.pingInterval * 1000L, TimeUnit.MILLISECONDS)) {
-                    return;
-                }
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+            } while (!awaitClose(run, this.pingInterval * 1000L));
         } finally {
             synchronized (this) {
-                if (this.pingStopSignal == stopSignal) {
-                    this.pingStopSignal = null;
+                if (this.pingLoopOwner == run) {
+                    this.pingLoopOwner = null;
                 }
             }
         }
+    }
+
+    /**
+     * Adopts a newly opened connection. A handshake that completes after close() is closed
+     * at once instead of leaving a live connection behind.
+     *
+     * @return false if the client has been closed and the connection was rejected
+     */
+    protected synchronized boolean attach(WebSocket webSocket) {
+        if (this.userClosed) {
+            webSocket.close(1000, "client closed");
+            return false;
+        }
+        this.conn = webSocket;
+        return true;
     }
 
     protected synchronized void disconnect() {
@@ -282,6 +302,10 @@ public class Client {
     }
 
     protected void reconnect() {
+        CountDownLatch run;
+        synchronized (this) {
+            run = this.closeSignal;
+        }
         this.isReconnecting = true;
 
         try {
@@ -293,7 +317,9 @@ public class Client {
             if (this.reconnectNonce > 0) {
                 Random rand = new Random();
                 int nonce = rand.nextInt(this.reconnectNonce * 1000);
-                this.sleep(nonce);
+                if (awaitClose(run, nonce)) {
+                    return;
+                }
             }
             if (!shouldReconnect()) {
                 return;
@@ -308,7 +334,9 @@ public class Client {
                     if (tryConnect(i)) {
                         return;
                     }
-                    this.sleep(this.reconnectInterval * 1000);
+                    if (awaitClose(run, this.reconnectInterval * 1000L)) {
+                        return;
+                    }
                 }
                 if (!shouldReconnect()) {
                     return;
@@ -323,7 +351,9 @@ public class Client {
                     if (tryConnect(i)) {
                         return;
                     }
-                    this.sleep(this.reconnectInterval * 1000);
+                    if (awaitClose(run, this.reconnectInterval * 1000L)) {
+                        return;
+                    }
                     i++;
                 }
             }
@@ -672,10 +702,18 @@ public class Client {
                 .build();
     }
 
-    private void sleep(long millis) {
+    /**
+     * Waits unless the run is closed first. Interruption also ends the wait, with the
+     * interrupt flag restored, so shutdownNow() can stop a waiting thread.
+     *
+     * @return true if the caller should stop: the run was closed or the thread was interrupted
+     */
+    private boolean awaitClose(CountDownLatch run, long millis) {
         try {
-            Thread.sleep(millis);
-        } catch (InterruptedException ignored) {
+            return run.await(millis, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return true;
         }
     }
 
