@@ -21,9 +21,64 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 public class TestClientAssertionWsClient {
+
+    @Test
+    public void tenantAccessTokenIsRetrievedForEveryEndpointRequest() throws Exception {
+        CapturingServer server = CapturingServer.start("/callback/ws/v2/endpoint", 200, okBody());
+        AtomicReference<String> token = new AtomicReference<>();
+        try {
+            Client client = new Client.Builder("cli_a", "")
+                    .domain(server.domain())
+                    .header("x-tt-env", "test")
+                    .header("authorization", "old")
+                    .tenantAccessTokenProvider(token::get)
+                    .build();
+
+            for (String value : new String[]{"first", "second"}) {
+                token.set(value);
+                assertEquals("wss://example.test/callback?device_id=device&service_id=42", invokeGetConnUrl(client));
+                assertEquals("/callback/ws/v2/endpoint", server.path());
+                assertEquals("{}", server.requestBody().toString());
+                assertEquals("Bearer " + value, server.headers().getFirst("Authorization"));
+                assertEquals("test", server.headers().getFirst("x-tt-env"));
+            }
+        } finally {
+            server.stop();
+        }
+    }
+
+    @Test
+    public void tenantAccessTokenRequiresAppIdAndCannotUseAssertionProvider() {
+        for (String appId : new String[]{null, "", " "}) {
+            assertThrows(IllegalArgumentException.class, () -> new Client.Builder(appId, "")
+                    .tenantAccessTokenProvider(() -> "unused").build());
+        }
+        assertThrows(IllegalArgumentException.class, () -> new Client.Builder("cli_a", "")
+                .clientAssertionProvider(aud -> new ClientAssertionToken("unused"))
+                .tenantAccessTokenProvider(() -> "unused").build());
+    }
+
+    @Test
+    public void invalidTenantAccessTokenDoesNotFallBackToAppSecret() throws Exception {
+        CapturingServer server = CapturingServer.start("/", 200, okBody());
+        try {
+            Client empty = new Client.Builder("cli_a", "unused").domain(server.domain())
+                    .tenantAccessTokenProvider(() -> "").build();
+            assertThrows(ClientException.class, () -> invokeGetConnUrl(empty));
+            Client failed = new Client.Builder("cli_a", "unused").domain(server.domain())
+                    .tenantAccessTokenProvider(() -> { throw new IOException("unavailable"); }).build();
+            ClientException error = assertThrows(ClientException.class, () -> invokeGetConnUrl(failed));
+            assertTrue(error.getCause() instanceof IOException);
+            assertNull(server.path());
+        } finally {
+            server.stop();
+        }
+    }
 
     @Test
     public void providerBootstrapBodyIncludesRequiredEmptyAppSecret() throws Exception {
