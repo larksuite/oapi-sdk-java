@@ -11,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import javax.annotation.Nullable;
+import java.util.concurrent.RejectedExecutionException;
 
 import static com.lark.oapi.ws.Constant.*;
 
@@ -24,7 +25,9 @@ public class Listener extends WebSocketListener {
 
     @Override
     public void onOpen(WebSocket webSocket, Response response) {
-        this.cli.conn = webSocket;
+        if (!this.cli.attach(webSocket)) {
+            return;
+        }
         this.cli.markConnected();
         log.info(cli.fmtLog("connected to %s", this.cli.connUrl));
     }
@@ -36,7 +39,14 @@ public class Listener extends WebSocketListener {
 
     @Override
     public void onMessage(WebSocket webSocket, ByteString bytes) {
-        this.cli.executor.execute(() -> cli.handleMessage(bytes.toByteArray()));
+        try {
+            this.cli.executor.execute(() -> cli.handleMessage(bytes.toByteArray()));
+        } catch (RejectedExecutionException e) {
+            /*-
+             * close(true) has shut down the executor; frames still in flight are dropped.
+             */
+            log.warn(cli.fmtLog("client executor has been shutdown, message dropped"));
+        }
     }
 
     @Override
