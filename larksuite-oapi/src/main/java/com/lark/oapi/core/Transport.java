@@ -12,10 +12,9 @@
 
 package com.lark.oapi.core;
 
-import com.lark.oapi.core.enums.AppType;
 import com.lark.oapi.core.exception.AccessTokenNotGivenException;
-import com.lark.oapi.core.exception.ClientAssertionException;
 import com.lark.oapi.core.exception.ClientTimeoutException;
+import com.lark.oapi.core.exception.ClientAssertionException;
 import com.lark.oapi.core.exception.IllegalAccessTokenTypeException;
 import com.lark.oapi.core.exception.ServerTimeoutException;
 import com.lark.oapi.core.httpclient.IHttpTransport;
@@ -32,7 +31,6 @@ import com.lark.oapi.core.token.AccessTokenType;
 import com.lark.oapi.core.utils.Jsons;
 import com.lark.oapi.core.utils.OKHttps;
 import com.lark.oapi.core.utils.Strings;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

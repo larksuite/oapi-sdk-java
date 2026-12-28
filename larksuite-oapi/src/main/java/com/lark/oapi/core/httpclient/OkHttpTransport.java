@@ -58,10 +58,9 @@ public class OkHttpTransport implements IStreamingHttpTransport {
 
             for (FormDataFile file : ((FormData) body).getFiles()) {
                 final File finalFile = file.getFile();
-                builder.addFormDataPart(
-                        file.getFieldName(),
-                        Strings.isEmpty(file.getFileName()) ? "unknown" : file.getFileName(),
-                        RequestBody.create(MediaType.parse("application/octet-stream"), finalFile));
+                builder.addFormDataPart(file.getFieldName(),
+                        Strings.isEmpty(file.getFileName()) ? "unknown" : file.getFileName()
+                        , RequestBody.create(MediaType.parse("application/octet-stream"), finalFile));
             }
 
             return builder.build();

@@ -1,5 +1,6 @@
 package com.lark.oapi.core.request;
 
+import com.lark.oapi.core.utils.IOs;
 import com.lark.oapi.service.agent.v1.model.CreateFileReqBody;
 import org.junit.Test;
 
@@ -80,7 +81,7 @@ public class TestUploadFilename {
         CompletableFuture<String> captured = new CompletableFuture<>();
         server.createContext("/upload", exchange -> {
             try (java.io.InputStream input = exchange.getRequestBody()) {
-                captured.complete(new String(input.readAllBytes(), StandardCharsets.UTF_8));
+                captured.complete(new String(IOs.readAll(input), StandardCharsets.UTF_8));
                 exchange.sendResponseHeaders(200, 0);
             } catch (Exception error) {
                 captured.completeExceptionally(error);

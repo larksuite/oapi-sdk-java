@@ -4,7 +4,7 @@
 
 ## 前提与安装
 
-JDK 8 或更高版本、Maven。以下命令从 SDK 仓库根目录执行。先安装本地 SDK，然后使用本目录的独立 pom；它只编译 Agent 示例，避免既有 sample/pom.xml 固定的 2.8.5 依赖。
+JDK 8 或更高版本、Maven。以下命令从 SDK 仓库根目录执行。先安装本地 SDK，然后使用本目录的独立 pom；它只编译 Agent 示例。
 
 本示例要求 SDK 源码包含 Agent v1、SSE 及文件名覆盖能力。当前说明不承诺某个已经发布的包版本包含这些能力；先使用当前 checkout，发布后再切换到实际包含这些能力的版本。
 
@@ -141,4 +141,4 @@ mvn -f sample/agent/pom.xml compile exec:java -Dexec.args=upload
 
 Java 首期同步 `readNext()` 会阻塞等待下一事件。try-with-resources 负责关闭流；需要从另一线程取消正在阻塞的读取，可创建 `SSECancellation` 并传给 `SSEOptions.cancellation(handle)`，再调用 `handle.cancel()`。不保证任意 `Thread.interrupt()` 可中断底层网络读取。
 
-独立 pom 的 `agent.sdk.version=2.8.5` 是当前源码的本地构建版本，并非 SSE 能力的已发布最低版本。发布后可通过 `-Dagent.sdk.version=实际发布版本` 覆盖；使用支持 Agent/SSE 的版本。
+独立 pom 的 `agent.sdk.version=2.11.0` 是当前源码的本地构建版本，并非 SSE 能力的已发布最低版本。发布后可通过 `-Dagent.sdk.version=实际发布版本` 覆盖；使用支持 Agent/SSE 的版本。
