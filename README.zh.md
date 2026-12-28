@@ -724,3 +724,69 @@ public static byte[]DownloadFile(String url)throws IOException{
 
 - 飞书：[服务端SDK](https://open.feishu.cn/document/ukTMukTMukTM/uETO1YjLxkTN24SM5UjN)
   页面右上角【这篇文档是否对你有帮助？】提交反馈
+
+## Webhook 来源校验
+
+未配置 EncryptKey 且显式配置非空 VerificationToken 时，SDK 会在分发普通事件和回调前严格校验 token：v1 使用顶层 `token`，v2 使用 `header.token`；缺失、null、空字符串、非字符串或不匹配均拒绝。显式配置 VerificationToken 后，challenge 请求同样必须通过校验。
+
+两个凭证都为空时保留原有行为。加密事件继续使用现有解密和签名校验；长连接继续通过内部可信分发路径处理。
+
+回滚：撤销本次修复会恢复已配置 VerificationToken 却未严格校验的缺口；回滚前应确保 Webhook 入口已有独立来源校验。
+
+### 运行中更新 Webhook 凭证
+
+可以在事件分发器 Builder 上注册 Provider，通过更新本地缓存的不可变快照轮换凭证：
+
+```java
+AtomicReference<WebhookCredentials> current = new AtomicReference<>(
+    new WebhookCredentials("initial-encrypt-key", "initial-verification-token"));
+EventDispatcher dispatcher = EventDispatcher.newBuilder("", "")
+    .webhookCredentialsProvider(current::get)
+    // 在此注册事件处理器。
+    .build();
+// 配置刷新成功后：
+current.set(new WebhookCredentials("new-encrypt-key", "new-verification-token"));
+```
+
+导入 `java.util.concurrent.atomic.AtomicReference`、
+`com.lark.oapi.event.WebhookCredentials` 和 `com.lark.oapi.event.EventDispatcher`。
+`WebhookCredentials` 构造参数顺序是 EncryptKey、VerificationToken。
+初始化只注册 Provider，每次 HTTP Webhook（含 challenge、卡片回调）在解析和解密前
+调用一次，整个请求使用同一个不可变快照；长连接可信分发不调用 Provider。
+公开的 `parseReq`、`decryptEvent` 辅助方法和凭证 getter 仍使用静态配置，
+需要动态凭证的 HTTP 请求请使用 `handle`。
+
+Provider 必须线程安全且及时返回，建议只读取本地缓存；外部 I/O 的超时由 Provider
+负责。SDK 不增加后台线程或重试。异常、null 返回值或 null 字段会拒绝请求，
+不回退静态凭证，也不暴露 Provider 异常详情。成功返回两个空字符串时，保留静态
+空字符串配置的行为，包括原有 challenge 校验。未配置 Provider 时保持已有行为。
+回滚时移除 Provider 注册并配置静态凭证即可，不需要回退此前的 token 校验修复。
+
+## 使用租户访问令牌建立 WebSocket 长连接
+
+如果应用已有获取 `tenant_access_token` 的方式，可以使用 `com.lark.oapi.ws.Client` 的 `tenantAccessTokenProvider`。AppID 必填，AppSecret 可传空字符串。请将示例中的 `getCurrentTenantAccessToken()` 替换为自己的取票方法，返回不带 `Bearer ` 前缀的令牌。
+
+```java
+Client client = new Client.Builder(System.getenv("APP_ID"), "")
+    .tenantAccessTokenProvider(() -> getCurrentTenantAccessToken())
+    .eventHandler(eventHandler)
+    .build();
+client.start();
+```
+
+首次建连和每次重连时，SDK 都会调用 `retrieveToken()`，仅在请求 `POST /callback/ws/v2/endpoint` 时通过 `Authorization: Bearer <token>` 传递令牌，请求体为 `{}`。该模式忽略 AppSecret，不能同时配置 `clientAssertionProvider`。
+
+## WebSocket 连接 Host 与握手 Header
+
+`domain` 用于 HTTP 获取连接地址。新增的连接 Host 只改写 WebSocket URL 的 `host[:port]`，保留协议、路径和查询参数；默认 DNS、TLS/SNI 跟随最终域名，已有自定义传输配置仍然生效。以下域名仅为占位示例。
+
+```java
+Client client = new Client.Builder(System.getenv("APP_ID"), System.getenv("APP_SECRET"))
+    .domain("https://bootstrap.example.com")
+    .connectionHost("websocket.example.com:443")
+    .connectionHeaders(Collections.singletonMap("X-Route", "events"))
+    .eventHandler(eventHandler)
+    .build();
+```
+
+握手 Header 在初始化时复制，每次连接再使用独立副本，首次连接和重连均生效，不发送到 HTTP 获取连接地址的请求。未配置时保留原行为。Host、Connection、Upgrade、Sec-WebSocket-* 不允许通过 Header 覆盖。Host 只检查空值、协议/路径和查询参数；其他地址及 Header 配置直接传入底层库，不增加 SDK 格式校验。上述基础 Host 和保留 Header 检查在网络调用前执行（Go 在 Start 返回错误，其他语言在构造或 build 时抛错）。只使用开发者可信配置，不直接透传终端请求中的 Host/Header。

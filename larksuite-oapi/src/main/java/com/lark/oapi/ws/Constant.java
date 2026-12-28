@@ -2,6 +2,7 @@ package com.lark.oapi.ws;
 
 public class Constant {
     public static final String GEN_ENDPOINT_URI = "/callback/ws/endpoint";
+    public static final String GEN_ENDPOINT_BY_TENANT_ACCESS_TOKEN_URI = "/callback/ws/v2/endpoint";
     public static final String DEVICE_ID = "device_id";
     public static final String SERVICE_ID = "service_id";
 

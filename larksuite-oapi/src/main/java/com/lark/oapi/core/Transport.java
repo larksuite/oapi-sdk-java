@@ -202,13 +202,6 @@ public class Transport {
             throw new IllegalArgumentException("appId is blank");
         }
 
-        if (config.getClientAssertionProvider() != null
-                && config.getAppType() == AppType.MARKETPLACE) {
-            throw new ClientAssertionException(
-                    Constants.ERR_CODE_CLIENT_ASSERTION_PROVIDER_NOT_CONFIGURED,
-                    "ClientAssertion mode is not supported for marketplace apps");
-        }
-
         boolean hasManualAccessToken =
                 (accessTokenType == AccessTokenType.User && Strings.isNotEmpty(requestOptions.getUserAccessToken()))
                         || (accessTokenType == AccessTokenType.Tenant && Strings.isNotEmpty(requestOptions.getTenantAccessToken()))

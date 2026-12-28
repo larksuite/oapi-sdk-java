@@ -1,5 +1,7 @@
 # 飞书开放接口SDK/Feishu OpenPlatform Server SDK
 
+[商店应用 ClientAssertion 认证](docs/isv-client-assertion.md)
+
 Agent v1 runnable examples (chat, SSE, uploads, resume and interruption): [guide / 中文说明](./sample/agent/README.md).
 
 旨在让开发者便捷的调用飞书开放API、处理订阅的事件、处理服务端推送的卡片行为等。
@@ -210,3 +212,73 @@ Notes:
 ## License
 
 使用 MIT
+
+## Webhook authentication
+
+When no EncryptKey is configured and a nonempty VerificationToken is explicitly supplied, the SDK validates the token before invoking event or callback handlers: top-level `token` for v1 and `header.token` for v2. Missing, null, empty, non-string, or mismatched tokens are rejected. Challenge responses also validate explicitly configured verification tokens.
+
+Leaving both credentials empty retains the previous behavior. Encrypted events retain existing decryption and signature checks, and WebSocket clients continue using trusted internal dispatch.
+
+Rollback: reverting this change restores the validation gap for explicitly configured VerificationTokens. Keep independent webhook authentication in place before rolling back.
+
+### Runtime webhook credentials
+
+Register an optional provider on the event dispatcher builder. Update an immutable
+snapshot in your application's local cache to rotate credentials between requests:
+
+```java
+AtomicReference<WebhookCredentials> current = new AtomicReference<>(
+    new WebhookCredentials("initial-encrypt-key", "initial-verification-token"));
+EventDispatcher dispatcher = EventDispatcher.newBuilder("", "")
+    .webhookCredentialsProvider(current::get)
+    // Register event handlers here.
+    .build();
+// After a successful configuration refresh:
+current.set(new WebhookCredentials("new-encrypt-key", "new-verification-token"));
+```
+
+Import `java.util.concurrent.atomic.AtomicReference`,
+`com.lark.oapi.event.WebhookCredentials`, and `com.lark.oapi.event.EventDispatcher`.
+The constructor order is encryption key, then verification token. The provider is
+registered at initialization and called once per HTTP webhook (including challenge
+and card callbacks), before parsing/decryption. That request uses the same immutable
+snapshot throughout; trusted WebSocket dispatch never calls the provider. Public
+`parseReq`/`decryptEvent` helpers and credential getters retain their static behavior;
+use `handle` for provider-based HTTP processing.
+
+Providers must be thread safe and prompt, preferably reading a local cache. Any
+external I/O must have its own timeout; the SDK starts no background worker and does
+not retry. Exceptions or null results/fields reject the request without falling back
+to static credentials or exposing provider error details. Successful empty strings
+preserve static empty-string behavior, including legacy challenge validation. Without
+a provider, existing static configuration is unchanged. To roll back, remove provider
+registration and configure static credentials; retain the token validation fix.
+
+## WebSocket authentication with a tenant access token
+
+If your app already obtains a `tenant_access_token`, configure `tenantAccessTokenProvider` on `com.lark.oapi.ws.Client`. AppID is required. You can pass an empty string for AppSecret. Replace `getCurrentTenantAccessToken()` with a method that returns the current token without the `Bearer ` prefix.
+
+```java
+Client client = new Client.Builder(System.getenv("APP_ID"), "")
+    .tenantAccessTokenProvider(() -> getCurrentTenantAccessToken())
+    .eventHandler(eventHandler)
+    .build();
+client.start();
+```
+
+The SDK calls `retrieveToken()` on the initial connection and every reconnect. It sends `Authorization: Bearer <token>` only on `POST /callback/ws/v2/endpoint` with an empty JSON object. This mode ignores AppSecret and cannot be combined with `clientAssertionProvider`.
+
+## WebSocket connection host and handshake headers
+
+`domain` controls HTTP endpoint discovery. The optional connection host replaces only the WebSocket URL `host[:port]`, preserving scheme, path and query. Default DNS and TLS/SNI follow the resulting hostname; existing custom transport settings still apply. Domains below are placeholders.
+
+```java
+Client client = new Client.Builder(System.getenv("APP_ID"), System.getenv("APP_SECRET"))
+    .domain("https://bootstrap.example.com")
+    .connectionHost("websocket.example.com:443")
+    .connectionHeaders(Collections.singletonMap("X-Route", "events"))
+    .eventHandler(eventHandler)
+    .build();
+```
+
+Handshake headers are copied at initialization and for each handshake, including reconnects, and are never forwarded to endpoint discovery. Omitting both settings preserves existing behavior. Host, Connection, Upgrade and Sec-WebSocket-* cannot be overridden through headers. Basic host checks reject empty values, schemes/paths and query parameters; other address and header settings are passed to the underlying libraries without additional SDK format checks. These basic host and reserved-header checks run before network I/O (Start returns an error in Go; construction/build throws in other SDKs). Use trusted developer configuration, not headers/hosts supplied by an end-user request.
