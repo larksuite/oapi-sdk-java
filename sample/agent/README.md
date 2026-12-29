@@ -141,4 +141,4 @@ mvn -f sample/agent/pom.xml compile exec:java -Dexec.args=upload
 
 Java 首期同步 `readNext()` 会阻塞等待下一事件。try-with-resources 负责关闭流；需要从另一线程取消正在阻塞的读取，可创建 `SSECancellation` 并传给 `SSEOptions.cancellation(handle)`，再调用 `handle.cancel()`。不保证任意 `Thread.interrupt()` 可中断底层网络读取。
 
-独立 pom 的 `agent.sdk.version=2.11.0` 是当前源码的本地构建版本，并非 SSE 能力的已发布最低版本。发布后可通过 `-Dagent.sdk.version=实际发布版本` 覆盖；使用支持 Agent/SSE 的版本。
+独立 pom 的 `agent.sdk.version=2.12.0` 是当前源码的本地构建版本，并非 SSE 能力的已发布最低版本。发布后可通过 `-Dagent.sdk.version=实际发布版本` 覆盖；使用支持 Agent/SSE 的版本。
