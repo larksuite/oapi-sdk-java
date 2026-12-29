@@ -188,6 +188,9 @@ public class ReqTranslator {
                     formData.addFile(serializedName.value().trim(), formDataFile);
                 } else {
                     SerializedName serializedName = field.getAnnotation(SerializedName.class);
+                    if (serializedName != null && "filename".equals(serializedName.value())) {
+                        formData.enableUtf8Multipart();
+                    }
                     if (serializedName != null && field.get(body) != null) {
                         formData.addField(serializedName.value().trim(), field.get(body));
                     }
