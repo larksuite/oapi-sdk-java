@@ -22,6 +22,7 @@ public class FormData {
 
     private final Map<String, Object> params;
     private final List<FormDataFile> files;
+    private transient boolean utf8Multipart;
 
     public FormData() {
         this.params = new HashMap<>();
@@ -34,6 +35,15 @@ public class FormData {
 
     public List<FormDataFile> getFiles() {
         return files;
+    }
+
+    // Only uploads with a mapped filename opt in to UTF-8 multipart encoding.
+    void enableUtf8Multipart() {
+        utf8Multipart = true;
+    }
+
+    public boolean usesUtf8Multipart() {
+        return utf8Multipart;
     }
 
     public void addFile(String field, FormDataFile file) {

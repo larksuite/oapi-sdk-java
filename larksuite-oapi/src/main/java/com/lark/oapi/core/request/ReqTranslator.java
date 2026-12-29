@@ -182,13 +182,14 @@ public class ReqTranslator {
             for (Field field : fields) {
                 field.setAccessible(true);
                 if (field.getType() == File.class) {
-                    if (field.get(body) == null) {
-                        continue;
-                    }
                     SerializedName serializedName = field.getAnnotation(SerializedName.class);
                     FormDataFile formDataFile = new FormDataFile();
                     formDataFile.setFile((File) field.get(body));
-                    applyUploadFilename(body, field, fields, formDataFile);
+                    UploadFilename mapping = field.getAnnotation(UploadFilename.class);
+                    if (mapping != null) {
+                        formData.enableUtf8Multipart();
+                        applyUploadFilename(body, mapping.value(), fields, formDataFile);
+                    }
                     formDataFile.setFieldName(serializedName.value().trim());
                     formData.addFile(serializedName.value().trim(), formDataFile);
                 } else {
@@ -203,15 +204,11 @@ public class ReqTranslator {
         return formData;
     }
 
-    private void applyUploadFilename(Object body, Field fileField, Field[] fields,
+    private void applyUploadFilename(Object body, String filenameField, Field[] fields,
                                      FormDataFile file) throws IllegalAccessException {
-        UploadFilename annotation = fileField.getAnnotation(UploadFilename.class);
-        if (annotation == null) {
-            return;
-        }
         for (Field field : fields) {
             SerializedName name = field.getAnnotation(SerializedName.class);
-            if (name == null || !name.value().equals(annotation.value())) {
+            if (name == null || !name.value().equals(filenameField)) {
                 continue;
             }
             field.setAccessible(true);

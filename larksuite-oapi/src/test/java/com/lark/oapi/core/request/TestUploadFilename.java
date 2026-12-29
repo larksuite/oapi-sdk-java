@@ -12,6 +12,8 @@ import java.net.InetSocketAddress;
 import java.util.Collections;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
+import org.apache.http.entity.ContentType;
 import com.sun.net.httpserver.HttpServer;
 import com.lark.oapi.core.httpclient.*;
 import com.lark.oapi.okhttp.OkHttpClient;
@@ -71,17 +73,32 @@ public class TestUploadFilename {
     @Test
     public void bothTransportsSendExplicitFilename() throws Exception {
         for (String name : new String[]{"report.txt", "中文报告.txt"}) {
-            exerciseTransport(name, false);
-            exerciseTransport(name, true);
+            for (boolean apache : new boolean[]{false, true}) {
+                byte[] data = upload(apache, file -> CreateFileReqBody.newBuilder()
+                        .file(file).filename(name).build());
+                String wire = new String(data, StandardCharsets.UTF_8);
+                assertTrue(wire.contains("filename=\"" + name + "\""));
+                assertTrue(wire.contains("\r\n\r\n" + name + "\r\n"));
+                assertTrue(wire.contains("contents"));
+            }
         }
     }
 
-    private void exerciseTransport(String name, boolean apache) throws Exception {
+    @Test
+    public void apacheKeepsDefaultTextEncodingForImUploads() throws Exception {
+        String name = "café.txt";
+        byte[] data = upload(true, file -> com.lark.oapi.service.im.v1.model.CreateFileReqBody
+                .newBuilder().file(file).fileName(name).build());
+        String wire = new String(data, ContentType.DEFAULT_TEXT.getCharset());
+        assertTrue(wire.contains("name=\"file_name\"\r\n\r\n" + name + "\r\n"));
+    }
+
+    private byte[] upload(boolean apache, Function<File, Object> body) throws Exception {
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        CompletableFuture<String> captured = new CompletableFuture<>();
+        CompletableFuture<byte[]> captured = new CompletableFuture<>();
         server.createContext("/upload", exchange -> {
             try (java.io.InputStream input = exchange.getRequestBody()) {
-                captured.complete(new String(IOs.readAll(input), StandardCharsets.UTF_8));
+                captured.complete(IOs.readAll(input));
                 exchange.sendResponseHeaders(200, 0);
             } catch (Exception error) {
                 captured.completeExceptionally(error);
@@ -99,14 +116,11 @@ public class TestUploadFilename {
             request.setReqUrl("http://127.0.0.1:" + server.getAddress().getPort() + "/upload");
             request.setHttpMethod("POST");
             request.setHeaders(Collections.emptyMap());
-            request.setBody(encode(CreateFileReqBody.newBuilder().file(local).filename(name).build()));
+            request.setBody(encode(body.apply(local)));
             IHttpTransport transport = apache ? ApacheHttpClientTransport.newBuilder().httpclient(http).build()
                     : new OkHttpTransport(ok);
             assertEquals(200, transport.execute(request).getStatusCode());
-            String wire = captured.get(3, TimeUnit.SECONDS);
-            assertTrue(wire, wire.contains("filename=\"" + name + "\""));
-            assertTrue(wire, wire.contains("\r\n\r\n" + name + "\r\n"));
-            assertTrue(wire, wire.contains("contents"));
+            return captured.get(3, TimeUnit.SECONDS);
         } finally {
             server.stop(0);
             ok.connectionPool().evictAll();
