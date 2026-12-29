@@ -19,7 +19,6 @@ import com.lark.oapi.core.UserAgent;
 import com.lark.oapi.core.annotation.Body;
 import com.lark.oapi.core.annotation.Path;
 import com.lark.oapi.core.annotation.Query;
-import com.lark.oapi.core.annotation.UploadFilename;
 import com.lark.oapi.core.exception.IllegalAccessTokenTypeException;
 import com.lark.oapi.core.token.AccessTokenType;
 import com.lark.oapi.core.token.GlobalTokenManager;
@@ -185,15 +184,13 @@ public class ReqTranslator {
                     SerializedName serializedName = field.getAnnotation(SerializedName.class);
                     FormDataFile formDataFile = new FormDataFile();
                     formDataFile.setFile((File) field.get(body));
-                    UploadFilename mapping = field.getAnnotation(UploadFilename.class);
-                    if (mapping != null) {
-                        formData.enableUtf8Multipart();
-                        applyUploadFilename(body, mapping.value(), fields, formDataFile);
-                    }
                     formDataFile.setFieldName(serializedName.value().trim());
                     formData.addFile(serializedName.value().trim(), formDataFile);
                 } else {
                     SerializedName serializedName = field.getAnnotation(SerializedName.class);
+                    if (serializedName != null && "filename".equals(serializedName.value())) {
+                        formData.enableUtf8Multipart();
+                    }
                     if (serializedName != null && field.get(body) != null) {
                         formData.addField(serializedName.value().trim(), field.get(body));
                     }
@@ -202,33 +199,6 @@ public class ReqTranslator {
         }
 
         return formData;
-    }
-
-    private void applyUploadFilename(Object body, String filenameField, Field[] fields,
-                                     FormDataFile file) throws IllegalAccessException {
-        for (Field field : fields) {
-            SerializedName name = field.getAnnotation(SerializedName.class);
-            if (name == null || !name.value().equals(filenameField)) {
-                continue;
-            }
-            field.setAccessible(true);
-            Object value = field.get(body);
-            if (value == null || "".equals(value)) {
-                return;
-            }
-            if (!(value instanceof String)) {
-                throw new IllegalArgumentException("upload filename must be a string");
-            }
-            String filename = (String) value;
-            if (filename.equals(".") || filename.equals("..") || filename.indexOf('/') >= 0
-                    || filename.indexOf('\\') >= 0 || filename.indexOf('\r') >= 0
-                    || filename.indexOf('\n') >= 0 || filename.indexOf('\0') >= 0) {
-                throw new IllegalArgumentException("upload filename must not contain paths or control characters");
-            }
-            file.setFileName(filename);
-            return;
-        }
-        throw new IllegalArgumentException("missing upload filename field");
     }
 
     private String getFullReqUrl(String domain, String httpPath, Map<String, Object> pathMap,

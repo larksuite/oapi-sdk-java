@@ -37,7 +37,7 @@ public class FormData {
         return files;
     }
 
-    // Only uploads with a mapped filename opt in to UTF-8 multipart encoding.
+    // Preserve non-ASCII names in uploads with a separate filename field.
     void enableUtf8Multipart() {
         utf8Multipart = true;
     }

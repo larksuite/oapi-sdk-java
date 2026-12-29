@@ -23,18 +23,16 @@ import org.apache.http.client.config.RequestConfig;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
-import java.lang.reflect.InvocationTargetException;
 import com.google.gson.annotations.SerializedName;
 
 public class TestUploadFilename {
     @Test
-    public void explicitFilenameOverridesLocalName() throws Exception {
+    public void explicitFilenameKeepsLocalName() throws Exception {
         for (String name : new String[]{"report.txt", "中文报告.txt"}) {
             CreateFileReqBody body = CreateFileReqBody.newBuilder()
                     .file(new File("local.tmp")).filename(name).build();
             FormData form = encode(body);
-            assertEquals(name, form.getFiles().get(0).getFileName());
+            assertEquals("local.tmp", form.getFiles().get(0).getFileName());
             assertEquals(name, form.getParams().get("filename"));
             assertEquals("local.tmp", form.getFiles().get(0).getFile().getName());
         }
@@ -44,18 +42,6 @@ public class TestUploadFilename {
     public void absentFilenameUsesLocalName() throws Exception {
         CreateFileReqBody body = CreateFileReqBody.newBuilder().file(new File("local.txt")).build();
         assertEquals("local.txt", encode(body).getFiles().get(0).getFileName());
-    }
-
-    @Test
-    public void rejectsUnsafeExplicitFilenames() throws Exception {
-        for (String name : new String[]{"../report.txt", "sub/report.txt", "sub\\report.txt", "bad\r\nname", "bad\0name"}) {
-            try {
-                encode(CreateFileReqBody.newBuilder().file(new File("local.txt")).filename(name).build());
-                fail("expected upload filename rejection");
-            } catch (InvocationTargetException error) {
-                assertTrue(error.getCause() instanceof IllegalArgumentException);
-            }
-        }
     }
 
     private static class OtherUpload {
@@ -71,13 +57,16 @@ public class TestUploadFilename {
     }
 
     @Test
-    public void bothTransportsSendExplicitFilename() throws Exception {
+    public void bothTransportsKeepFileAndFilenameSeparate() throws Exception {
         for (String name : new String[]{"report.txt", "中文报告.txt"}) {
             for (boolean apache : new boolean[]{false, true}) {
                 byte[] data = upload(apache, file -> CreateFileReqBody.newBuilder()
-                        .file(file).filename(name).build());
+                        .file(file).filename(name).uuid("request-id").build());
                 String wire = new String(data, StandardCharsets.UTF_8);
-                assertTrue(wire.contains("filename=\"" + name + "\""));
+                assertTrue(wire.contains("name=\"file\"; filename=\"original.txt\""));
+                assertTrue(wire.contains("name=\"uuid\""));
+                assertTrue(wire.contains("\r\n\r\nrequest-id\r\n"));
+                assertTrue(wire.contains("name=\"filename\""));
                 assertTrue(wire.contains("\r\n\r\n" + name + "\r\n"));
                 assertTrue(wire.contains("contents"));
             }
@@ -106,7 +95,7 @@ public class TestUploadFilename {
                 exchange.close();
             }
         });
-        File local = File.createTempFile("sdk-upload-", ".tmp");
+        File local = Files.createTempDirectory("sdk-upload-").resolve("original.txt").toFile();
         OkHttpClient ok = new OkHttpClient.Builder().callTimeout(3, TimeUnit.SECONDS).build();
         try (CloseableHttpClient http = HttpClients.custom().setDefaultRequestConfig(
                 RequestConfig.custom().setConnectTimeout(3000).setSocketTimeout(3000).build()).build()) {
@@ -126,6 +115,7 @@ public class TestUploadFilename {
             ok.connectionPool().evictAll();
             ok.dispatcher().executorService().shutdown();
             Files.delete(local.toPath());
+            Files.delete(local.toPath().getParent());
         }
     }
 
