@@ -28,7 +28,7 @@ public class UserActiveMeetingInfo {
   /**
    * 会议ID
    *
-   * <p>示例值：mt_123e4567-e89b-12d3-a456-426614174000
+   * <p>示例值：7628568141510692381
    */
   @SerializedName("meeting_id")
   private String meetingId;
@@ -78,7 +78,7 @@ public class UserActiveMeetingInfo {
     /**
      * 会议ID
      *
-     * <p>示例值：mt_123e4567-e89b-12d3-a456-426614174000
+     * <p>示例值：7628568141510692381
      */
     this.meetingId = builder.meetingId;
     /**
@@ -100,7 +100,7 @@ public class UserActiveMeetingInfo {
     /**
      * 会议ID
      *
-     * <p>示例值：mt_123e4567-e89b-12d3-a456-426614174000
+     * <p>示例值：7628568141510692381
      */
     private String meetingId;
 
@@ -127,7 +127,7 @@ public class UserActiveMeetingInfo {
     /**
      * 会议ID
      *
-     * <p>示例值：mt_123e4567-e89b-12d3-a456-426614174000
+     * <p>示例值：7628568141510692381
      *
      * @param meetingId
      * @return

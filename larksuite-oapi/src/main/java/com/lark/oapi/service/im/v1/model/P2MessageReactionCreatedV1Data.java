@@ -70,6 +70,14 @@ public class P2MessageReactionCreatedV1Data {
   @SerializedName("action_time")
   private String actionTime;
 
+  /**
+   * 操作者是否为agent employee
+   *
+   * <p>示例值：
+   */
+  @SerializedName("is_agent")
+  private Boolean isAgent;
+
   public String getMessageId() {
     return this.messageId;
   }
@@ -116,5 +124,13 @@ public class P2MessageReactionCreatedV1Data {
 
   public void setActionTime(String actionTime) {
     this.actionTime = actionTime;
+  }
+
+  public Boolean getIsAgent() {
+    return this.isAgent;
+  }
+
+  public void setIsAgent(Boolean isAgent) {
+    this.isAgent = isAgent;
   }
 }

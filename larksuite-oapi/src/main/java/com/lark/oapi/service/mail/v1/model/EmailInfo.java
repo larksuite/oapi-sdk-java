@@ -41,6 +41,14 @@ public class EmailInfo {
   @SerializedName("name")
   private String name;
 
+  /**
+   * 是否可在 Lark 邮箱客户端写信时选作发件地址。该字段仅表示客户端配置状态，不影响 API 发信；本接口返回的所有地址均可通过 API 发信
+   *
+   * <p>示例值：true
+   */
+  @SerializedName("is_selectable_in_lark_mail_client")
+  private Boolean isSelectableInLarkMailClient;
+
   public String getEmailAddress() {
     return this.emailAddress;
   }
@@ -65,6 +73,14 @@ public class EmailInfo {
     this.name = name;
   }
 
+  public Boolean getIsSelectableInLarkMailClient() {
+    return this.isSelectableInLarkMailClient;
+  }
+
+  public void setIsSelectableInLarkMailClient(Boolean isSelectableInLarkMailClient) {
+    this.isSelectableInLarkMailClient = isSelectableInLarkMailClient;
+  }
+
   // builder 开始
   public EmailInfo() {}
 
@@ -87,6 +103,12 @@ public class EmailInfo {
      * <p>示例值：Mike
      */
     this.name = builder.name;
+    /**
+     * 是否可在 Lark 邮箱客户端写信时选作发件地址。该字段仅表示客户端配置状态，不影响 API 发信；本接口返回的所有地址均可通过 API 发信
+     *
+     * <p>示例值：true
+     */
+    this.isSelectableInLarkMailClient = builder.isSelectableInLarkMailClient;
   }
 
   public static class Builder {
@@ -110,6 +132,13 @@ public class EmailInfo {
      * <p>示例值：Mike
      */
     private String name;
+
+    /**
+     * 是否可在 Lark 邮箱客户端写信时选作发件地址。该字段仅表示客户端配置状态，不影响 API 发信；本接口返回的所有地址均可通过 API 发信
+     *
+     * <p>示例值：true
+     */
+    private Boolean isSelectableInLarkMailClient;
 
     /**
      * 邮箱地址
@@ -160,6 +189,19 @@ public class EmailInfo {
      */
     public Builder name(String name) {
       this.name = name;
+      return this;
+    }
+
+    /**
+     * 是否可在 Lark 邮箱客户端写信时选作发件地址。该字段仅表示客户端配置状态，不影响 API 发信；本接口返回的所有地址均可通过 API 发信
+     *
+     * <p>示例值：true
+     *
+     * @param isSelectableInLarkMailClient
+     * @return
+     */
+    public Builder isSelectableInLarkMailClient(Boolean isSelectableInLarkMailClient) {
+      this.isSelectableInLarkMailClient = isSelectableInLarkMailClient;
       return this;
     }
 

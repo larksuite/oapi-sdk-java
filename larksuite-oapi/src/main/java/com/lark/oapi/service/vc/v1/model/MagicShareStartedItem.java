@@ -18,7 +18,7 @@ import com.lark.oapi.service.vc.v1.enums.*;
 
 public class MagicShareStartedItem {
   /**
-   * 发起妙享的操作者
+   * 邀请人
    *
    * <p>示例值：
    */
@@ -48,6 +48,14 @@ public class MagicShareStartedItem {
    */
   @SerializedName("time")
   private String time;
+
+  /**
+   * 共享开始原因。share_started 表示真实共享开始；share_detected 表示开启 Agent 入会能力时发现已有共享。字段缺失按 share_started 处理。
+   *
+   * <p>示例值：share_started
+   */
+  @SerializedName("start_reason")
+  private String startReason;
 
   public MeetingAgentEventUser getOperator() {
     return this.operator;
@@ -81,12 +89,20 @@ public class MagicShareStartedItem {
     this.time = time;
   }
 
+  public String getStartReason() {
+    return this.startReason;
+  }
+
+  public void setStartReason(String startReason) {
+    this.startReason = startReason;
+  }
+
   // builder 开始
   public MagicShareStartedItem() {}
 
   public MagicShareStartedItem(Builder builder) {
     /**
-     * 发起妙享的操作者
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -109,11 +125,17 @@ public class MagicShareStartedItem {
      * <p>示例值：1712345678000
      */
     this.time = builder.time;
+    /**
+     * 共享开始原因。share_started 表示真实共享开始；share_detected 表示开启 Agent 入会能力时发现已有共享。字段缺失按 share_started 处理。
+     *
+     * <p>示例值：share_started
+     */
+    this.startReason = builder.startReason;
   }
 
   public static class Builder {
     /**
-     * 发起妙享的操作者
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -141,7 +163,14 @@ public class MagicShareStartedItem {
     private String time;
 
     /**
-     * 发起妙享的操作者
+     * 共享开始原因。share_started 表示真实共享开始；share_detected 表示开启 Agent 入会能力时发现已有共享。字段缺失按 share_started 处理。
+     *
+     * <p>示例值：share_started
+     */
+    private String startReason;
+
+    /**
+     * 邀请人
      *
      * <p>示例值：
      *
@@ -189,6 +218,19 @@ public class MagicShareStartedItem {
      */
     public Builder time(String time) {
       this.time = time;
+      return this;
+    }
+
+    /**
+     * 共享开始原因。share_started 表示真实共享开始；share_detected 表示开启 Agent 入会能力时发现已有共享。字段缺失按 share_started 处理。
+     *
+     * <p>示例值：share_started
+     *
+     * @param startReason
+     * @return
+     */
+    public Builder startReason(String startReason) {
+      this.startReason = startReason;
       return this;
     }
 

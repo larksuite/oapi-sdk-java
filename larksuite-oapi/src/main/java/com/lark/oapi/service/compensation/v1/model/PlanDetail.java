@@ -113,6 +113,30 @@ public class PlanDetail {
   @SerializedName("i18n_descriptions")
   private I18nContent[] i18nDescriptions;
 
+  /**
+   * 薪资方案失效时间
+   *
+   * <p>示例值：2026-01-01
+   */
+  @SerializedName("expiration_date")
+  private String expirationDate;
+
+  /**
+   * 币种code
+   *
+   * <p>示例值：CNY
+   */
+  @SerializedName("currency_code")
+  private String currencyCode;
+
+  /**
+   * 薪级类型名称
+   *
+   * <p>示例值：
+   */
+  @SerializedName("currency_name")
+  private I18n currencyName;
+
   public String getId() {
     return this.id;
   }
@@ -209,6 +233,30 @@ public class PlanDetail {
     this.i18nDescriptions = i18nDescriptions;
   }
 
+  public String getExpirationDate() {
+    return this.expirationDate;
+  }
+
+  public void setExpirationDate(String expirationDate) {
+    this.expirationDate = expirationDate;
+  }
+
+  public String getCurrencyCode() {
+    return this.currencyCode;
+  }
+
+  public void setCurrencyCode(String currencyCode) {
+    this.currencyCode = currencyCode;
+  }
+
+  public I18n getCurrencyName() {
+    return this.currencyName;
+  }
+
+  public void setCurrencyName(I18n currencyName) {
+    this.currencyName = currencyName;
+  }
+
   // builder 开始
   public PlanDetail() {}
 
@@ -285,6 +333,24 @@ public class PlanDetail {
      * <p>示例值：
      */
     this.i18nDescriptions = builder.i18nDescriptions;
+    /**
+     * 薪资方案失效时间
+     *
+     * <p>示例值：2026-01-01
+     */
+    this.expirationDate = builder.expirationDate;
+    /**
+     * 币种code
+     *
+     * <p>示例值：CNY
+     */
+    this.currencyCode = builder.currencyCode;
+    /**
+     * 薪级类型名称
+     *
+     * <p>示例值：
+     */
+    this.currencyName = builder.currencyName;
   }
 
   public static class Builder {
@@ -371,6 +437,27 @@ public class PlanDetail {
      * <p>示例值：
      */
     private I18nContent[] i18nDescriptions;
+
+    /**
+     * 薪资方案失效时间
+     *
+     * <p>示例值：2026-01-01
+     */
+    private String expirationDate;
+
+    /**
+     * 币种code
+     *
+     * <p>示例值：CNY
+     */
+    private String currencyCode;
+
+    /**
+     * 薪级类型名称
+     *
+     * <p>示例值：
+     */
+    private I18n currencyName;
 
     /**
      * 薪资方案ID
@@ -525,6 +612,45 @@ public class PlanDetail {
      */
     public Builder i18nDescriptions(I18nContent[] i18nDescriptions) {
       this.i18nDescriptions = i18nDescriptions;
+      return this;
+    }
+
+    /**
+     * 薪资方案失效时间
+     *
+     * <p>示例值：2026-01-01
+     *
+     * @param expirationDate
+     * @return
+     */
+    public Builder expirationDate(String expirationDate) {
+      this.expirationDate = expirationDate;
+      return this;
+    }
+
+    /**
+     * 币种code
+     *
+     * <p>示例值：CNY
+     *
+     * @param currencyCode
+     * @return
+     */
+    public Builder currencyCode(String currencyCode) {
+      this.currencyCode = currencyCode;
+      return this;
+    }
+
+    /**
+     * 薪级类型名称
+     *
+     * <p>示例值：
+     *
+     * @param currencyName
+     * @return
+     */
+    public Builder currencyName(I18n currencyName) {
+      this.currencyName = currencyName;
       return this;
     }
 

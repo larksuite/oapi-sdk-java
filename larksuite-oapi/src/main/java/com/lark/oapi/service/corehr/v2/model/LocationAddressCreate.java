@@ -42,7 +42,8 @@ public class LocationAddressCreate {
   private String cityId;
 
   /**
-   * 区 / 县
+   * 区/县ID;- 当「国家/地区」是“中国香港”时，该字段必填;-
+   * 详情可通过[【查询区县信息】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)接口获取
    *
    * <p>示例值：6863333556291110408
    */
@@ -456,7 +457,8 @@ public class LocationAddressCreate {
      */
     this.cityId = builder.cityId;
     /**
-     * 区 / 县
+     * 区/县ID;- 当「国家/地区」是“中国香港”时，该字段必填;-
+     * 详情可通过[【查询区县信息】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)接口获取
      *
      * <p>示例值：6863333556291110408
      */
@@ -618,7 +620,8 @@ public class LocationAddressCreate {
     private String cityId;
 
     /**
-     * 区 / 县
+     * 区/县ID;- 当「国家/地区」是“中国香港”时，该字段必填;-
+     * 详情可通过[【查询区县信息】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)接口获取
      *
      * <p>示例值：6863333556291110408
      */
@@ -818,7 +821,8 @@ public class LocationAddressCreate {
     }
 
     /**
-     * 区 / 县
+     * 区/县ID;- 当「国家/地区」是“中国香港”时，该字段必填;-
+     * 详情可通过[【查询区县信息】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)接口获取
      *
      * <p>示例值：6863333556291110408
      *

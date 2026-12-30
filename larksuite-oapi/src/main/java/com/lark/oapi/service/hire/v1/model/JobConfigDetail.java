@@ -33,7 +33,7 @@ public class JobConfigDetail {
   private IdNameObject offerProcessConf;
 
   /**
-   * 建议评估人列表
+   * 建议评估人，可多位
    *
    * <p>示例值：
    */
@@ -57,7 +57,7 @@ public class JobConfigDetail {
   private String id;
 
   /**
-   * 建议面试官列表
+   * 建议面试官列表，可多位
    *
    * <p>示例值：
    */
@@ -241,7 +241,7 @@ public class JobConfigDetail {
      */
     this.offerProcessConf = builder.offerProcessConf;
     /**
-     * 建议评估人列表
+     * 建议评估人，可多位
      *
      * <p>示例值：
      */
@@ -259,7 +259,7 @@ public class JobConfigDetail {
      */
     this.id = builder.id;
     /**
-     * 建议面试官列表
+     * 建议面试官列表，可多位
      *
      * <p>示例值：
      */
@@ -324,7 +324,7 @@ public class JobConfigDetail {
     private IdNameObject offerProcessConf;
 
     /**
-     * 建议评估人列表
+     * 建议评估人，可多位
      *
      * <p>示例值：
      */
@@ -345,7 +345,7 @@ public class JobConfigDetail {
     private String id;
 
     /**
-     * 建议面试官列表
+     * 建议面试官列表，可多位
      *
      * <p>示例值：
      */
@@ -427,7 +427,7 @@ public class JobConfigDetail {
     }
 
     /**
-     * 建议评估人列表
+     * 建议评估人，可多位
      *
      * <p>示例值：
      *
@@ -466,7 +466,7 @@ public class JobConfigDetail {
     }
 
     /**
-     * 建议面试官列表
+     * 建议面试官列表，可多位
      *
      * <p>示例值：
      *

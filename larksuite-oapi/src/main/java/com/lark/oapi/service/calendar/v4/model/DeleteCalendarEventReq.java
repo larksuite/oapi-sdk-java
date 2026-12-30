@@ -28,12 +28,29 @@ public class DeleteCalendarEventReq {
   @SerializedName("need_notification")
   private String needNotification;
 
+  /**
+   * 是否删除例外（true - 删除例外， false/默认 - 取消例外）
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("delete_exception")
+  private Boolean deleteException;
+
   public String getNeedNotification() {
     return this.needNotification;
   }
 
   public void setNeedNotification(String needNotification) {
     this.needNotification = needNotification;
+  }
+
+  public Boolean getDeleteException() {
+    return this.deleteException;
+  }
+
+  public void setDeleteException(Boolean deleteException) {
+    this.deleteException = deleteException;
   }
 
   /**
@@ -86,6 +103,12 @@ public class DeleteCalendarEventReq {
      */
     this.needNotification = builder.needNotification;
     /**
+     * 是否删除例外（true - 删除例外， false/默认 - 取消例外）
+     *
+     * <p>示例值：
+     */
+    this.deleteException = builder.deleteException;
+    /**
      * 日程所在的日历 ID。了解更多，参见[日历 ID
      * 说明](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/calendar-v4/calendar/introduction)。
      *
@@ -106,6 +129,7 @@ public class DeleteCalendarEventReq {
 
   public static class Builder {
     private String needNotification; // 删除日程是否给日程参与人发送 Bot 通知。;;**默认值**：true
+    private Boolean deleteException; // 是否删除例外（true - 删除例外， false/默认 - 取消例外）
 
     /**
      * 删除日程是否给日程参与人发送 Bot 通知。;;**默认值**：true
@@ -133,6 +157,19 @@ public class DeleteCalendarEventReq {
         com.lark.oapi.service.calendar.v4.enums.DeleteCalendarEventNeedNotificationEnum
             needNotification) {
       this.needNotification = needNotification.getValue();
+      return this;
+    }
+
+    /**
+     * 是否删除例外（true - 删除例外， false/默认 - 取消例外）
+     *
+     * <p>示例值：
+     *
+     * @param deleteException
+     * @return
+     */
+    public Builder deleteException(Boolean deleteException) {
+      this.deleteException = deleteException;
       return this;
     }
 

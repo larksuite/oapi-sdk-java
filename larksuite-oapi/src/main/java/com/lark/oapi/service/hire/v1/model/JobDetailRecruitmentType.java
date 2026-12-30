@@ -19,7 +19,7 @@ public class JobDetailRecruitmentType {
   /**
    * 雇佣类型 ID
    *
-   * <p>示例值：7395082456917805339
+   * <p>示例值：6001
    */
   @SerializedName("id")
   private String id;
@@ -71,7 +71,7 @@ public class JobDetailRecruitmentType {
     /**
      * 雇佣类型 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6001
      */
     this.id = builder.id;
     /**
@@ -92,7 +92,7 @@ public class JobDetailRecruitmentType {
     /**
      * 雇佣类型 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6001
      */
     private String id;
 
@@ -113,7 +113,7 @@ public class JobDetailRecruitmentType {
     /**
      * 雇佣类型 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6001
      *
      * @param id
      * @return

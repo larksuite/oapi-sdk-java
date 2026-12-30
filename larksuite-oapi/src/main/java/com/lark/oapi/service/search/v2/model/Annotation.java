@@ -19,7 +19,7 @@ import com.lark.oapi.service.search.v2.enums.*;
 public class Annotation {
   /**
    * 标注类型，用于指定当前标注的具体形态。;;可选值：;- `1`（QaImage）：内联图片，直接嵌入图片内容的标注;- `2`（QaRef）：引用链接，关联外部资源的标注;-
-   * `3`（QaBoard）：内联画板，包含可视化图表的标注
+   * `3`（QaBoard）：内联画板，包含可视化图表的标注;- `4`（QaChat）：会话范围，使用群聊标识限定问答上下文
    *
    * <p>示例值：
    */
@@ -57,6 +57,14 @@ public class Annotation {
    */
   @SerializedName("board")
   private QaBoardProperty board;
+
+  /**
+   * 会话范围标注的详细属性，仅当 `type=QaChat` 时生效
+   *
+   * <p>示例值：
+   */
+  @SerializedName("chat")
+  private QaChatProperty chat;
 
   public Integer getType() {
     return this.type;
@@ -98,13 +106,21 @@ public class Annotation {
     this.board = board;
   }
 
+  public QaChatProperty getChat() {
+    return this.chat;
+  }
+
+  public void setChat(QaChatProperty chat) {
+    this.chat = chat;
+  }
+
   // builder 开始
   public Annotation() {}
 
   public Annotation(Builder builder) {
     /**
      * 标注类型，用于指定当前标注的具体形态。;;可选值：;- `1`（QaImage）：内联图片，直接嵌入图片内容的标注;- `2`（QaRef）：引用链接，关联外部资源的标注;-
-     * `3`（QaBoard）：内联画板，包含可视化图表的标注
+     * `3`（QaBoard）：内联画板，包含可视化图表的标注;- `4`（QaChat）：会话范围，使用群聊标识限定问答上下文
      *
      * <p>示例值：
      */
@@ -133,12 +149,18 @@ public class Annotation {
      * <p>示例值：
      */
     this.board = builder.board;
+    /**
+     * 会话范围标注的详细属性，仅当 `type=QaChat` 时生效
+     *
+     * <p>示例值：
+     */
+    this.chat = builder.chat;
   }
 
   public static class Builder {
     /**
      * 标注类型，用于指定当前标注的具体形态。;;可选值：;- `1`（QaImage）：内联图片，直接嵌入图片内容的标注;- `2`（QaRef）：引用链接，关联外部资源的标注;-
-     * `3`（QaBoard）：内联画板，包含可视化图表的标注
+     * `3`（QaBoard）：内联画板，包含可视化图表的标注;- `4`（QaChat）：会话范围，使用群聊标识限定问答上下文
      *
      * <p>示例值：
      */
@@ -173,8 +195,15 @@ public class Annotation {
     private QaBoardProperty board;
 
     /**
+     * 会话范围标注的详细属性，仅当 `type=QaChat` 时生效
+     *
+     * <p>示例值：
+     */
+    private QaChatProperty chat;
+
+    /**
      * 标注类型，用于指定当前标注的具体形态。;;可选值：;- `1`（QaImage）：内联图片，直接嵌入图片内容的标注;- `2`（QaRef）：引用链接，关联外部资源的标注;-
-     * `3`（QaBoard）：内联画板，包含可视化图表的标注
+     * `3`（QaBoard）：内联画板，包含可视化图表的标注;- `4`（QaChat）：会话范围，使用群聊标识限定问答上下文
      *
      * <p>示例值：
      *
@@ -188,7 +217,7 @@ public class Annotation {
 
     /**
      * 标注类型，用于指定当前标注的具体形态。;;可选值：;- `1`（QaImage）：内联图片，直接嵌入图片内容的标注;- `2`（QaRef）：引用链接，关联外部资源的标注;-
-     * `3`（QaBoard）：内联画板，包含可视化图表的标注
+     * `3`（QaBoard）：内联画板，包含可视化图表的标注;- `4`（QaChat）：会话范围，使用群聊标识限定问答上下文
      *
      * <p>示例值：
      *
@@ -249,6 +278,19 @@ public class Annotation {
      */
     public Builder board(QaBoardProperty board) {
       this.board = board;
+      return this;
+    }
+
+    /**
+     * 会话范围标注的详细属性，仅当 `type=QaChat` 时生效
+     *
+     * <p>示例值：
+     *
+     * @param chat
+     * @return
+     */
+    public Builder chat(QaChatProperty chat) {
+      this.chat = chat;
       return this;
     }
 

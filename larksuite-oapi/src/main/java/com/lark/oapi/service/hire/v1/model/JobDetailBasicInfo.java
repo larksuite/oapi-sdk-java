@@ -19,7 +19,7 @@ public class JobDetailBasicInfo {
   /**
    * 职位 ID
    *
-   * <p>示例值：7395082456917805339
+   * <p>示例值：6001
    */
   @SerializedName("id")
   private String id;
@@ -35,7 +35,7 @@ public class JobDetailBasicInfo {
   /**
    * 职位描述
    *
-   * <p>示例值：这是一个测试职位，仅仅用来测试。
+   * <p>示例值：职位描述文本
    */
   @SerializedName("description")
   private String description;
@@ -57,7 +57,7 @@ public class JobDetailBasicInfo {
   private String requirement;
 
   /**
-   * 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+   * 雇佣类型
    *
    * <p>示例值：
    */
@@ -65,7 +65,7 @@ public class JobDetailBasicInfo {
   private JobDetailRecruitmentType recruitmentType;
 
   /**
-   * 职位部门
+   * 部门
    *
    * <p>示例值：
    */
@@ -121,15 +121,15 @@ public class JobDetailBasicInfo {
   private Integer activeStatus;
 
   /**
-   * 创建人ID，与入参`user_id_type`类型一致，若为空则为系统或其他对接系统创建
+   * 创建人ID，若为空则为系统或其他对接系统创建
    *
-   * <p>示例值：7395082456917805339
+   * <p>示例值：ou-xxx
    */
   @SerializedName("creator_id")
   private String creatorId;
 
   /**
-   * 创建时间，毫秒时间戳
+   * 创建时间, 毫秒级时间戳
    *
    * <p>示例值：1617170925462
    */
@@ -137,7 +137,7 @@ public class JobDetailBasicInfo {
   private String createTime;
 
   /**
-   * 更新时间，毫秒时间戳
+   * 更新时间，毫秒级时间戳
    *
    * <p>示例值：1617170925462
    */
@@ -153,8 +153,7 @@ public class JobDetailBasicInfo {
   private Integer processType;
 
   /**
-   * 职位流程
-   * ID，详情请查看：[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)
+   * 职位流程 ID
    *
    * <p>示例值：1
    */
@@ -210,7 +209,7 @@ public class JobDetailBasicInfo {
   private Integer experience;
 
   /**
-   * 到期日期，毫秒时间戳
+   * 到期日期,毫秒级时间戳
    *
    * <p>示例值：1622484739955
    */
@@ -218,7 +217,7 @@ public class JobDetailBasicInfo {
   private String expiryTime;
 
   /**
-   * 月薪范围-最低薪资，单位：千
+   * 最低薪资，单位:k
    *
    * <p>示例值：10
    */
@@ -226,7 +225,7 @@ public class JobDetailBasicInfo {
   private Integer minSalary;
 
   /**
-   * 月薪范围-最高薪资，单位：千
+   * 最高薪资，单位:k
    *
    * <p>示例值：20
    */
@@ -250,7 +249,7 @@ public class JobDetailBasicInfo {
   private CodeNameObject[] cityList;
 
   /**
-   * 职位属性
+   * 职位属性，1是实体职位，2是虚拟职位
    *
    * <p>示例值：1
    */
@@ -266,12 +265,20 @@ public class JobDetailBasicInfo {
   private JobDetailTargetMajorInfo[] targetMajorList;
 
   /**
-   * 标志是否门店职位
+   * 标志是否门店职位，1是普通职位，2是门店职位
    *
    * <p>示例值：1
    */
   @SerializedName("storefront_mode")
   private Integer storefrontMode;
+
+  /**
+   * 职位品牌
+   *
+   * <p>示例值：
+   */
+  @SerializedName("brand")
+  private JobDetailBrand brand;
 
   public String getId() {
     return this.id;
@@ -529,6 +536,14 @@ public class JobDetailBasicInfo {
     this.storefrontMode = storefrontMode;
   }
 
+  public JobDetailBrand getBrand() {
+    return this.brand;
+  }
+
+  public void setBrand(JobDetailBrand brand) {
+    this.brand = brand;
+  }
+
   // builder 开始
   public JobDetailBasicInfo() {}
 
@@ -536,7 +551,7 @@ public class JobDetailBasicInfo {
     /**
      * 职位 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6001
      */
     this.id = builder.id;
     /**
@@ -548,7 +563,7 @@ public class JobDetailBasicInfo {
     /**
      * 职位描述
      *
-     * <p>示例值：这是一个测试职位，仅仅用来测试。
+     * <p>示例值：职位描述文本
      */
     this.description = builder.description;
     /**
@@ -564,13 +579,13 @@ public class JobDetailBasicInfo {
      */
     this.requirement = builder.requirement;
     /**
-     * 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+     * 雇佣类型
      *
      * <p>示例值：
      */
     this.recruitmentType = builder.recruitmentType;
     /**
-     * 职位部门
+     * 部门
      *
      * <p>示例值：
      */
@@ -612,19 +627,19 @@ public class JobDetailBasicInfo {
      */
     this.activeStatus = builder.activeStatus;
     /**
-     * 创建人ID，与入参`user_id_type`类型一致，若为空则为系统或其他对接系统创建
+     * 创建人ID，若为空则为系统或其他对接系统创建
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：ou-xxx
      */
     this.creatorId = builder.creatorId;
     /**
-     * 创建时间，毫秒时间戳
+     * 创建时间, 毫秒级时间戳
      *
      * <p>示例值：1617170925462
      */
     this.createTime = builder.createTime;
     /**
-     * 更新时间，毫秒时间戳
+     * 更新时间，毫秒级时间戳
      *
      * <p>示例值：1617170925462
      */
@@ -636,8 +651,7 @@ public class JobDetailBasicInfo {
      */
     this.processType = builder.processType;
     /**
-     * 职位流程
-     * ID，详情请查看：[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)
+     * 职位流程 ID
      *
      * <p>示例值：1
      */
@@ -679,19 +693,19 @@ public class JobDetailBasicInfo {
      */
     this.experience = builder.experience;
     /**
-     * 到期日期，毫秒时间戳
+     * 到期日期,毫秒级时间戳
      *
      * <p>示例值：1622484739955
      */
     this.expiryTime = builder.expiryTime;
     /**
-     * 月薪范围-最低薪资，单位：千
+     * 最低薪资，单位:k
      *
      * <p>示例值：10
      */
     this.minSalary = builder.minSalary;
     /**
-     * 月薪范围-最高薪资，单位：千
+     * 最高薪资，单位:k
      *
      * <p>示例值：20
      */
@@ -709,7 +723,7 @@ public class JobDetailBasicInfo {
      */
     this.cityList = builder.cityList;
     /**
-     * 职位属性
+     * 职位属性，1是实体职位，2是虚拟职位
      *
      * <p>示例值：1
      */
@@ -721,18 +735,24 @@ public class JobDetailBasicInfo {
      */
     this.targetMajorList = builder.targetMajorList;
     /**
-     * 标志是否门店职位
+     * 标志是否门店职位，1是普通职位，2是门店职位
      *
      * <p>示例值：1
      */
     this.storefrontMode = builder.storefrontMode;
+    /**
+     * 职位品牌
+     *
+     * <p>示例值：
+     */
+    this.brand = builder.brand;
   }
 
   public static class Builder {
     /**
      * 职位 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6001
      */
     private String id;
 
@@ -746,7 +766,7 @@ public class JobDetailBasicInfo {
     /**
      * 职位描述
      *
-     * <p>示例值：这是一个测试职位，仅仅用来测试。
+     * <p>示例值：职位描述文本
      */
     private String description;
 
@@ -765,14 +785,14 @@ public class JobDetailBasicInfo {
     private String requirement;
 
     /**
-     * 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+     * 雇佣类型
      *
      * <p>示例值：
      */
     private JobDetailRecruitmentType recruitmentType;
 
     /**
-     * 职位部门
+     * 部门
      *
      * <p>示例值：
      */
@@ -821,21 +841,21 @@ public class JobDetailBasicInfo {
     private Integer activeStatus;
 
     /**
-     * 创建人ID，与入参`user_id_type`类型一致，若为空则为系统或其他对接系统创建
+     * 创建人ID，若为空则为系统或其他对接系统创建
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：ou-xxx
      */
     private String creatorId;
 
     /**
-     * 创建时间，毫秒时间戳
+     * 创建时间, 毫秒级时间戳
      *
      * <p>示例值：1617170925462
      */
     private String createTime;
 
     /**
-     * 更新时间，毫秒时间戳
+     * 更新时间，毫秒级时间戳
      *
      * <p>示例值：1617170925462
      */
@@ -849,8 +869,7 @@ public class JobDetailBasicInfo {
     private Integer processType;
 
     /**
-     * 职位流程
-     * ID，详情请查看：[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)
+     * 职位流程 ID
      *
      * <p>示例值：1
      */
@@ -899,21 +918,21 @@ public class JobDetailBasicInfo {
     private Integer experience;
 
     /**
-     * 到期日期，毫秒时间戳
+     * 到期日期,毫秒级时间戳
      *
      * <p>示例值：1622484739955
      */
     private String expiryTime;
 
     /**
-     * 月薪范围-最低薪资，单位：千
+     * 最低薪资，单位:k
      *
      * <p>示例值：10
      */
     private Integer minSalary;
 
     /**
-     * 月薪范围-最高薪资，单位：千
+     * 最高薪资，单位:k
      *
      * <p>示例值：20
      */
@@ -934,7 +953,7 @@ public class JobDetailBasicInfo {
     private CodeNameObject[] cityList;
 
     /**
-     * 职位属性
+     * 职位属性，1是实体职位，2是虚拟职位
      *
      * <p>示例值：1
      */
@@ -948,16 +967,23 @@ public class JobDetailBasicInfo {
     private JobDetailTargetMajorInfo[] targetMajorList;
 
     /**
-     * 标志是否门店职位
+     * 标志是否门店职位，1是普通职位，2是门店职位
      *
      * <p>示例值：1
      */
     private Integer storefrontMode;
 
     /**
+     * 职位品牌
+     *
+     * <p>示例值：
+     */
+    private JobDetailBrand brand;
+
+    /**
      * 职位 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6001
      *
      * @param id
      * @return
@@ -983,7 +1009,7 @@ public class JobDetailBasicInfo {
     /**
      * 职位描述
      *
-     * <p>示例值：这是一个测试职位，仅仅用来测试。
+     * <p>示例值：职位描述文本
      *
      * @param description
      * @return
@@ -1020,7 +1046,7 @@ public class JobDetailBasicInfo {
     }
 
     /**
-     * 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+     * 雇佣类型
      *
      * <p>示例值：
      *
@@ -1033,7 +1059,7 @@ public class JobDetailBasicInfo {
     }
 
     /**
-     * 职位部门
+     * 部门
      *
      * <p>示例值：
      *
@@ -1124,9 +1150,9 @@ public class JobDetailBasicInfo {
     }
 
     /**
-     * 创建人ID，与入参`user_id_type`类型一致，若为空则为系统或其他对接系统创建
+     * 创建人ID，若为空则为系统或其他对接系统创建
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：ou-xxx
      *
      * @param creatorId
      * @return
@@ -1137,7 +1163,7 @@ public class JobDetailBasicInfo {
     }
 
     /**
-     * 创建时间，毫秒时间戳
+     * 创建时间, 毫秒级时间戳
      *
      * <p>示例值：1617170925462
      *
@@ -1150,7 +1176,7 @@ public class JobDetailBasicInfo {
     }
 
     /**
-     * 更新时间，毫秒时间戳
+     * 更新时间，毫秒级时间戳
      *
      * <p>示例值：1617170925462
      *
@@ -1176,8 +1202,7 @@ public class JobDetailBasicInfo {
     }
 
     /**
-     * 职位流程
-     * ID，详情请查看：[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)
+     * 职位流程 ID
      *
      * <p>示例值：1
      *
@@ -1268,7 +1293,7 @@ public class JobDetailBasicInfo {
     }
 
     /**
-     * 到期日期，毫秒时间戳
+     * 到期日期,毫秒级时间戳
      *
      * <p>示例值：1622484739955
      *
@@ -1281,7 +1306,7 @@ public class JobDetailBasicInfo {
     }
 
     /**
-     * 月薪范围-最低薪资，单位：千
+     * 最低薪资，单位:k
      *
      * <p>示例值：10
      *
@@ -1294,7 +1319,7 @@ public class JobDetailBasicInfo {
     }
 
     /**
-     * 月薪范围-最高薪资，单位：千
+     * 最高薪资，单位:k
      *
      * <p>示例值：20
      *
@@ -1333,7 +1358,7 @@ public class JobDetailBasicInfo {
     }
 
     /**
-     * 职位属性
+     * 职位属性，1是实体职位，2是虚拟职位
      *
      * <p>示例值：1
      *
@@ -1359,7 +1384,7 @@ public class JobDetailBasicInfo {
     }
 
     /**
-     * 标志是否门店职位
+     * 标志是否门店职位，1是普通职位，2是门店职位
      *
      * <p>示例值：1
      *
@@ -1368,6 +1393,19 @@ public class JobDetailBasicInfo {
      */
     public Builder storefrontMode(Integer storefrontMode) {
       this.storefrontMode = storefrontMode;
+      return this;
+    }
+
+    /**
+     * 职位品牌
+     *
+     * <p>示例值：
+     *
+     * @param brand
+     * @return
+     */
+    public Builder brand(JobDetailBrand brand) {
+      this.brand = brand;
       return this;
     }
 

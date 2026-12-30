@@ -19,6 +19,24 @@ import com.lark.oapi.service.helpdesk.v1.enums.*;
 
 public class ListTicketReq {
   /**
+   * 群 OpenID。AAT 调用时查询当前未结束工单，可不传 helpdesk_id。
+   *
+   * <p>示例值：oc_0123456789abcdef0123456789abcdef
+   */
+  @Query
+  @SerializedName("chat_id")
+  private String chatId;
+
+  /**
+   * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+   *
+   * <p>示例值：123456789
+   */
+  @Query
+  @SerializedName("helpdesk_id")
+  private String helpdeskId;
+
+  /**
    * 搜索条件：工单ID
    *
    * <p>示例值：123456
@@ -171,6 +189,22 @@ public class ListTicketReq {
   @SerializedName("update_time_end")
   private Integer updateTimeEnd;
 
+  public String getChatId() {
+    return this.chatId;
+  }
+
+  public void setChatId(String chatId) {
+    this.chatId = chatId;
+  }
+
+  public String getHelpdeskId() {
+    return this.helpdeskId;
+  }
+
+  public void setHelpdeskId(String helpdeskId) {
+    this.helpdeskId = helpdeskId;
+  }
+
   public String getTicketId() {
     return this.ticketId;
   }
@@ -312,6 +346,18 @@ public class ListTicketReq {
 
   public ListTicketReq(Builder builder) {
     /**
+     * 群 OpenID。AAT 调用时查询当前未结束工单，可不传 helpdesk_id。
+     *
+     * <p>示例值：oc_0123456789abcdef0123456789abcdef
+     */
+    this.chatId = builder.chatId;
+    /**
+     * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+     *
+     * <p>示例值：123456789
+     */
+    this.helpdeskId = builder.helpdeskId;
+    /**
      * 搜索条件：工单ID
      *
      * <p>示例值：123456
@@ -416,6 +462,8 @@ public class ListTicketReq {
   }
 
   public static class Builder {
+    private String chatId; // 群 OpenID。AAT 调用时查询当前未结束工单，可不传 helpdesk_id。
+    private String helpdeskId; // 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
     private String ticketId; // 搜索条件：工单ID
     private String agentId; // 搜索条件: 客服id
     private String closedById; // 搜索条件: 关单客服id
@@ -435,6 +483,32 @@ public class ListTicketReq {
         createTimeEnd; // 搜索条件: 工单创建结束时间 ms (也需要填上create_time_start)，相当于<=create_time_end
     private Integer updateTimeStart; // 搜索条件: 工单修改起始时间 ms (也需要填上update_time_end)
     private Integer updateTimeEnd; // 搜索条件: 工单修改结束时间 ms(也需要填上update_time_start)
+
+    /**
+     * 群 OpenID。AAT 调用时查询当前未结束工单，可不传 helpdesk_id。
+     *
+     * <p>示例值：oc_0123456789abcdef0123456789abcdef
+     *
+     * @param chatId
+     * @return
+     */
+    public Builder chatId(String chatId) {
+      this.chatId = chatId;
+      return this;
+    }
+
+    /**
+     * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+     *
+     * <p>示例值：123456789
+     *
+     * @param helpdeskId
+     * @return
+     */
+    public Builder helpdeskId(String helpdeskId) {
+      this.helpdeskId = helpdeskId;
+      return this;
+    }
 
     /**
      * 搜索条件：工单ID

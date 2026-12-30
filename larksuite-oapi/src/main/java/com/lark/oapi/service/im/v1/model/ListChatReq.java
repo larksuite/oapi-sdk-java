@@ -46,7 +46,8 @@ public class ListChatReq {
   private String pageToken;
 
   /**
-   * 分页大小，用来限制一次请求返回的数据条目数。
+   * 分页大小，用于指定单次请求最多返回的数据条目数。受查询耗时限制等因素影响，实际返回数量可能少于该值。是否遍历完成应以响应体中的 has_more 为准；当其为 true 时，可使用返回的
+   * page_token 继续查询。
    *
    * <p>示例值：10
    */
@@ -126,7 +127,8 @@ public class ListChatReq {
      */
     this.pageToken = builder.pageToken;
     /**
-     * 分页大小，用来限制一次请求返回的数据条目数。
+     * 分页大小，用于指定单次请求最多返回的数据条目数。受查询耗时限制等因素影响，实际返回数量可能少于该值。是否遍历完成应以响应体中的 has_more 为准；当其为 true 时，可使用返回的
+     * page_token 继续查询。
      *
      * <p>示例值：10
      */
@@ -144,7 +146,9 @@ public class ListChatReq {
     private String sortType; // 群组排序方式
     private String
         pageToken; // 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该page_token 获取查询结果
-    private Integer pageSize; // 分页大小，用来限制一次请求返回的数据条目数。
+    private Integer
+        pageSize; // 分页大小，用于指定单次请求最多返回的数据条目数。受查询耗时限制等因素影响，实际返回数量可能少于该值。是否遍历完成应以响应体中的 has_more 为准；当其为
+    // true 时，可使用返回的 page_token 继续查询。
     private String types; // 群类型过滤;逗号分隔 group/p2p(多值),默认 group; 仅 UAT 支持拉 p2p 单聊;
 
     /**
@@ -215,7 +219,8 @@ public class ListChatReq {
     }
 
     /**
-     * 分页大小，用来限制一次请求返回的数据条目数。
+     * 分页大小，用于指定单次请求最多返回的数据条目数。受查询耗时限制等因素影响，实际返回数量可能少于该值。是否遍历完成应以响应体中的 has_more 为准；当其为 true 时，可使用返回的
+     * page_token 继续查询。
      *
      * <p>示例值：10
      *

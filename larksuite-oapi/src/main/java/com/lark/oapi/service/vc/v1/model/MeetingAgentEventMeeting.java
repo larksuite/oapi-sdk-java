@@ -58,7 +58,7 @@ public class MeetingAgentEventMeeting {
   private String endTime;
 
   /**
-   * 会议主持人
+   * 邀请人
    *
    * <p>示例值：
    */
@@ -148,7 +148,7 @@ public class MeetingAgentEventMeeting {
      */
     this.endTime = builder.endTime;
     /**
-     * 会议主持人
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -192,7 +192,7 @@ public class MeetingAgentEventMeeting {
     private String endTime;
 
     /**
-     * 会议主持人
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -264,7 +264,7 @@ public class MeetingAgentEventMeeting {
     }
 
     /**
-     * 会议主持人
+     * 邀请人
      *
      * <p>示例值：
      *

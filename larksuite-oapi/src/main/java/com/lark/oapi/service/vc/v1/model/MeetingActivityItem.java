@@ -82,6 +82,22 @@ public class MeetingActivityItem {
   @SerializedName("magic_share_ended_items")
   private MagicShareEndedItem[] magicShareEndedItems;
 
+  /**
+   * 文档上下文变化内容（activity_event_type = document_context_changed 时返回），单条记录包含评论聚焦、章节定位或元素预览中的一种变化
+   *
+   * <p>示例值：
+   */
+  @SerializedName("document_context_changed_items")
+  private DocumentContextChangedItem[] documentContextChangedItems;
+
+  /**
+   * 倒计时状态变化内容（activity_event_type = countdown_changed 时填充）
+   *
+   * <p>示例值：
+   */
+  @SerializedName("countdown_items")
+  private CountdownItem[] countdownItems;
+
   public MeetingAgentEventMeeting getMeeting() {
     return this.meeting;
   }
@@ -146,6 +162,23 @@ public class MeetingActivityItem {
     this.magicShareEndedItems = magicShareEndedItems;
   }
 
+  public DocumentContextChangedItem[] getDocumentContextChangedItems() {
+    return this.documentContextChangedItems;
+  }
+
+  public void setDocumentContextChangedItems(
+      DocumentContextChangedItem[] documentContextChangedItems) {
+    this.documentContextChangedItems = documentContextChangedItems;
+  }
+
+  public CountdownItem[] getCountdownItems() {
+    return this.countdownItems;
+  }
+
+  public void setCountdownItems(CountdownItem[] countdownItems) {
+    this.countdownItems = countdownItems;
+  }
+
   // builder 开始
   public MeetingActivityItem() {}
 
@@ -199,6 +232,18 @@ public class MeetingActivityItem {
      * <p>示例值：
      */
     this.magicShareEndedItems = builder.magicShareEndedItems;
+    /**
+     * 文档上下文变化内容（activity_event_type = document_context_changed 时返回），单条记录包含评论聚焦、章节定位或元素预览中的一种变化
+     *
+     * <p>示例值：
+     */
+    this.documentContextChangedItems = builder.documentContextChangedItems;
+    /**
+     * 倒计时状态变化内容（activity_event_type = countdown_changed 时填充）
+     *
+     * <p>示例值：
+     */
+    this.countdownItems = builder.countdownItems;
   }
 
   public static class Builder {
@@ -258,6 +303,20 @@ public class MeetingActivityItem {
      * <p>示例值：
      */
     private MagicShareEndedItem[] magicShareEndedItems;
+
+    /**
+     * 文档上下文变化内容（activity_event_type = document_context_changed 时返回），单条记录包含评论聚焦、章节定位或元素预览中的一种变化
+     *
+     * <p>示例值：
+     */
+    private DocumentContextChangedItem[] documentContextChangedItems;
+
+    /**
+     * 倒计时状态变化内容（activity_event_type = countdown_changed 时填充）
+     *
+     * <p>示例值：
+     */
+    private CountdownItem[] countdownItems;
 
     /**
      * 会议数据
@@ -361,6 +420,33 @@ public class MeetingActivityItem {
      */
     public Builder magicShareEndedItems(MagicShareEndedItem[] magicShareEndedItems) {
       this.magicShareEndedItems = magicShareEndedItems;
+      return this;
+    }
+
+    /**
+     * 文档上下文变化内容（activity_event_type = document_context_changed 时返回），单条记录包含评论聚焦、章节定位或元素预览中的一种变化
+     *
+     * <p>示例值：
+     *
+     * @param documentContextChangedItems
+     * @return
+     */
+    public Builder documentContextChangedItems(
+        DocumentContextChangedItem[] documentContextChangedItems) {
+      this.documentContextChangedItems = documentContextChangedItems;
+      return this;
+    }
+
+    /**
+     * 倒计时状态变化内容（activity_event_type = countdown_changed 时填充）
+     *
+     * <p>示例值：
+     *
+     * @param countdownItems
+     * @return
+     */
+    public Builder countdownItems(CountdownItem[] countdownItems) {
+      this.countdownItems = countdownItems;
       return this;
     }
 

@@ -593,6 +593,14 @@ public class PreHireForAi {
   @SerializedName("flow_instance_name")
   private PreHireField flowInstanceName;
 
+  /**
+   * 待入职任务列表，包含状态、当前处理人和驳回原因
+   *
+   * <p>示例值：
+   */
+  @SerializedName("pre_hire_tasks")
+  private PreHireTaskForAi[] preHireTasks;
+
   public String getPreHireId() {
     return this.preHireId;
   }
@@ -1169,6 +1177,14 @@ public class PreHireForAi {
     this.flowInstanceName = flowInstanceName;
   }
 
+  public PreHireTaskForAi[] getPreHireTasks() {
+    return this.preHireTasks;
+  }
+
+  public void setPreHireTasks(PreHireTaskForAi[] preHireTasks) {
+    this.preHireTasks = preHireTasks;
+  }
+
   // builder 开始
   public PreHireForAi() {}
 
@@ -1605,6 +1621,12 @@ public class PreHireForAi {
      * <p>示例值：
      */
     this.flowInstanceName = builder.flowInstanceName;
+    /**
+     * 待入职任务列表，包含状态、当前处理人和驳回原因
+     *
+     * <p>示例值：
+     */
+    this.preHireTasks = builder.preHireTasks;
   }
 
   public static class Builder {
@@ -2111,6 +2133,13 @@ public class PreHireForAi {
      * <p>示例值：
      */
     private PreHireField flowInstanceName;
+
+    /**
+     * 待入职任务列表，包含状态、当前处理人和驳回原因
+     *
+     * <p>示例值：
+     */
+    private PreHireTaskForAi[] preHireTasks;
 
     /**
      * 待入职ID
@@ -3045,6 +3074,19 @@ public class PreHireForAi {
      */
     public Builder flowInstanceName(PreHireField flowInstanceName) {
       this.flowInstanceName = flowInstanceName;
+      return this;
+    }
+
+    /**
+     * 待入职任务列表，包含状态、当前处理人和驳回原因
+     *
+     * <p>示例值：
+     *
+     * @param preHireTasks
+     * @return
+     */
+    public Builder preHireTasks(PreHireTaskForAi[] preHireTasks) {
+      this.preHireTasks = preHireTasks;
       return this;
     }
 

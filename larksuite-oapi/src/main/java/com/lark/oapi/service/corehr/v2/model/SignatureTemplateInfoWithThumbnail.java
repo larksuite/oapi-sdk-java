@@ -121,6 +121,14 @@ public class SignatureTemplateInfoWithThumbnail {
   @SerializedName("template_region_info")
   private SignatureTemplateRegionInfo templateRegionInfo;
 
+  /**
+   * 模版来源
+   *
+   * <p>示例值：
+   */
+  @SerializedName("template_source")
+  private Enum templateSource;
+
   public String getId() {
     return this.id;
   }
@@ -225,6 +233,14 @@ public class SignatureTemplateInfoWithThumbnail {
     this.templateRegionInfo = templateRegionInfo;
   }
 
+  public Enum getTemplateSource() {
+    return this.templateSource;
+  }
+
+  public void setTemplateSource(Enum templateSource) {
+    this.templateSource = templateSource;
+  }
+
   // builder 开始
   public SignatureTemplateInfoWithThumbnail() {}
 
@@ -307,6 +323,12 @@ public class SignatureTemplateInfoWithThumbnail {
      * <p>示例值：
      */
     this.templateRegionInfo = builder.templateRegionInfo;
+    /**
+     * 模版来源
+     *
+     * <p>示例值：
+     */
+    this.templateSource = builder.templateSource;
   }
 
   public static class Builder {
@@ -400,6 +422,13 @@ public class SignatureTemplateInfoWithThumbnail {
      * <p>示例值：
      */
     private SignatureTemplateRegionInfo templateRegionInfo;
+
+    /**
+     * 模版来源
+     *
+     * <p>示例值：
+     */
+    private Enum templateSource;
 
     /**
      * id
@@ -567,6 +596,19 @@ public class SignatureTemplateInfoWithThumbnail {
      */
     public Builder templateRegionInfo(SignatureTemplateRegionInfo templateRegionInfo) {
       this.templateRegionInfo = templateRegionInfo;
+      return this;
+    }
+
+    /**
+     * 模版来源
+     *
+     * <p>示例值：
+     *
+     * @param templateSource
+     * @return
+     */
+    public Builder templateSource(Enum templateSource) {
+      this.templateSource = templateSource;
       return this;
     }
 

@@ -26,91 +26,138 @@ public class AddressForUpdate {
   private String addressId;
 
   /**
-   * 国家 /
-   * 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+   * 国家 / 地区
    *
-   * <p>示例值：
+   * <p>示例值：6862995757234914824
    */
   @SerializedName("country_region_id")
   private String countryRegionId;
 
   /**
-   * 主要行政区，可以通过接口[查询省份/行政区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region_subdivision/search)获得
+   * 主要行政区
    *
-   * <p>示例值：
+   * <p>示例值：6863326815667095047
    */
   @SerializedName("region_id")
   private String regionId;
 
-  /** 示例值：北京市海淀区 */
+  /**
+   * 地址行 1（非拉丁语系的本地文字）
+   *
+   * <p>示例值：丹佛测试地址-纽埃时区
+   */
   @SerializedName("local_address_line1")
   private String localAddressLine1;
 
-  /** 示例值：上海市杨浦区 */
+  /**
+   * 地址行 2（非拉丁语系的本地文字）
+   *
+   * <p>示例值：PoewH
+   */
   @SerializedName("local_address_line2")
   private String localAddressLine2;
 
-  /** 示例值：北京市房山区 */
+  /**
+   * 地址行 3（非拉丁语系的本地文字）
+   *
+   * <p>示例值：PoewH
+   */
   @SerializedName("local_address_line3")
   private String localAddressLine3;
 
-  /** 示例值：天津滨海高新区 */
+  /**
+   * 地址行 4（非拉丁语系的本地文字）
+   *
+   * <p>示例值：jmwJc
+   */
   @SerializedName("local_address_line4")
   private String localAddressLine4;
 
-  /** 示例值：成都市成华区 */
+  /**
+   * 地址行 5（非拉丁语系的本地文字）
+   *
+   * <p>示例值：jmwJc
+   */
   @SerializedName("local_address_line5")
   private String localAddressLine5;
 
-  /** 示例值：深圳市南山区 */
+  /**
+   * 地址行 6（非拉丁语系的本地文字）
+   *
+   * <p>示例值：jmwJc
+   */
   @SerializedName("local_address_line6")
   private String localAddressLine6;
 
-  /** 示例值：南京市鼓楼区 */
+  /**
+   * 地址行 7（非拉丁语系的本地文字）
+   *
+   * <p>示例值：jmwJc
+   */
   @SerializedName("local_address_line7")
   private String localAddressLine7;
 
-  /** 示例值：杭州市滨江区 */
+  /**
+   * 地址行 8（非拉丁语系的本地文字）
+   *
+   * <p>示例值：rafSu
+   */
   @SerializedName("local_address_line8")
   private String localAddressLine8;
 
-  /** 示例值：郑州市中原区 */
+  /**
+   * 地址行 9（非拉丁语系的本地文字）
+   *
+   * <p>示例值：McPRG
+   */
   @SerializedName("local_address_line9")
   private String localAddressLine9;
 
-  /** 示例值： */
+  /**
+   * 邮政编码
+   *
+   * <p>示例值：611530
+   */
   @SerializedName("postal_code")
   private String postalCode;
 
   /**
-   * 地址类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：-
-   * object_api_name = "address" - custom_api_name = "address_type"
+   * 地址类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "address" - custom_api_name =
+   * "address_type"
    *
    * <p>示例值：
    */
   @SerializedName("address_types")
   private String[] addressTypes;
 
-  /** 示例值： */
+  /**
+   * 主要地址
+   *
+   * <p>示例值：true
+   */
   @SerializedName("is_primary")
   private Boolean isPrimary;
 
-  /** 示例值： */
+  /**
+   * 公开地址
+   *
+   * <p>示例值：true
+   */
   @SerializedName("is_public")
   private Boolean isPublic;
 
   /**
-   * 城市，可以通过接口[查询城市信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-city/search)获取详情
+   * 城市
    *
-   * <p>示例值：
+   * <p>示例值：6863333254578046471
    */
   @SerializedName("city_id_v2")
   private String cityIdV2;
 
   /**
-   * 区/县，可以通过接口[查询区/县信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)获取详情
+   * 区/县
    *
-   * <p>示例值：
+   * <p>示例值：6863333516579440141
    */
   @SerializedName("district_id_v2")
   private String districtIdV2;
@@ -430,59 +477,106 @@ public class AddressForUpdate {
      */
     this.addressId = builder.addressId;
     /**
-     * 国家 /
-     * 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+     * 国家 / 地区
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      */
     this.countryRegionId = builder.countryRegionId;
     /**
-     * 主要行政区，可以通过接口[查询省份/行政区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region_subdivision/search)获得
+     * 主要行政区
      *
-     * <p>示例值：
+     * <p>示例值：6863326815667095047
      */
     this.regionId = builder.regionId;
-    /** 示例值：北京市海淀区 */
+    /**
+     * 地址行 1（非拉丁语系的本地文字）
+     *
+     * <p>示例值：丹佛测试地址-纽埃时区
+     */
     this.localAddressLine1 = builder.localAddressLine1;
-    /** 示例值：上海市杨浦区 */
+    /**
+     * 地址行 2（非拉丁语系的本地文字）
+     *
+     * <p>示例值：PoewH
+     */
     this.localAddressLine2 = builder.localAddressLine2;
-    /** 示例值：北京市房山区 */
+    /**
+     * 地址行 3（非拉丁语系的本地文字）
+     *
+     * <p>示例值：PoewH
+     */
     this.localAddressLine3 = builder.localAddressLine3;
-    /** 示例值：天津滨海高新区 */
+    /**
+     * 地址行 4（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
+     */
     this.localAddressLine4 = builder.localAddressLine4;
-    /** 示例值：成都市成华区 */
+    /**
+     * 地址行 5（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
+     */
     this.localAddressLine5 = builder.localAddressLine5;
-    /** 示例值：深圳市南山区 */
+    /**
+     * 地址行 6（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
+     */
     this.localAddressLine6 = builder.localAddressLine6;
-    /** 示例值：南京市鼓楼区 */
+    /**
+     * 地址行 7（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
+     */
     this.localAddressLine7 = builder.localAddressLine7;
-    /** 示例值：杭州市滨江区 */
+    /**
+     * 地址行 8（非拉丁语系的本地文字）
+     *
+     * <p>示例值：rafSu
+     */
     this.localAddressLine8 = builder.localAddressLine8;
-    /** 示例值：郑州市中原区 */
+    /**
+     * 地址行 9（非拉丁语系的本地文字）
+     *
+     * <p>示例值：McPRG
+     */
     this.localAddressLine9 = builder.localAddressLine9;
-    /** 示例值： */
+    /**
+     * 邮政编码
+     *
+     * <p>示例值：611530
+     */
     this.postalCode = builder.postalCode;
     /**
-     * 地址类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：-
-     * object_api_name = "address" - custom_api_name = "address_type"
+     * 地址类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "address" - custom_api_name =
+     * "address_type"
      *
      * <p>示例值：
      */
     this.addressTypes = builder.addressTypes;
-    /** 示例值： */
+    /**
+     * 主要地址
+     *
+     * <p>示例值：true
+     */
     this.isPrimary = builder.isPrimary;
-    /** 示例值： */
+    /**
+     * 公开地址
+     *
+     * <p>示例值：true
+     */
     this.isPublic = builder.isPublic;
     /**
-     * 城市，可以通过接口[查询城市信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-city/search)获取详情
+     * 城市
      *
-     * <p>示例值：
+     * <p>示例值：6863333254578046471
      */
     this.cityIdV2 = builder.cityIdV2;
     /**
-     * 区/县，可以通过接口[查询区/县信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)获取详情
+     * 区/县
      *
-     * <p>示例值：
+     * <p>示例值：6863333516579440141
      */
     this.districtIdV2 = builder.districtIdV2;
     /**
@@ -556,75 +650,122 @@ public class AddressForUpdate {
     private String addressId;
 
     /**
-     * 国家 /
-     * 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+     * 国家 / 地区
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      */
     private String countryRegionId;
 
     /**
-     * 主要行政区，可以通过接口[查询省份/行政区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region_subdivision/search)获得
+     * 主要行政区
      *
-     * <p>示例值：
+     * <p>示例值：6863326815667095047
      */
     private String regionId;
 
-    /** 示例值：北京市海淀区 */
+    /**
+     * 地址行 1（非拉丁语系的本地文字）
+     *
+     * <p>示例值：丹佛测试地址-纽埃时区
+     */
     private String localAddressLine1;
 
-    /** 示例值：上海市杨浦区 */
+    /**
+     * 地址行 2（非拉丁语系的本地文字）
+     *
+     * <p>示例值：PoewH
+     */
     private String localAddressLine2;
 
-    /** 示例值：北京市房山区 */
+    /**
+     * 地址行 3（非拉丁语系的本地文字）
+     *
+     * <p>示例值：PoewH
+     */
     private String localAddressLine3;
 
-    /** 示例值：天津滨海高新区 */
+    /**
+     * 地址行 4（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
+     */
     private String localAddressLine4;
 
-    /** 示例值：成都市成华区 */
+    /**
+     * 地址行 5（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
+     */
     private String localAddressLine5;
 
-    /** 示例值：深圳市南山区 */
+    /**
+     * 地址行 6（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
+     */
     private String localAddressLine6;
 
-    /** 示例值：南京市鼓楼区 */
+    /**
+     * 地址行 7（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
+     */
     private String localAddressLine7;
 
-    /** 示例值：杭州市滨江区 */
+    /**
+     * 地址行 8（非拉丁语系的本地文字）
+     *
+     * <p>示例值：rafSu
+     */
     private String localAddressLine8;
 
-    /** 示例值：郑州市中原区 */
+    /**
+     * 地址行 9（非拉丁语系的本地文字）
+     *
+     * <p>示例值：McPRG
+     */
     private String localAddressLine9;
 
-    /** 示例值： */
+    /**
+     * 邮政编码
+     *
+     * <p>示例值：611530
+     */
     private String postalCode;
 
     /**
-     * 地址类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：-
-     * object_api_name = "address" - custom_api_name = "address_type"
+     * 地址类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "address" - custom_api_name =
+     * "address_type"
      *
      * <p>示例值：
      */
     private String[] addressTypes;
 
-    /** 示例值： */
+    /**
+     * 主要地址
+     *
+     * <p>示例值：true
+     */
     private Boolean isPrimary;
 
-    /** 示例值： */
+    /**
+     * 公开地址
+     *
+     * <p>示例值：true
+     */
     private Boolean isPublic;
 
     /**
-     * 城市，可以通过接口[查询城市信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-city/search)获取详情
+     * 城市
      *
-     * <p>示例值：
+     * <p>示例值：6863333254578046471
      */
     private String cityIdV2;
 
     /**
-     * 区/县，可以通过接口[查询区/县信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)获取详情
+     * 区/县
      *
-     * <p>示例值：
+     * <p>示例值：6863333516579440141
      */
     private String districtIdV2;
 
@@ -712,10 +853,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 国家 /
-     * 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+     * 国家 / 地区
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      *
      * @param countryRegionId
      * @return
@@ -726,9 +866,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 主要行政区，可以通过接口[查询省份/行政区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region_subdivision/search)获得
+     * 主要行政区
      *
-     * <p>示例值：
+     * <p>示例值：6863326815667095047
      *
      * @param regionId
      * @return
@@ -739,7 +879,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：北京市海淀区
+     * 地址行 1（非拉丁语系的本地文字）
+     *
+     * <p>示例值：丹佛测试地址-纽埃时区
      *
      * @param localAddressLine1
      * @return
@@ -750,7 +892,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：上海市杨浦区
+     * 地址行 2（非拉丁语系的本地文字）
+     *
+     * <p>示例值：PoewH
      *
      * @param localAddressLine2
      * @return
@@ -761,7 +905,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：北京市房山区
+     * 地址行 3（非拉丁语系的本地文字）
+     *
+     * <p>示例值：PoewH
      *
      * @param localAddressLine3
      * @return
@@ -772,7 +918,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：天津滨海高新区
+     * 地址行 4（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
      *
      * @param localAddressLine4
      * @return
@@ -783,7 +931,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：成都市成华区
+     * 地址行 5（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
      *
      * @param localAddressLine5
      * @return
@@ -794,7 +944,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：深圳市南山区
+     * 地址行 6（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
      *
      * @param localAddressLine6
      * @return
@@ -805,7 +957,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：南京市鼓楼区
+     * 地址行 7（非拉丁语系的本地文字）
+     *
+     * <p>示例值：jmwJc
      *
      * @param localAddressLine7
      * @return
@@ -816,7 +970,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：杭州市滨江区
+     * 地址行 8（非拉丁语系的本地文字）
+     *
+     * <p>示例值：rafSu
      *
      * @param localAddressLine8
      * @return
@@ -827,7 +983,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：郑州市中原区
+     * 地址行 9（非拉丁语系的本地文字）
+     *
+     * <p>示例值：McPRG
      *
      * @param localAddressLine9
      * @return
@@ -838,7 +996,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：
+     * 邮政编码
+     *
+     * <p>示例值：611530
      *
      * @param postalCode
      * @return
@@ -849,8 +1009,8 @@ public class AddressForUpdate {
     }
 
     /**
-     * 地址类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：-
-     * object_api_name = "address" - custom_api_name = "address_type"
+     * 地址类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "address" - custom_api_name =
+     * "address_type"
      *
      * <p>示例值：
      *
@@ -863,7 +1023,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：
+     * 主要地址
+     *
+     * <p>示例值：true
      *
      * @param isPrimary
      * @return
@@ -874,7 +1036,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 示例值：
+     * 公开地址
+     *
+     * <p>示例值：true
      *
      * @param isPublic
      * @return
@@ -885,9 +1049,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 城市，可以通过接口[查询城市信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-city/search)获取详情
+     * 城市
      *
-     * <p>示例值：
+     * <p>示例值：6863333254578046471
      *
      * @param cityIdV2
      * @return
@@ -898,9 +1062,9 @@ public class AddressForUpdate {
     }
 
     /**
-     * 区/县，可以通过接口[查询区/县信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-district/search)获取详情
+     * 区/县
      *
-     * <p>示例值：
+     * <p>示例值：6863333516579440141
      *
      * @param districtIdV2
      * @return

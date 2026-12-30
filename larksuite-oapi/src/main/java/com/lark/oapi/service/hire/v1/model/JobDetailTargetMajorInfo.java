@@ -17,8 +17,7 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobDetailTargetMajorInfo {
   /**
-   * 目标专业ID，「0」
-   * 为不限专业，其他情况可通过[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)获取专业详情
+   * 目标专业ID
    *
    * <p>示例值：6930815272790114324
    */
@@ -54,8 +53,7 @@ public class JobDetailTargetMajorInfo {
 
   public JobDetailTargetMajorInfo(Builder builder) {
     /**
-     * 目标专业ID，「0」
-     * 为不限专业，其他情况可通过[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)获取专业详情
+     * 目标专业ID
      *
      * <p>示例值：6930815272790114324
      */
@@ -70,8 +68,7 @@ public class JobDetailTargetMajorInfo {
 
   public static class Builder {
     /**
-     * 目标专业ID，「0」
-     * 为不限专业，其他情况可通过[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)获取专业详情
+     * 目标专业ID
      *
      * <p>示例值：6930815272790114324
      */
@@ -85,8 +82,7 @@ public class JobDetailTargetMajorInfo {
     private I18n name;
 
     /**
-     * 目标专业ID，「0」
-     * 为不限专业，其他情况可通过[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)获取专业详情
+     * 目标专业ID
      *
      * <p>示例值：6930815272790114324
      *

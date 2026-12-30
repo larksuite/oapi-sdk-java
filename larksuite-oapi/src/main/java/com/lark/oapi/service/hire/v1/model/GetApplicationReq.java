@@ -28,7 +28,7 @@ public class GetApplicationReq {
   private String userIdType;
 
   /**
-   * 请求控制参数，用于控制接口响应逻辑。如需一次查询多个用户ID，可通过将同一参数名多次传递，并且每次传递不同的参数值。
+   * 请求控制参数，用于控制接口响应逻辑。如需一次查询多个用户ID，可通过将同一参数名多次传递，并且每次传递不同的参数值。例如：https://{url}?options={option1}&options={option2}。
    *
    * <p>示例值：
    */
@@ -53,9 +53,10 @@ public class GetApplicationReq {
   }
 
   /**
-   * 投递ID
+   * 投递
+   * ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)获取
    *
-   * <p>示例值：212121
+   * <p>示例值：6949805467799537964
    */
   @Path
   @SerializedName("application_id")
@@ -80,22 +81,24 @@ public class GetApplicationReq {
      */
     this.userIdType = builder.userIdType;
     /**
-     * 请求控制参数，用于控制接口响应逻辑。如需一次查询多个用户ID，可通过将同一参数名多次传递，并且每次传递不同的参数值。
+     * 请求控制参数，用于控制接口响应逻辑。如需一次查询多个用户ID，可通过将同一参数名多次传递，并且每次传递不同的参数值。例如：https://{url}?options={option1}&options={option2}。
      *
      * <p>示例值：
      */
     this.options = builder.options;
     /**
-     * 投递ID
+     * 投递
+     * ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)获取
      *
-     * <p>示例值：212121
+     * <p>示例值：6949805467799537964
      */
     this.applicationId = builder.applicationId;
   }
 
   public static class Builder {
     private String userIdType; // 此次调用中使用的用户ID的类型
-    private String[] options; // 请求控制参数，用于控制接口响应逻辑。如需一次查询多个用户ID，可通过将同一参数名多次传递，并且每次传递不同的参数值。
+    private String[]
+        options; // 请求控制参数，用于控制接口响应逻辑。如需一次查询多个用户ID，可通过将同一参数名多次传递，并且每次传递不同的参数值。例如：https://{url}?options={option1}&options={option2}。
 
     /**
      * 此次调用中使用的用户ID的类型
@@ -111,7 +114,7 @@ public class GetApplicationReq {
     }
 
     /**
-     * 请求控制参数，用于控制接口响应逻辑。如需一次查询多个用户ID，可通过将同一参数名多次传递，并且每次传递不同的参数值。
+     * 请求控制参数，用于控制接口响应逻辑。如需一次查询多个用户ID，可通过将同一参数名多次传递，并且每次传递不同的参数值。例如：https://{url}?options={option1}&options={option2}。
      *
      * <p>示例值：
      *
@@ -123,12 +126,15 @@ public class GetApplicationReq {
       return this;
     }
 
-    private String applicationId; // 投递ID
+    private String applicationId; // 投递
+
+    // ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)获取
 
     /**
-     * 投递ID
+     * 投递
+     * ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)获取
      *
-     * <p>示例值：212121
+     * <p>示例值：6949805467799537964
      *
      * @param applicationId
      * @return

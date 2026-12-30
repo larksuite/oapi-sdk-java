@@ -18,7 +18,11 @@ import com.lark.oapi.service.im.v1.enums.*;
 
 public class RestrictedModeSetting {
   /**
-   * 防泄密模式是否开启
+   * 保密模式是否开启;;**可选值有**：;;- true：开启。设置为 ture
+   * 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting`
+   * 不能全为 `all_members`。;- false：不开启。设置为 false
+   * 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting`
+   * 不能存在 `not_anyone`。
    *
    * <p>示例值：false
    */
@@ -26,7 +30,7 @@ public class RestrictedModeSetting {
   private Boolean status;
 
   /**
-   * 允许截屏录屏
+   * 允许截屏录屏;;**默认值**：all_members
    *
    * <p>示例值：all_members
    */
@@ -34,7 +38,7 @@ public class RestrictedModeSetting {
   private String screenshotHasPermissionSetting;
 
   /**
-   * 允许下载消息中图片、视频和文件
+   * 允许下载消息中图片、视频和文件;;**默认值**：all_members
    *
    * <p>示例值：all_members
    */
@@ -42,12 +46,20 @@ public class RestrictedModeSetting {
   private String downloadHasPermissionSetting;
 
   /**
-   * 允许复制和转发消息
+   * 允许复制和转发消息;;**默认值**：all_members
    *
    * <p>示例值：all_members
    */
   @SerializedName("message_has_permission_setting")
   private String messageHasPermissionSetting;
+
+  /**
+   * 防泄密豁免白名单设置
+   *
+   * <p>示例值：
+   */
+  @SerializedName("white_list_setting")
+  private RestrictedModeWhiteListSetting whiteListSetting;
 
   public Boolean getStatus() {
     return this.status;
@@ -81,67 +93,100 @@ public class RestrictedModeSetting {
     this.messageHasPermissionSetting = messageHasPermissionSetting;
   }
 
+  public RestrictedModeWhiteListSetting getWhiteListSetting() {
+    return this.whiteListSetting;
+  }
+
+  public void setWhiteListSetting(RestrictedModeWhiteListSetting whiteListSetting) {
+    this.whiteListSetting = whiteListSetting;
+  }
+
   // builder 开始
   public RestrictedModeSetting() {}
 
   public RestrictedModeSetting(Builder builder) {
     /**
-     * 防泄密模式是否开启
+     * 保密模式是否开启;;**可选值有**：;;- true：开启。设置为 ture
+     * 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting`
+     * 不能全为 `all_members`。;- false：不开启。设置为 false
+     * 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting`
+     * 不能存在 `not_anyone`。
      *
      * <p>示例值：false
      */
     this.status = builder.status;
     /**
-     * 允许截屏录屏
+     * 允许截屏录屏;;**默认值**：all_members
      *
      * <p>示例值：all_members
      */
     this.screenshotHasPermissionSetting = builder.screenshotHasPermissionSetting;
     /**
-     * 允许下载消息中图片、视频和文件
+     * 允许下载消息中图片、视频和文件;;**默认值**：all_members
      *
      * <p>示例值：all_members
      */
     this.downloadHasPermissionSetting = builder.downloadHasPermissionSetting;
     /**
-     * 允许复制和转发消息
+     * 允许复制和转发消息;;**默认值**：all_members
      *
      * <p>示例值：all_members
      */
     this.messageHasPermissionSetting = builder.messageHasPermissionSetting;
+    /**
+     * 防泄密豁免白名单设置
+     *
+     * <p>示例值：
+     */
+    this.whiteListSetting = builder.whiteListSetting;
   }
 
   public static class Builder {
     /**
-     * 防泄密模式是否开启
+     * 保密模式是否开启;;**可选值有**：;;- true：开启。设置为 ture
+     * 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting`
+     * 不能全为 `all_members`。;- false：不开启。设置为 false
+     * 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting`
+     * 不能存在 `not_anyone`。
      *
      * <p>示例值：false
      */
     private Boolean status;
 
     /**
-     * 允许截屏录屏
+     * 允许截屏录屏;;**默认值**：all_members
      *
      * <p>示例值：all_members
      */
     private String screenshotHasPermissionSetting;
 
     /**
-     * 允许下载消息中图片、视频和文件
+     * 允许下载消息中图片、视频和文件;;**默认值**：all_members
      *
      * <p>示例值：all_members
      */
     private String downloadHasPermissionSetting;
 
     /**
-     * 允许复制和转发消息
+     * 允许复制和转发消息;;**默认值**：all_members
      *
      * <p>示例值：all_members
      */
     private String messageHasPermissionSetting;
 
     /**
-     * 防泄密模式是否开启
+     * 防泄密豁免白名单设置
+     *
+     * <p>示例值：
+     */
+    private RestrictedModeWhiteListSetting whiteListSetting;
+
+    /**
+     * 保密模式是否开启;;**可选值有**：;;- true：开启。设置为 ture
+     * 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting`
+     * 不能全为 `all_members`。;- false：不开启。设置为 false
+     * 时，`screenshot_has_permission_setting`、`download_has_permission_setting`、`message_has_permission_setting`
+     * 不能存在 `not_anyone`。
      *
      * <p>示例值：false
      *
@@ -154,7 +199,7 @@ public class RestrictedModeSetting {
     }
 
     /**
-     * 允许截屏录屏
+     * 允许截屏录屏;;**默认值**：all_members
      *
      * <p>示例值：all_members
      *
@@ -167,7 +212,7 @@ public class RestrictedModeSetting {
     }
 
     /**
-     * 允许截屏录屏
+     * 允许截屏录屏;;**默认值**：all_members
      *
      * <p>示例值：all_members
      *
@@ -183,7 +228,7 @@ public class RestrictedModeSetting {
     }
 
     /**
-     * 允许下载消息中图片、视频和文件
+     * 允许下载消息中图片、视频和文件;;**默认值**：all_members
      *
      * <p>示例值：all_members
      *
@@ -196,7 +241,7 @@ public class RestrictedModeSetting {
     }
 
     /**
-     * 允许下载消息中图片、视频和文件
+     * 允许下载消息中图片、视频和文件;;**默认值**：all_members
      *
      * <p>示例值：all_members
      *
@@ -212,7 +257,7 @@ public class RestrictedModeSetting {
     }
 
     /**
-     * 允许复制和转发消息
+     * 允许复制和转发消息;;**默认值**：all_members
      *
      * <p>示例值：all_members
      *
@@ -225,7 +270,7 @@ public class RestrictedModeSetting {
     }
 
     /**
-     * 允许复制和转发消息
+     * 允许复制和转发消息;;**默认值**：all_members
      *
      * <p>示例值：all_members
      *
@@ -237,6 +282,19 @@ public class RestrictedModeSetting {
         com.lark.oapi.service.im.v1.enums.RestrictedModeSettingMessageHasPermissionSettingEnum
             messageHasPermissionSetting) {
       this.messageHasPermissionSetting = messageHasPermissionSetting.getValue();
+      return this;
+    }
+
+    /**
+     * 防泄密豁免白名单设置
+     *
+     * <p>示例值：
+     *
+     * @param whiteListSetting
+     * @return
+     */
+    public Builder whiteListSetting(RestrictedModeWhiteListSetting whiteListSetting) {
+      this.whiteListSetting = whiteListSetting;
       return this;
     }
 

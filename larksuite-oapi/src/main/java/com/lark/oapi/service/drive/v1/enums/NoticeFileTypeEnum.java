@@ -21,6 +21,8 @@ public enum NoticeFileTypeEnum {
   BITABLE("bitable"), // 多维表格
   SLIDES("slides"), // 幻灯片
   FILE("file"), // 文件
+  HTML("html"), // HTML 文档
+  WHITEBOARD("whiteboard"), // 画板
   ;
   private String value;
 

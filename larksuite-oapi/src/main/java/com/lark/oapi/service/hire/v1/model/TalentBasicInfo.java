@@ -27,7 +27,7 @@ public class TalentBasicInfo {
   /**
    * 手机
    *
-   * <p>示例值：18290029119
+   * <p>示例值：182900291190
    */
   @SerializedName("mobile")
   private String mobile;
@@ -97,7 +97,7 @@ public class TalentBasicInfo {
   private TalentCityInfo currentCity;
 
   /**
-   * 家乡
+   * 所在地点
    *
    * <p>示例值：
    */
@@ -139,7 +139,7 @@ public class TalentBasicInfo {
   /**
    * 生日
    *
-   * <p>示例值：293016767159
+   * <p>示例值：1687872017
    */
   @SerializedName("birthday")
   private Long birthday;
@@ -381,7 +381,7 @@ public class TalentBasicInfo {
     /**
      * 手机
      *
-     * <p>示例值：18290029119
+     * <p>示例值：182900291190
      */
     this.mobile = builder.mobile;
     /**
@@ -433,7 +433,7 @@ public class TalentBasicInfo {
      */
     this.currentCity = builder.currentCity;
     /**
-     * 家乡
+     * 所在地点
      *
      * <p>示例值：
      */
@@ -465,7 +465,7 @@ public class TalentBasicInfo {
     /**
      * 生日
      *
-     * <p>示例值：293016767159
+     * <p>示例值：1687872017
      */
     this.birthday = builder.birthday;
     /**
@@ -517,7 +517,7 @@ public class TalentBasicInfo {
     /**
      * 手机
      *
-     * <p>示例值：18290029119
+     * <p>示例值：182900291190
      */
     private String mobile;
 
@@ -578,7 +578,7 @@ public class TalentBasicInfo {
     private TalentCityInfo currentCity;
 
     /**
-     * 家乡
+     * 所在地点
      *
      * <p>示例值：
      */
@@ -615,7 +615,7 @@ public class TalentBasicInfo {
     /**
      * 生日
      *
-     * <p>示例值：293016767159
+     * <p>示例值：1687872017
      */
     private Long birthday;
 
@@ -677,7 +677,7 @@ public class TalentBasicInfo {
     /**
      * 手机
      *
-     * <p>示例值：18290029119
+     * <p>示例值：182900291190
      *
      * @param mobile
      * @return
@@ -792,7 +792,7 @@ public class TalentBasicInfo {
     }
 
     /**
-     * 家乡
+     * 所在地点
      *
      * <p>示例值：
      *
@@ -859,7 +859,7 @@ public class TalentBasicInfo {
     /**
      * 生日
      *
-     * <p>示例值：293016767159
+     * <p>示例值：1687872017
      *
      * @param birthday
      * @return

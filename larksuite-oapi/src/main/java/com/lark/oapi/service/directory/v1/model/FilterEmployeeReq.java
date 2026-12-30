@@ -55,6 +55,24 @@ public class FilterEmployeeReq {
   @SerializedName("tenant_id")
   private String tenantId;
 
+  /**
+   * 查询结果是否包含agent员工
+   *
+   * <p>示例值：false
+   */
+  @Query
+  @SerializedName("with_agent")
+  private Boolean withAgent;
+
+  /**
+   * 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("user_auth_type")
+  private String userAuthType;
+
   public String getEmployeeIdType() {
     return this.employeeIdType;
   }
@@ -85,6 +103,22 @@ public class FilterEmployeeReq {
 
   public void setTenantId(String tenantId) {
     this.tenantId = tenantId;
+  }
+
+  public Boolean getWithAgent() {
+    return this.withAgent;
+  }
+
+  public void setWithAgent(Boolean withAgent) {
+    this.withAgent = withAgent;
+  }
+
+  public String getUserAuthType() {
+    return this.userAuthType;
+  }
+
+  public void setUserAuthType(String userAuthType) {
+    this.userAuthType = userAuthType;
   }
 
   @Body private FilterEmployeeReqBody body;
@@ -125,6 +159,18 @@ public class FilterEmployeeReq {
      * <p>示例值：1
      */
     this.tenantId = builder.tenantId;
+    /**
+     * 查询结果是否包含agent员工
+     *
+     * <p>示例值：false
+     */
+    this.withAgent = builder.withAgent;
+    /**
+     * 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user
+     *
+     * <p>示例值：
+     */
+    this.userAuthType = builder.userAuthType;
     this.body = builder.body;
   }
 
@@ -133,6 +179,8 @@ public class FilterEmployeeReq {
     private String departmentIdType; // 此次调用中使用的部门ID的类型
     private Boolean isAdminRole; // adminRole鉴权
     private String tenantId; // 租户ID
+    private Boolean withAgent; // 查询结果是否包含agent员工
+    private String userAuthType; // 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user
 
     /**
      * 此次调用中使用的用户ID的类型
@@ -214,6 +262,47 @@ public class FilterEmployeeReq {
      */
     public Builder tenantId(String tenantId) {
       this.tenantId = tenantId;
+      return this;
+    }
+
+    /**
+     * 查询结果是否包含agent员工
+     *
+     * <p>示例值：false
+     *
+     * @param withAgent
+     * @return
+     */
+    public Builder withAgent(Boolean withAgent) {
+      this.withAgent = withAgent;
+      return this;
+    }
+
+    /**
+     * 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user
+     *
+     * <p>示例值：
+     *
+     * @param userAuthType
+     * @return
+     */
+    public Builder userAuthType(String userAuthType) {
+      this.userAuthType = userAuthType;
+      return this;
+    }
+
+    /**
+     * 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user
+     *
+     * <p>示例值：
+     *
+     * @param userAuthType {@link
+     *     com.lark.oapi.service.directory.v1.enums.FilterEmployeeUserAuthTypeEnum}
+     * @return
+     */
+    public Builder userAuthType(
+        com.lark.oapi.service.directory.v1.enums.FilterEmployeeUserAuthTypeEnum userAuthType) {
+      this.userAuthType = userAuthType.getValue();
       return this;
     }
 

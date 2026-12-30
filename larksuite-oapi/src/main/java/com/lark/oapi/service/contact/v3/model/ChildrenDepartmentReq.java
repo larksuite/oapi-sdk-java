@@ -48,6 +48,15 @@ public class ChildrenDepartmentReq {
   private Boolean fetchChild;
 
   /**
+   * 查询结果是否包含智能体员工部门
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("with_agent_department")
+  private Boolean withAgentDepartment;
+
+  /**
    * 分页大小，用于限制一次请求所返回的数据条目数。
    *
    * <p>示例值：10
@@ -87,6 +96,14 @@ public class ChildrenDepartmentReq {
 
   public void setFetchChild(Boolean fetchChild) {
     this.fetchChild = fetchChild;
+  }
+
+  public Boolean getWithAgentDepartment() {
+    return this.withAgentDepartment;
+  }
+
+  public void setWithAgentDepartment(Boolean withAgentDepartment) {
+    this.withAgentDepartment = withAgentDepartment;
   }
 
   public Integer getPageSize() {
@@ -148,6 +165,12 @@ public class ChildrenDepartmentReq {
      */
     this.fetchChild = builder.fetchChild;
     /**
+     * 查询结果是否包含智能体员工部门
+     *
+     * <p>示例值：
+     */
+    this.withAgentDepartment = builder.withAgentDepartment;
+    /**
      * 分页大小，用于限制一次请求所返回的数据条目数。
      *
      * <p>示例值：10
@@ -176,6 +199,7 @@ public class ChildrenDepartmentReq {
     private Boolean
         fetchChild; // 是否递归获取子部门。取值为 true 时，接口会递归查询当前部门下所有层级的子部门信息。;;**可选值有：**;;- true：是;-
     // false（默认值）：否
+    private Boolean withAgentDepartment; // 查询结果是否包含智能体员工部门
     private Integer pageSize; // 分页大小，用于限制一次请求所返回的数据条目数。
     private String
         pageToken; // 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该page_token 获取查询结果
@@ -252,6 +276,19 @@ public class ChildrenDepartmentReq {
      */
     public Builder fetchChild(Boolean fetchChild) {
       this.fetchChild = fetchChild;
+      return this;
+    }
+
+    /**
+     * 查询结果是否包含智能体员工部门
+     *
+     * <p>示例值：
+     *
+     * @param withAgentDepartment
+     * @return
+     */
+    public Builder withAgentDepartment(Boolean withAgentDepartment) {
+      this.withAgentDepartment = withAgentDepartment;
       return this;
     }
 

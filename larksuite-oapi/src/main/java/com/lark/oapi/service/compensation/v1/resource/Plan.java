@@ -59,7 +59,7 @@ public class Plan {
             reqOptions,
             "GET",
             "/open-apis/compensation/v1/plans",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
             req);
 
     // 反序列化
@@ -104,7 +104,7 @@ public class Plan {
             reqOptions,
             "GET",
             "/open-apis/compensation/v1/plans",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
             req);
 
     // 反序列化

@@ -110,7 +110,7 @@ public class CostCenter {
    * 是否优先使用手动编码。设置为 true 时，即使开启了自动编码功能，系统也会优先采用请求中传入的手动编码值；仅当未传入手动编码时，才回退至自动编码。设置为 false
    * 或未传入时，遵循系统默认的编码策略。
    *
-   * <p>示例值：
+   * <p>示例值：“A1011”
    */
   @SerializedName("is_prefer_manual_encoding")
   private Boolean isPreferManualEncoding;
@@ -286,7 +286,7 @@ public class CostCenter {
      * 是否优先使用手动编码。设置为 true 时，即使开启了自动编码功能，系统也会优先采用请求中传入的手动编码值；仅当未传入手动编码时，才回退至自动编码。设置为 false
      * 或未传入时，遵循系统默认的编码策略。
      *
-     * <p>示例值：
+     * <p>示例值：“A1011”
      */
     this.isPreferManualEncoding = builder.isPreferManualEncoding;
   }
@@ -374,7 +374,7 @@ public class CostCenter {
      * 是否优先使用手动编码。设置为 true 时，即使开启了自动编码功能，系统也会优先采用请求中传入的手动编码值；仅当未传入手动编码时，才回退至自动编码。设置为 false
      * 或未传入时，遵循系统默认的编码策略。
      *
-     * <p>示例值：
+     * <p>示例值：“A1011”
      */
     private Boolean isPreferManualEncoding;
 
@@ -526,7 +526,7 @@ public class CostCenter {
      * 是否优先使用手动编码。设置为 true 时，即使开启了自动编码功能，系统也会优先采用请求中传入的手动编码值；仅当未传入手动编码时，才回退至自动编码。设置为 false
      * 或未传入时，遵循系统默认的编码策略。
      *
-     * <p>示例值：
+     * <p>示例值：“A1011”
      *
      * @param isPreferManualEncoding
      * @return

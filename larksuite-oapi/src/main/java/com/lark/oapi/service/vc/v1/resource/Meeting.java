@@ -230,7 +230,7 @@ public class Meeting {
   /**
    * 邀请参会人，邀请参会人进入会议。
    *
-   * <p>发起邀请的操作者必须具有相应的权限（如果操作者为用户，则必须在会中），如果会议被锁定、或参会人数如果达到上限，则会邀请失败 ;
+   * <p>发起邀请的操作者必须具有相应的权限并处于会中状态。发起批量邀请时，操作者还须为会议主持人或联席主持人；会议被锁定时，仅主持人可邀请；参会人数达到上限时，邀请失败。 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=invite&project=vc&resource=meeting&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=invite&project=vc&resource=meeting&version=v1</a>
@@ -280,7 +280,7 @@ public class Meeting {
   /**
    * 邀请参会人，邀请参会人进入会议。
    *
-   * <p>发起邀请的操作者必须具有相应的权限（如果操作者为用户，则必须在会中），如果会议被锁定、或参会人数如果达到上限，则会邀请失败 ;
+   * <p>发起邀请的操作者必须具有相应的权限并处于会中状态。发起批量邀请时，操作者还须为会议主持人或联席主持人；会议被锁定时，仅主持人可邀请；参会人数达到上限时，邀请失败。 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=invite&project=vc&resource=meeting&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=invite&project=vc&resource=meeting&version=v1</a>
@@ -349,7 +349,7 @@ public class Meeting {
             reqOptions,
             "POST",
             "/open-apis/vc/v1/meetings/:meeting_id/kickout",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -395,7 +395,7 @@ public class Meeting {
             reqOptions,
             "POST",
             "/open-apis/vc/v1/meetings/:meeting_id/kickout",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -543,7 +543,7 @@ public class Meeting {
             reqOptions,
             "POST",
             "/open-apis/vc/v1/meetings/search",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -588,7 +588,7 @@ public class Meeting {
             reqOptions,
             "POST",
             "/open-apis/vc/v1/meetings/search",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

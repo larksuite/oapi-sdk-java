@@ -301,6 +301,14 @@ public class JobData {
   @SerializedName("work_calendar_id")
   private String workCalendarId;
 
+  /**
+   * social_security_city_china_only
+   *
+   * <p>示例值：example
+   */
+  @SerializedName("social_security_city_china_only")
+  private String socialSecurityCityChinaOnly;
+
   public String getId() {
     return this.id;
   }
@@ -573,6 +581,14 @@ public class JobData {
     this.workCalendarId = workCalendarId;
   }
 
+  public String getSocialSecurityCityChinaOnly() {
+    return this.socialSecurityCityChinaOnly;
+  }
+
+  public void setSocialSecurityCityChinaOnly(String socialSecurityCityChinaOnly) {
+    this.socialSecurityCityChinaOnly = socialSecurityCityChinaOnly;
+  }
+
   // builder 开始
   public JobData() {}
 
@@ -793,6 +809,12 @@ public class JobData {
      * <p>示例值：6969087376740236087
      */
     this.workCalendarId = builder.workCalendarId;
+    /**
+     * social_security_city_china_only
+     *
+     * <p>示例值：example
+     */
+    this.socialSecurityCityChinaOnly = builder.socialSecurityCityChinaOnly;
   }
 
   public static class Builder {
@@ -1045,6 +1067,13 @@ public class JobData {
      * <p>示例值：6969087376740236087
      */
     private String workCalendarId;
+
+    /**
+     * social_security_city_china_only
+     *
+     * <p>示例值：example
+     */
+    private String socialSecurityCityChinaOnly;
 
     /**
      * 任职信息 ID
@@ -1497,6 +1526,19 @@ public class JobData {
      */
     public Builder workCalendarId(String workCalendarId) {
       this.workCalendarId = workCalendarId;
+      return this;
+    }
+
+    /**
+     * social_security_city_china_only
+     *
+     * <p>示例值：example
+     *
+     * @param socialSecurityCityChinaOnly
+     * @return
+     */
+    public Builder socialSecurityCityChinaOnly(String socialSecurityCityChinaOnly) {
+      this.socialSecurityCityChinaOnly = socialSecurityCityChinaOnly;
       return this;
     }
 

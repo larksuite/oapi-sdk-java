@@ -97,6 +97,14 @@ public class KeyResult {
   @SerializedName("deadline")
   private String deadline;
 
+  /**
+   * 关键结果是否为草稿态
+   *
+   * <p>示例值：
+   */
+  @SerializedName("is_draft")
+  private Boolean isDraft;
+
   public String getId() {
     return this.id;
   }
@@ -177,6 +185,14 @@ public class KeyResult {
     this.deadline = deadline;
   }
 
+  public Boolean getIsDraft() {
+    return this.isDraft;
+  }
+
+  public void setIsDraft(Boolean isDraft) {
+    this.isDraft = isDraft;
+  }
+
   // builder 开始
   public KeyResult() {}
 
@@ -241,6 +257,12 @@ public class KeyResult {
      * <p>示例值：1760604634563
      */
     this.deadline = builder.deadline;
+    /**
+     * 关键结果是否为草稿态
+     *
+     * <p>示例值：
+     */
+    this.isDraft = builder.isDraft;
   }
 
   public static class Builder {
@@ -313,6 +335,13 @@ public class KeyResult {
      * <p>示例值：1760604634563
      */
     private String deadline;
+
+    /**
+     * 关键结果是否为草稿态
+     *
+     * <p>示例值：
+     */
+    private Boolean isDraft;
 
     /**
      * 关键结果的 ID
@@ -441,6 +470,19 @@ public class KeyResult {
      */
     public Builder deadline(String deadline) {
       this.deadline = deadline;
+      return this;
+    }
+
+    /**
+     * 关键结果是否为草稿态
+     *
+     * <p>示例值：
+     *
+     * @param isDraft
+     * @return
+     */
+    public Builder isDraft(Boolean isDraft) {
+      this.isDraft = isDraft;
       return this;
     }
 

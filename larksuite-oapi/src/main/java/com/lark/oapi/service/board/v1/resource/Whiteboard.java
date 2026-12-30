@@ -63,7 +63,7 @@ public class Whiteboard {
             reqOptions,
             "GET",
             "/open-apis/board/v1/whiteboards/:whiteboard_id/download_as_image",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     if (httpResponse.getStatusCode() == 200) {
@@ -121,7 +121,7 @@ public class Whiteboard {
             reqOptions,
             "GET",
             "/open-apis/board/v1/whiteboards/:whiteboard_id/download_as_image",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 下载请求，返回流

@@ -35,6 +35,22 @@ public class P2TaskUpdateUserAccessV2Data {
   @SerializedName("task_guid")
   private String taskGuid;
 
+  /**
+   * 本次执行轮次标识；task_agent_start/task_agent_stop 事件提供，普通任务更新事件不提供。
+   *
+   * <p>示例值：8e0524a1-0a1c-4a22-98fc-c02b9b3ccdeb
+   */
+  @SerializedName("execution_id")
+  private String executionId;
+
+  /**
+   * 受控执行命令；START 表示开始，STOP 表示停止；普通任务更新事件不提供。
+   *
+   * <p>示例值：START
+   */
+  @SerializedName("action")
+  private String action;
+
   public String[] getEventTypes() {
     return this.eventTypes;
   }
@@ -49,5 +65,21 @@ public class P2TaskUpdateUserAccessV2Data {
 
   public void setTaskGuid(String taskGuid) {
     this.taskGuid = taskGuid;
+  }
+
+  public String getExecutionId() {
+    return this.executionId;
+  }
+
+  public void setExecutionId(String executionId) {
+    this.executionId = executionId;
+  }
+
+  public String getAction() {
+    return this.action;
+  }
+
+  public void setAction(String action) {
+    this.action = action;
   }
 }

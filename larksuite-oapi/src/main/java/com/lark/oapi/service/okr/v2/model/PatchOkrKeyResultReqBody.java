@@ -41,6 +41,14 @@ public class PatchOkrKeyResultReqBody {
   @SerializedName("deadline")
   private String deadline;
 
+  /**
+   * 是否为操作草稿关键结果
+   *
+   * <p>示例值：
+   */
+  @SerializedName("apply_to_draft")
+  private Boolean applyToDraft;
+
   public ContentBlock getContent() {
     return this.content;
   }
@@ -65,6 +73,14 @@ public class PatchOkrKeyResultReqBody {
     this.deadline = deadline;
   }
 
+  public Boolean getApplyToDraft() {
+    return this.applyToDraft;
+  }
+
+  public void setApplyToDraft(Boolean applyToDraft) {
+    this.applyToDraft = applyToDraft;
+  }
+
   // builder 开始
   public PatchOkrKeyResultReqBody() {}
 
@@ -87,6 +103,12 @@ public class PatchOkrKeyResultReqBody {
      * <p>示例值：1760604634563
      */
     this.deadline = builder.deadline;
+    /**
+     * 是否为操作草稿关键结果
+     *
+     * <p>示例值：
+     */
+    this.applyToDraft = builder.applyToDraft;
   }
 
   public static class Builder {
@@ -110,6 +132,13 @@ public class PatchOkrKeyResultReqBody {
      * <p>示例值：1760604634563
      */
     private String deadline;
+
+    /**
+     * 是否为操作草稿关键结果
+     *
+     * <p>示例值：
+     */
+    private Boolean applyToDraft;
 
     /**
      * 关键结果的内容
@@ -147,6 +176,19 @@ public class PatchOkrKeyResultReqBody {
      */
     public Builder deadline(String deadline) {
       this.deadline = deadline;
+      return this;
+    }
+
+    /**
+     * 是否为操作草稿关键结果
+     *
+     * <p>示例值：
+     *
+     * @param applyToDraft
+     * @return
+     */
+    public Builder applyToDraft(Boolean applyToDraft) {
+      this.applyToDraft = applyToDraft;
       return this;
     }
 

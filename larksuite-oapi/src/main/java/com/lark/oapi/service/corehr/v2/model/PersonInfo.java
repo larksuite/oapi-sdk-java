@@ -591,6 +591,14 @@ public class PersonInfo {
   @SerializedName("tax_info_mys")
   private TaxInfoMys taxInfoMys;
 
+  /**
+   * 出生城市文本
+   *
+   * <p>示例值：example
+   */
+  @SerializedName("city_of_birth_text")
+  private String cityOfBirthText;
+
   public String getPersonId() {
     return this.personId;
   }
@@ -1159,6 +1167,14 @@ public class PersonInfo {
     this.taxInfoMys = taxInfoMys;
   }
 
+  public String getCityOfBirthText() {
+    return this.cityOfBirthText;
+  }
+
+  public void setCityOfBirthText(String cityOfBirthText) {
+    this.cityOfBirthText = cityOfBirthText;
+  }
+
   // builder 开始
   public PersonInfo() {}
 
@@ -1596,6 +1612,12 @@ public class PersonInfo {
      * <p>示例值：
      */
     this.taxInfoMys = builder.taxInfoMys;
+    /**
+     * 出生城市文本
+     *
+     * <p>示例值：example
+     */
+    this.cityOfBirthText = builder.cityOfBirthText;
   }
 
   public static class Builder {
@@ -2102,6 +2124,13 @@ public class PersonInfo {
      * <p>示例值：
      */
     private TaxInfoMys taxInfoMys;
+
+    /**
+     * 出生城市文本
+     *
+     * <p>示例值：example
+     */
+    private String cityOfBirthText;
 
     /**
      * 个人信息 ID
@@ -3030,6 +3059,19 @@ public class PersonInfo {
      */
     public Builder taxInfoMys(TaxInfoMys taxInfoMys) {
       this.taxInfoMys = taxInfoMys;
+      return this;
+    }
+
+    /**
+     * 出生城市文本
+     *
+     * <p>示例值：example
+     *
+     * @param cityOfBirthText
+     * @return
+     */
+    public Builder cityOfBirthText(String cityOfBirthText) {
+      this.cityOfBirthText = cityOfBirthText;
       return this;
     }
 

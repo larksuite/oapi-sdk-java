@@ -152,6 +152,30 @@ public class UpdateMessageRespBody {
   @SerializedName("thread_message_position")
   private String threadMessagePosition;
 
+  /**
+   * 话题回复的时候，选择了同步发送到群时相关的信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("sync_to_chat_info")
+  private SyncToChatInfo syncToChatInfo;
+
+  /**
+   * 群类型
+   *
+   * <p>示例值：p2p
+   */
+  @SerializedName("chat_type")
+  private String chatType;
+
+  /**
+   * 群默认名称
+   *
+   * <p>示例值：群聊名
+   */
+  @SerializedName("chat_default_name")
+  private String chatDefaultName;
+
   public String getMessageId() {
     return this.messageId;
   }
@@ -286,5 +310,29 @@ public class UpdateMessageRespBody {
 
   public void setThreadMessagePosition(String threadMessagePosition) {
     this.threadMessagePosition = threadMessagePosition;
+  }
+
+  public SyncToChatInfo getSyncToChatInfo() {
+    return this.syncToChatInfo;
+  }
+
+  public void setSyncToChatInfo(SyncToChatInfo syncToChatInfo) {
+    this.syncToChatInfo = syncToChatInfo;
+  }
+
+  public String getChatType() {
+    return this.chatType;
+  }
+
+  public void setChatType(String chatType) {
+    this.chatType = chatType;
+  }
+
+  public String getChatDefaultName() {
+    return this.chatDefaultName;
+  }
+
+  public void setChatDefaultName(String chatDefaultName) {
+    this.chatDefaultName = chatDefaultName;
   }
 }

@@ -105,6 +105,14 @@ public class SignatureFile {
   @SerializedName("sign_url")
   private String signUrl;
 
+  /**
+   * 电子签文件使用的字段信息列表
+   *
+   * <p>示例值：
+   */
+  @SerializedName("using_fields")
+  private SignatureFileUsingFieldInfo[] usingFields;
+
   public String getSignatureFileId() {
     return this.signatureFileId;
   }
@@ -193,6 +201,14 @@ public class SignatureFile {
     this.signUrl = signUrl;
   }
 
+  public SignatureFileUsingFieldInfo[] getUsingFields() {
+    return this.usingFields;
+  }
+
+  public void setUsingFields(SignatureFileUsingFieldInfo[] usingFields) {
+    this.usingFields = usingFields;
+  }
+
   // builder 开始
   public SignatureFile() {}
 
@@ -263,6 +279,12 @@ public class SignatureFile {
      * <p>示例值：https://www.letsign.com/v2/saas/sign?signCode=05325cb58b77484f92d4b145c18222cf&taskCode=batch-0-4639de2ddcb54439b7f31517a17b7b4c
      */
     this.signUrl = builder.signUrl;
+    /**
+     * 电子签文件使用的字段信息列表
+     *
+     * <p>示例值：
+     */
+    this.usingFields = builder.usingFields;
   }
 
   public static class Builder {
@@ -342,6 +364,13 @@ public class SignatureFile {
      * <p>示例值：https://www.letsign.com/v2/saas/sign?signCode=05325cb58b77484f92d4b145c18222cf&taskCode=batch-0-4639de2ddcb54439b7f31517a17b7b4c
      */
     private String signUrl;
+
+    /**
+     * 电子签文件使用的字段信息列表
+     *
+     * <p>示例值：
+     */
+    private SignatureFileUsingFieldInfo[] usingFields;
 
     /**
      * 电子签文件ID
@@ -483,6 +512,19 @@ public class SignatureFile {
      */
     public Builder signUrl(String signUrl) {
       this.signUrl = signUrl;
+      return this;
+    }
+
+    /**
+     * 电子签文件使用的字段信息列表
+     *
+     * <p>示例值：
+     *
+     * @param usingFields
+     * @return
+     */
+    public Builder usingFields(SignatureFileUsingFieldInfo[] usingFields) {
+      this.usingFields = usingFields;
       return this;
     }
 

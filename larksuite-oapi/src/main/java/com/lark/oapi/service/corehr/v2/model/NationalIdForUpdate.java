@@ -20,7 +20,7 @@ public class NationalIdForUpdate {
   /**
    * 国家 / 地区
    *
-   * <p>示例值：
+   * <p>示例值：6862995757234914824
    */
   @SerializedName("country_region_id")
   private String countryRegionId;
@@ -28,7 +28,7 @@ public class NationalIdForUpdate {
   /**
    * 国家证件类型
    *
-   * <p>示例值：
+   * <p>示例值：6863330041896371725
    */
   @SerializedName("national_id_type_id")
   private String nationalIdTypeId;
@@ -36,23 +36,23 @@ public class NationalIdForUpdate {
   /**
    * 证件号码
    *
-   * <p>示例值：
+   * <p>示例值：1231131333
    */
   @SerializedName("national_id_number")
   private String nationalIdNumber;
 
   /**
-   * 证件签发日期，格式："YYYY-MM-DD"
+   * 证件签发日期
    *
-   * <p>示例值：
+   * <p>示例值：2020-04-01
    */
   @SerializedName("issue_date")
   private String issueDate;
 
   /**
-   * 证件到期日期，格式："YYYY-MM-DD"
+   * 证件到期日期
    *
-   * <p>示例值：
+   * <p>示例值：2020-05-21
    */
   @SerializedName("expiration_date")
   private String expirationDate;
@@ -60,7 +60,7 @@ public class NationalIdForUpdate {
   /**
    * 证件签发机构
    *
-   * <p>示例值：
+   * <p>示例值：北京市公安局
    */
   @SerializedName("issued_by")
   private String issuedBy;
@@ -184,37 +184,37 @@ public class NationalIdForUpdate {
     /**
      * 国家 / 地区
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      */
     this.countryRegionId = builder.countryRegionId;
     /**
      * 国家证件类型
      *
-     * <p>示例值：
+     * <p>示例值：6863330041896371725
      */
     this.nationalIdTypeId = builder.nationalIdTypeId;
     /**
      * 证件号码
      *
-     * <p>示例值：
+     * <p>示例值：1231131333
      */
     this.nationalIdNumber = builder.nationalIdNumber;
     /**
-     * 证件签发日期，格式："YYYY-MM-DD"
+     * 证件签发日期
      *
-     * <p>示例值：
+     * <p>示例值：2020-04-01
      */
     this.issueDate = builder.issueDate;
     /**
-     * 证件到期日期，格式："YYYY-MM-DD"
+     * 证件到期日期
      *
-     * <p>示例值：
+     * <p>示例值：2020-05-21
      */
     this.expirationDate = builder.expirationDate;
     /**
      * 证件签发机构
      *
-     * <p>示例值：
+     * <p>示例值：北京市公安局
      */
     this.issuedBy = builder.issuedBy;
     /**
@@ -247,42 +247,42 @@ public class NationalIdForUpdate {
     /**
      * 国家 / 地区
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      */
     private String countryRegionId;
 
     /**
      * 国家证件类型
      *
-     * <p>示例值：
+     * <p>示例值：6863330041896371725
      */
     private String nationalIdTypeId;
 
     /**
      * 证件号码
      *
-     * <p>示例值：
+     * <p>示例值：1231131333
      */
     private String nationalIdNumber;
 
     /**
-     * 证件签发日期，格式："YYYY-MM-DD"
+     * 证件签发日期
      *
-     * <p>示例值：
+     * <p>示例值：2020-04-01
      */
     private String issueDate;
 
     /**
-     * 证件到期日期，格式："YYYY-MM-DD"
+     * 证件到期日期
      *
-     * <p>示例值：
+     * <p>示例值：2020-05-21
      */
     private String expirationDate;
 
     /**
      * 证件签发机构
      *
-     * <p>示例值：
+     * <p>示例值：北京市公安局
      */
     private String issuedBy;
 
@@ -317,7 +317,7 @@ public class NationalIdForUpdate {
     /**
      * 国家 / 地区
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      *
      * @param countryRegionId
      * @return
@@ -330,7 +330,7 @@ public class NationalIdForUpdate {
     /**
      * 国家证件类型
      *
-     * <p>示例值：
+     * <p>示例值：6863330041896371725
      *
      * @param nationalIdTypeId
      * @return
@@ -343,7 +343,7 @@ public class NationalIdForUpdate {
     /**
      * 证件号码
      *
-     * <p>示例值：
+     * <p>示例值：1231131333
      *
      * @param nationalIdNumber
      * @return
@@ -354,9 +354,9 @@ public class NationalIdForUpdate {
     }
 
     /**
-     * 证件签发日期，格式："YYYY-MM-DD"
+     * 证件签发日期
      *
-     * <p>示例值：
+     * <p>示例值：2020-04-01
      *
      * @param issueDate
      * @return
@@ -367,9 +367,9 @@ public class NationalIdForUpdate {
     }
 
     /**
-     * 证件到期日期，格式："YYYY-MM-DD"
+     * 证件到期日期
      *
-     * <p>示例值：
+     * <p>示例值：2020-05-21
      *
      * @param expirationDate
      * @return
@@ -382,7 +382,7 @@ public class NationalIdForUpdate {
     /**
      * 证件签发机构
      *
-     * <p>示例值：
+     * <p>示例值：北京市公安局
      *
      * @param issuedBy
      * @return

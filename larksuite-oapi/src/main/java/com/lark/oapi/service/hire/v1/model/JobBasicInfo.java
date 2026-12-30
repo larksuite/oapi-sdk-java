@@ -57,7 +57,7 @@ public class JobBasicInfo {
   private String requirement;
 
   /**
-   * 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+   * 雇佣类型
    *
    * <p>示例值：
    */
@@ -65,7 +65,7 @@ public class JobBasicInfo {
   private JobDetailRecruitmentType recruitmentType;
 
   /**
-   * 职位部门
+   * 部门
    *
    * <p>示例值：
    */
@@ -211,13 +211,13 @@ public class JobBasicInfo {
      */
     this.requirement = builder.requirement;
     /**
-     * 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+     * 雇佣类型
      *
      * <p>示例值：
      */
     this.recruitmentType = builder.recruitmentType;
     /**
-     * 职位部门
+     * 部门
      *
      * <p>示例值：
      */
@@ -279,14 +279,14 @@ public class JobBasicInfo {
     private String requirement;
 
     /**
-     * 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+     * 雇佣类型
      *
      * <p>示例值：
      */
     private JobDetailRecruitmentType recruitmentType;
 
     /**
-     * 职位部门
+     * 部门
      *
      * <p>示例值：
      */
@@ -379,7 +379,7 @@ public class JobBasicInfo {
     }
 
     /**
-     * 职位雇佣类型，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中职位性质/雇佣类型（recruitment_type）枚举定义」
+     * 雇佣类型
      *
      * <p>示例值：
      *
@@ -392,7 +392,7 @@ public class JobBasicInfo {
     }
 
     /**
-     * 职位部门
+     * 部门
      *
      * <p>示例值：
      *

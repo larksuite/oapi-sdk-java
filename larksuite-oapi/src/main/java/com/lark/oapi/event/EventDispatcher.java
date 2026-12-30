@@ -138,8 +138,8 @@ public class EventDispatcher implements IHandler {
     }
     String receivedToken = token.getAsString();
     return MessageDigest.isEqual(
-            verificationToken.getBytes(StandardCharsets.UTF_8),
-            receivedToken.getBytes(StandardCharsets.UTF_8));
+        verificationToken.getBytes(StandardCharsets.UTF_8),
+        receivedToken.getBytes(StandardCharsets.UTF_8));
   }
 
   private boolean verifySign(EventReq eventReq, String encryptKey) throws NoSuchAlgorithmException {
@@ -306,12 +306,14 @@ public class EventDispatcher implements IHandler {
       String encryptKey = credentials.getEncryptKey();
       String verificationToken = credentials.getVerificationToken();
       // 解析请求，如果需要的话
-      String cipherEventJsonStr = webhookCredentialsProvider == null
-          ? parseReq(eventReq) : parseReq(eventReq, encryptKey);
+      String cipherEventJsonStr =
+          webhookCredentialsProvider == null ? parseReq(eventReq) : parseReq(eventReq, encryptKey);
 
       // 解密请求，如果需要的话
-      String plainEventJsonStr = webhookCredentialsProvider == null
-          ? decryptEvent(cipherEventJsonStr) : decryptEvent(cipherEventJsonStr, encryptKey);
+      String plainEventJsonStr =
+          webhookCredentialsProvider == null
+              ? decryptEvent(cipherEventJsonStr)
+              : decryptEvent(cipherEventJsonStr, encryptKey);
 
       // 解析关键字段
       Fuzzy fuzzy = Jsons.DEFAULT.fromJson(plainEventJsonStr, Fuzzy.class);
@@ -329,7 +331,8 @@ public class EventDispatcher implements IHandler {
       String reqType = fuzzy.getType();
 
       // Plaintext requests must authenticate before any handler is invoked.
-      if (Strings.isEmpty(encryptKey) && Strings.isNotEmpty(verificationToken)
+      if (Strings.isEmpty(encryptKey)
+          && Strings.isNotEmpty(verificationToken)
           && !verifyToken(plainEventJsonStr, verificationToken)) {
         throw new IllegalArgumentException("invalid verification token");
       }
@@ -342,7 +345,8 @@ public class EventDispatcher implements IHandler {
       }
 
       // 处理逻辑
-      return doHandle(plainEventJsonStr, eventType, reqType, challenge, eventReq, verificationToken);
+      return doHandle(
+          plainEventJsonStr, eventType, reqType, challenge, eventReq, verificationToken);
     } catch (Throwable e) {
       log.error(
           "handle event failed,httpPath:{},requestId:{},err:",
@@ -372,7 +376,8 @@ public class EventDispatcher implements IHandler {
     }
     try {
       WebhookCredentials credentials = webhookCredentialsProvider.getCredentials();
-      if (credentials == null || credentials.getEncryptKey() == null
+      if (credentials == null
+          || credentials.getEncryptKey() == null
           || credentials.getVerificationToken() == null) {
         throw new IllegalArgumentException("invalid webhook credentials");
       }
@@ -399,16 +404,7 @@ public class EventDispatcher implements IHandler {
       this.eventType2EventHandler.put("app_ticket", new AppTicketEventHandler());
     }
 
-    /**
-     * Registers a provider read once per HTTP webhook, before parsing or authentication.
-     * The provider must be thread safe and prompt. Read locally cached credentials;
-     * any external I/O timeout is the provider's responsibility. Failures reject the
-     * request without using static credentials. Successful empty strings preserve
-     * static empty-string behavior. Trusted WebSocket dispatch does not call it.
-     *
-     * @param provider non-null credentials provider
-     * @return this builder
-     */
+    /** Register once at initialization; resolve one snapshot per HTTP webhook. */
     public Builder webhookCredentialsProvider(WebhookCredentialsProvider provider) {
       if (provider == null) {
         throw new IllegalArgumentException("webhook credentials provider is required");
@@ -2066,6 +2062,23 @@ public class EventDispatcher implements IHandler {
     }
 
     /**
+     * 入职信息变更,待入职信息更新后，触发此事件，包括：;- 在飞书人事-入职系统更新待入职;-
+     * 通过开放平台接口[更新待入职](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/pre_hire/patch)
+     *
+     * <p>事件描述文档链接:<a href=""></a>
+     *
+     * @param handler
+     * @return
+     */
+    public Builder onP2PreHireUpdatedV2(CorehrService.P2PreHireUpdatedV2Handler handler) {
+      if (eventType2EventHandler.containsKey("corehr.pre_hire.updated_v2")) {
+        throw new EventTypeAlreadyHasHandlerException("corehr.pre_hire.updated_v2");
+      }
+      eventType2EventHandler.put("corehr.pre_hire.updated_v2", handler);
+      return this;
+    }
+
+    /**
      * 试用期状态变更,当试用期记录状态发生变更时，触发该事件。
      *
      * <p>事件描述文档链接:<a href=""></a>
@@ -2178,6 +2191,41 @@ public class EventDispatcher implements IHandler {
         throw new EventTypeAlreadyHasHandlerException("corehr.process_comment_info.updated_v2");
       }
       eventType2EventHandler.put("corehr.process_comment_info.updated_v2", handler);
+      return this;
+    }
+
+    /**
+     * 被动离职补偿金计算状态变更,当被动离职补偿金测算状态发生变化时推送该事件。
+     *
+     * <p>事件描述文档链接:<a href=""></a>
+     *
+     * @param handler
+     * @return
+     */
+    public Builder onP2SeverancePayCalculateStatusUpdateV2(
+        CorehrService.P2SeverancePayCalculateStatusUpdateV2Handler handler) {
+      if (eventType2EventHandler.containsKey("corehr.severance_pay.calculate_status_update_v2")) {
+        throw new EventTypeAlreadyHasHandlerException(
+            "corehr.severance_pay.calculate_status_update_v2");
+      }
+      eventType2EventHandler.put("corehr.severance_pay.calculate_status_update_v2", handler);
+      return this;
+    }
+
+    /**
+     * 被动离职补偿金信息状态变更,当被动离职补偿金记录状态发生变化时推送该事件。
+     *
+     * <p>事件描述文档链接:<a href=""></a>
+     *
+     * @param handler
+     * @return
+     */
+    public Builder onP2SeverancePayStatusUpdateV2(
+        CorehrService.P2SeverancePayStatusUpdateV2Handler handler) {
+      if (eventType2EventHandler.containsKey("corehr.severance_pay.status_update_v2")) {
+        throw new EventTypeAlreadyHasHandlerException("corehr.severance_pay.status_update_v2");
+      }
+      eventType2EventHandler.put("corehr.severance_pay.status_update_v2", handler);
       return this;
     }
 
@@ -2885,7 +2933,7 @@ public class EventDispatcher implements IHandler {
     }
 
     /**
-     * 接收消息,机器人接收到用户/机器人发送的消息后触发此事件。
+     * 接收消息,机器人接收到用户/机器人发送的消息后触发此事件
      *
      * <p>事件描述文档链接:<a href=""></a>
      *
@@ -3327,6 +3375,22 @@ public class EventDispatcher implements IHandler {
         throw new EventTypeAlreadyHasHandlerException("task.task.update_user_access_v2");
       }
       eventType2EventHandler.put("task.task.update_user_access_v2", handler);
+      return this;
+    }
+
+    /**
+     * 会议开始,当会议开始时，系统会向订阅方推送此事件。
+     *
+     * <p>事件描述文档链接:<a href=""></a>
+     *
+     * @param handler
+     * @return
+     */
+    public Builder onP2BotMeetingStartedV1(VcService.P2BotMeetingStartedV1Handler handler) {
+      if (eventType2EventHandler.containsKey("vc.bot.meeting_started_v1")) {
+        throw new EventTypeAlreadyHasHandlerException("vc.bot.meeting_started_v1");
+      }
+      eventType2EventHandler.put("vc.bot.meeting_started_v1", handler);
       return this;
     }
 

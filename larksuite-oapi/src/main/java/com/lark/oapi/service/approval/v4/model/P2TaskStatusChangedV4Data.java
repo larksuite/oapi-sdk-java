@@ -72,6 +72,14 @@ public class P2TaskStatusChangedV4Data {
   @SerializedName("operate_time")
   private String operateTime;
 
+  /**
+   * 订阅用户id列表
+   *
+   * <p>示例值：
+   */
+  @SerializedName("subscriber_id_list")
+  private UserId[] subscriberIdList;
+
   public String getApprovalCode() {
     return this.approvalCode;
   }
@@ -126,5 +134,13 @@ public class P2TaskStatusChangedV4Data {
 
   public void setOperateTime(String operateTime) {
     this.operateTime = operateTime;
+  }
+
+  public UserId[] getSubscriberIdList() {
+    return this.subscriberIdList;
+  }
+
+  public void setSubscriberIdList(UserId[] subscriberIdList) {
+    this.subscriberIdList = subscriberIdList;
   }
 }

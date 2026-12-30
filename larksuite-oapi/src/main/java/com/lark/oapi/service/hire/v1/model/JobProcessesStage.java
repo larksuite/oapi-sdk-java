@@ -17,31 +17,31 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobProcessesStage {
   /**
-   * ID
+   * 阶段 ID
    *
-   * <p>示例值：123123123123123
+   * <p>示例值：6793210103211510024
    */
   @SerializedName("id")
   private String id;
 
   /**
-   * 中文名称
+   * 阶段中文名称
    *
-   * <p>示例值：名字
+   * <p>示例值：面试阶段
    */
   @SerializedName("zh_name")
   private String zhName;
 
   /**
-   * 英文名称
+   * 阶段英文名称
    *
-   * <p>示例值：name
+   * <p>示例值：Interivew
    */
   @SerializedName("en_name")
   private String enName;
 
   /**
-   * 1=筛选型, 2=评估型, 3=笔试型, 4=面试型, 5=Offer型, 6=待入职, 7=已入职, 8=其它类型, 255=系统默认，后端模型中并没有该字段，仅用于前端显示,
+   * 阶段类型
    *
    * <p>示例值：1
    */
@@ -85,25 +85,25 @@ public class JobProcessesStage {
 
   public JobProcessesStage(Builder builder) {
     /**
-     * ID
+     * 阶段 ID
      *
-     * <p>示例值：123123123123123
+     * <p>示例值：6793210103211510024
      */
     this.id = builder.id;
     /**
-     * 中文名称
+     * 阶段中文名称
      *
-     * <p>示例值：名字
+     * <p>示例值：面试阶段
      */
     this.zhName = builder.zhName;
     /**
-     * 英文名称
+     * 阶段英文名称
      *
-     * <p>示例值：name
+     * <p>示例值：Interivew
      */
     this.enName = builder.enName;
     /**
-     * 1=筛选型, 2=评估型, 3=笔试型, 4=面试型, 5=Offer型, 6=待入职, 7=已入职, 8=其它类型, 255=系统默认，后端模型中并没有该字段，仅用于前端显示,
+     * 阶段类型
      *
      * <p>示例值：1
      */
@@ -112,37 +112,37 @@ public class JobProcessesStage {
 
   public static class Builder {
     /**
-     * ID
+     * 阶段 ID
      *
-     * <p>示例值：123123123123123
+     * <p>示例值：6793210103211510024
      */
     private String id;
 
     /**
-     * 中文名称
+     * 阶段中文名称
      *
-     * <p>示例值：名字
+     * <p>示例值：面试阶段
      */
     private String zhName;
 
     /**
-     * 英文名称
+     * 阶段英文名称
      *
-     * <p>示例值：name
+     * <p>示例值：Interivew
      */
     private String enName;
 
     /**
-     * 1=筛选型, 2=评估型, 3=笔试型, 4=面试型, 5=Offer型, 6=待入职, 7=已入职, 8=其它类型, 255=系统默认，后端模型中并没有该字段，仅用于前端显示,
+     * 阶段类型
      *
      * <p>示例值：1
      */
     private Integer type;
 
     /**
-     * ID
+     * 阶段 ID
      *
-     * <p>示例值：123123123123123
+     * <p>示例值：6793210103211510024
      *
      * @param id
      * @return
@@ -153,9 +153,9 @@ public class JobProcessesStage {
     }
 
     /**
-     * 中文名称
+     * 阶段中文名称
      *
-     * <p>示例值：名字
+     * <p>示例值：面试阶段
      *
      * @param zhName
      * @return
@@ -166,9 +166,9 @@ public class JobProcessesStage {
     }
 
     /**
-     * 英文名称
+     * 阶段英文名称
      *
-     * <p>示例值：name
+     * <p>示例值：Interivew
      *
      * @param enName
      * @return
@@ -179,7 +179,7 @@ public class JobProcessesStage {
     }
 
     /**
-     * 1=筛选型, 2=评估型, 3=笔试型, 4=面试型, 5=Offer型, 6=待入职, 7=已入职, 8=其它类型, 255=系统默认，后端模型中并没有该字段，仅用于前端显示,
+     * 阶段类型
      *
      * <p>示例值：1
      *

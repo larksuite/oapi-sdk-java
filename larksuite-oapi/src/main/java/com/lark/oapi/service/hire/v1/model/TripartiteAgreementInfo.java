@@ -25,7 +25,8 @@ public class TripartiteAgreementInfo {
   private String id;
 
   /**
-   * 投递ID
+   * 投递
+   * ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
    *
    * <p>示例值：6930815272790114325
    */
@@ -55,6 +56,14 @@ public class TripartiteAgreementInfo {
    */
   @SerializedName("modify_time")
   private String modifyTime;
+
+  /**
+   * 三方协议详情跳转链接
+   *
+   * <p>示例值：https://example.com/tripartite-agreement/detail
+   */
+  @SerializedName("detail_url")
+  private String detailUrl;
 
   public String getId() {
     return this.id;
@@ -96,6 +105,14 @@ public class TripartiteAgreementInfo {
     this.modifyTime = modifyTime;
   }
 
+  public String getDetailUrl() {
+    return this.detailUrl;
+  }
+
+  public void setDetailUrl(String detailUrl) {
+    this.detailUrl = detailUrl;
+  }
+
   // builder 开始
   public TripartiteAgreementInfo() {}
 
@@ -107,7 +124,8 @@ public class TripartiteAgreementInfo {
      */
     this.id = builder.id;
     /**
-     * 投递ID
+     * 投递
+     * ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
      *
      * <p>示例值：6930815272790114325
      */
@@ -130,6 +148,12 @@ public class TripartiteAgreementInfo {
      * <p>示例值：1698292282661
      */
     this.modifyTime = builder.modifyTime;
+    /**
+     * 三方协议详情跳转链接
+     *
+     * <p>示例值：https://example.com/tripartite-agreement/detail
+     */
+    this.detailUrl = builder.detailUrl;
   }
 
   public static class Builder {
@@ -141,7 +165,8 @@ public class TripartiteAgreementInfo {
     private String id;
 
     /**
-     * 投递ID
+     * 投递
+     * ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
      *
      * <p>示例值：6930815272790114325
      */
@@ -169,6 +194,13 @@ public class TripartiteAgreementInfo {
     private String modifyTime;
 
     /**
+     * 三方协议详情跳转链接
+     *
+     * <p>示例值：https://example.com/tripartite-agreement/detail
+     */
+    private String detailUrl;
+
+    /**
      * 三方协议 ID
      *
      * <p>示例值：6930815272790114324
@@ -182,7 +214,8 @@ public class TripartiteAgreementInfo {
     }
 
     /**
-     * 投递ID
+     * 投递
+     * ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
      *
      * <p>示例值：6930815272790114325
      *
@@ -230,6 +263,19 @@ public class TripartiteAgreementInfo {
      */
     public Builder modifyTime(String modifyTime) {
       this.modifyTime = modifyTime;
+      return this;
+    }
+
+    /**
+     * 三方协议详情跳转链接
+     *
+     * <p>示例值：https://example.com/tripartite-agreement/detail
+     *
+     * @param detailUrl
+     * @return
+     */
+    public Builder detailUrl(String detailUrl) {
+      this.detailUrl = detailUrl;
       return this;
     }
 

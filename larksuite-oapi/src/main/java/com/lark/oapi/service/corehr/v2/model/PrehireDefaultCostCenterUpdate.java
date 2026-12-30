@@ -18,15 +18,18 @@ import com.lark.oapi.service.corehr.v2.enums.*;
 
 public class PrehireDefaultCostCenterUpdate {
   /**
-   * 成本中心
-   * ID，可以通过[搜索成本中心信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/cost_center/search)接口获取
+   * 成本中心 ID，可以通过【查询单个成本中心信息】接口获取对应的成本中心信息
    *
    * <p>示例值：6950635856373745165
    */
   @SerializedName("cost_center_id")
   private String costCenterId;
 
-  /** 示例值：false */
+  /**
+   * 是否继承岗位/部门的默认成本中心
+   *
+   * <p>示例值：false
+   */
   @SerializedName("is_herit")
   private Boolean isHerit;
 
@@ -51,31 +54,36 @@ public class PrehireDefaultCostCenterUpdate {
 
   public PrehireDefaultCostCenterUpdate(Builder builder) {
     /**
-     * 成本中心
-     * ID，可以通过[搜索成本中心信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/cost_center/search)接口获取
+     * 成本中心 ID，可以通过【查询单个成本中心信息】接口获取对应的成本中心信息
      *
      * <p>示例值：6950635856373745165
      */
     this.costCenterId = builder.costCenterId;
-    /** 示例值：false */
+    /**
+     * 是否继承岗位/部门的默认成本中心
+     *
+     * <p>示例值：false
+     */
     this.isHerit = builder.isHerit;
   }
 
   public static class Builder {
     /**
-     * 成本中心
-     * ID，可以通过[搜索成本中心信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/cost_center/search)接口获取
+     * 成本中心 ID，可以通过【查询单个成本中心信息】接口获取对应的成本中心信息
      *
      * <p>示例值：6950635856373745165
      */
     private String costCenterId;
 
-    /** 示例值：false */
+    /**
+     * 是否继承岗位/部门的默认成本中心
+     *
+     * <p>示例值：false
+     */
     private Boolean isHerit;
 
     /**
-     * 成本中心
-     * ID，可以通过[搜索成本中心信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/cost_center/search)接口获取
+     * 成本中心 ID，可以通过【查询单个成本中心信息】接口获取对应的成本中心信息
      *
      * <p>示例值：6950635856373745165
      *
@@ -88,7 +96,9 @@ public class PrehireDefaultCostCenterUpdate {
     }
 
     /**
-     * 示例值：false
+     * 是否继承岗位/部门的默认成本中心
+     *
+     * <p>示例值：false
      *
      * @param isHerit
      * @return

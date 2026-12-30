@@ -129,6 +129,14 @@ public class EventMessage {
   @SerializedName("lark_agent_context")
   private LarkAgentContext larkAgentContext;
 
+  /**
+   * 话题回复消息同步到群相关信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("sync_to_chat_info")
+  private SyncToChatInfo syncToChatInfo;
+
   public String getMessageId() {
     return this.messageId;
   }
@@ -233,6 +241,14 @@ public class EventMessage {
     this.larkAgentContext = larkAgentContext;
   }
 
+  public SyncToChatInfo getSyncToChatInfo() {
+    return this.syncToChatInfo;
+  }
+
+  public void setSyncToChatInfo(SyncToChatInfo syncToChatInfo) {
+    this.syncToChatInfo = syncToChatInfo;
+  }
+
   // builder 开始
   public EventMessage() {}
 
@@ -323,6 +339,12 @@ public class EventMessage {
      * <p>示例值：
      */
     this.larkAgentContext = builder.larkAgentContext;
+    /**
+     * 话题回复消息同步到群相关信息
+     *
+     * <p>示例值：
+     */
+    this.syncToChatInfo = builder.syncToChatInfo;
   }
 
   public static class Builder {
@@ -424,6 +446,13 @@ public class EventMessage {
      * <p>示例值：
      */
     private LarkAgentContext larkAgentContext;
+
+    /**
+     * 话题回复消息同步到群相关信息
+     *
+     * <p>示例值：
+     */
+    private SyncToChatInfo syncToChatInfo;
 
     /**
      * 消息 ID。由系统生成的唯一 ID 标识，基于该 ID
@@ -599,6 +628,19 @@ public class EventMessage {
      */
     public Builder larkAgentContext(LarkAgentContext larkAgentContext) {
       this.larkAgentContext = larkAgentContext;
+      return this;
+    }
+
+    /**
+     * 话题回复消息同步到群相关信息
+     *
+     * <p>示例值：
+     *
+     * @param syncToChatInfo
+     * @return
+     */
+    public Builder syncToChatInfo(SyncToChatInfo syncToChatInfo) {
+      this.syncToChatInfo = syncToChatInfo;
       return this;
     }
 

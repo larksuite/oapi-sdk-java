@@ -17,9 +17,9 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobDepartmentSimple {
   /**
-   * 部门 ID，与入参中的`department_id_type`类型一致
+   * 部门 ID
    *
-   * <p>示例值：7392444731470563625
+   * <p>示例值：od-xxxx
    */
   @SerializedName("id")
   private String id;
@@ -53,9 +53,9 @@ public class JobDepartmentSimple {
 
   public JobDepartmentSimple(Builder builder) {
     /**
-     * 部门 ID，与入参中的`department_id_type`类型一致
+     * 部门 ID
      *
-     * <p>示例值：7392444731470563625
+     * <p>示例值：od-xxxx
      */
     this.id = builder.id;
     /**
@@ -68,9 +68,9 @@ public class JobDepartmentSimple {
 
   public static class Builder {
     /**
-     * 部门 ID，与入参中的`department_id_type`类型一致
+     * 部门 ID
      *
-     * <p>示例值：7392444731470563625
+     * <p>示例值：od-xxxx
      */
     private String id;
 
@@ -82,9 +82,9 @@ public class JobDepartmentSimple {
     private I18n name;
 
     /**
-     * 部门 ID，与入参中的`department_id_type`类型一致
+     * 部门 ID
      *
-     * <p>示例值：7392444731470563625
+     * <p>示例值：od-xxxx
      *
      * @param id
      * @return

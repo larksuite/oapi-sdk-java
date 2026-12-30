@@ -171,7 +171,7 @@ public class File {
             reqOptions,
             "GET",
             "/open-apis/im/v1/files/:file_key",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     if (httpResponse.getStatusCode() == 200) {
@@ -232,7 +232,7 @@ public class File {
             reqOptions,
             "GET",
             "/open-apis/im/v1/files/:file_key",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 下载请求，返回流

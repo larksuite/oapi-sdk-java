@@ -28,6 +28,8 @@ import com.lark.oapi.service.mail.v1.resource.PublicMailboxMember;
 import com.lark.oapi.service.mail.v1.resource.User;
 import com.lark.oapi.service.mail.v1.resource.UserMailbox;
 import com.lark.oapi.service.mail.v1.resource.UserMailboxAlias;
+import com.lark.oapi.service.mail.v1.resource.UserMailboxAllowSender;
+import com.lark.oapi.service.mail.v1.resource.UserMailboxBlockedSender;
 import com.lark.oapi.service.mail.v1.resource.UserMailboxDraft;
 import com.lark.oapi.service.mail.v1.resource.UserMailboxEvent;
 import com.lark.oapi.service.mail.v1.resource.UserMailboxFolder;
@@ -56,6 +58,8 @@ public class MailService {
   private final User user; // user
   private final UserMailbox userMailbox; // user_mailbox
   private final UserMailboxAlias userMailboxAlias; // user_mailbox.alias
+  private final UserMailboxAllowSender userMailboxAllowSender; // user_mailbox.allow_sender
+  private final UserMailboxBlockedSender userMailboxBlockedSender; // user_mailbox.blocked_sender
   private final UserMailboxDraft userMailboxDraft; // user_mailbox.draft
   private final UserMailboxEvent userMailboxEvent; // user_mailbox.event
   private final UserMailboxFolder userMailboxFolder; // user_mailbox.folder
@@ -86,6 +90,8 @@ public class MailService {
     this.user = new User(config);
     this.userMailbox = new UserMailbox(config);
     this.userMailboxAlias = new UserMailboxAlias(config);
+    this.userMailboxAllowSender = new UserMailboxAllowSender(config);
+    this.userMailboxBlockedSender = new UserMailboxBlockedSender(config);
     this.userMailboxDraft = new UserMailboxDraft(config);
     this.userMailboxEvent = new UserMailboxEvent(config);
     this.userMailboxFolder = new UserMailboxFolder(config);
@@ -151,6 +157,14 @@ public class MailService {
 
   public UserMailboxAlias userMailboxAlias() {
     return userMailboxAlias;
+  }
+
+  public UserMailboxAllowSender userMailboxAllowSender() {
+    return userMailboxAllowSender;
+  }
+
+  public UserMailboxBlockedSender userMailboxBlockedSender() {
+    return userMailboxBlockedSender;
   }
 
   public UserMailboxDraft userMailboxDraft() {

@@ -91,6 +91,15 @@ public class ListFileCommentReq {
   @SerializedName("need_relation")
   private Boolean needRelation;
 
+  /**
+   * 评论排序方式；缺省为 comment_id_asc
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("order")
+  private String order;
+
   public String getFileType() {
     return this.fileType;
   }
@@ -153,6 +162,14 @@ public class ListFileCommentReq {
 
   public void setNeedRelation(Boolean needRelation) {
     this.needRelation = needRelation;
+  }
+
+  public String getOrder() {
+    return this.order;
+  }
+
+  public void setOrder(String order) {
+    this.order = order;
   }
 
   /**
@@ -226,6 +243,12 @@ public class ListFileCommentReq {
      */
     this.needRelation = builder.needRelation;
     /**
+     * 评论排序方式；缺省为 comment_id_asc
+     *
+     * <p>示例值：
+     */
+    this.order = builder.order;
+    /**
      * 云文档的 token。获取方式参考 [如何获取云文档相关
      * token](https://open.feishu.cn/document/ukTMukTMukTM/uczNzUjL3czM14yN3MTN#08bb5df6)。
      *
@@ -245,6 +268,7 @@ public class ListFileCommentReq {
     private String userIdType; // 此次调用中使用的用户ID的类型
     private Boolean needReaction; // 是否需要获取评论卡片上挂载的Reaction数据，默认值为false
     private Boolean needRelation; // 是否需要评论关系
+    private String order; // 评论排序方式；缺省为 comment_id_asc
 
     /**
      * 云文档类型
@@ -375,6 +399,32 @@ public class ListFileCommentReq {
      */
     public Builder needRelation(Boolean needRelation) {
       this.needRelation = needRelation;
+      return this;
+    }
+
+    /**
+     * 评论排序方式；缺省为 comment_id_asc
+     *
+     * <p>示例值：
+     *
+     * @param order
+     * @return
+     */
+    public Builder order(String order) {
+      this.order = order;
+      return this;
+    }
+
+    /**
+     * 评论排序方式；缺省为 comment_id_asc
+     *
+     * <p>示例值：
+     *
+     * @param order {@link com.lark.oapi.service.drive.v1.enums.ListFileCommentOrderEnum}
+     * @return
+     */
+    public Builder order(com.lark.oapi.service.drive.v1.enums.ListFileCommentOrderEnum order) {
+      this.order = order.getValue();
       return this;
     }
 

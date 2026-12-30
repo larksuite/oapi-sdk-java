@@ -305,6 +305,14 @@ public class Job {
   @SerializedName("target_major_list")
   private TargetMajorInfo[] targetMajorList;
 
+  /**
+   * 职位品牌
+   *
+   * <p>示例值：
+   */
+  @SerializedName("brand")
+  private JobBrand brand;
+
   public String getId() {
     return this.id;
   }
@@ -593,6 +601,14 @@ public class Job {
     this.targetMajorList = targetMajorList;
   }
 
+  public JobBrand getBrand() {
+    return this.brand;
+  }
+
+  public void setBrand(JobBrand brand) {
+    this.brand = brand;
+  }
+
   // builder 开始
   public Job() {}
 
@@ -814,6 +830,12 @@ public class Job {
      * <p>示例值：
      */
     this.targetMajorList = builder.targetMajorList;
+    /**
+     * 职位品牌
+     *
+     * <p>示例值：
+     */
+    this.brand = builder.brand;
   }
 
   public static class Builder {
@@ -1069,6 +1091,13 @@ public class Job {
      * <p>示例值：
      */
     private TargetMajorInfo[] targetMajorList;
+
+    /**
+     * 职位品牌
+     *
+     * <p>示例值：
+     */
+    private JobBrand brand;
 
     /**
      * 职位 ID（废弃字段，请忽略）
@@ -1536,6 +1565,19 @@ public class Job {
      */
     public Builder targetMajorList(TargetMajorInfo[] targetMajorList) {
       this.targetMajorList = targetMajorList;
+      return this;
+    }
+
+    /**
+     * 职位品牌
+     *
+     * <p>示例值：
+     *
+     * @param brand
+     * @return
+     */
+    public Builder brand(JobBrand brand) {
+      this.brand = brand;
       return this;
     }
 

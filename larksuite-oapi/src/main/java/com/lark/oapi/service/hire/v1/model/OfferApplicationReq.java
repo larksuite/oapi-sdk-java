@@ -28,9 +28,9 @@ public class OfferApplicationReq {
   private String userIdType;
 
   /**
-   * 此次调用中使用的部门 ID 的类型
+   * 此次调用中使用的部门 ID 类型。
    *
-   * <p>示例值：
+   * <p>示例值："open_department_id"
    */
   @Query
   @SerializedName("department_id_type")
@@ -39,7 +39,7 @@ public class OfferApplicationReq {
   /**
    * 此次调用中使用的「职级 ID」的类型
    *
-   * <p>示例值：
+   * <p>示例值："people_admin_job_level_id"
    */
   @Query
   @SerializedName("job_level_id_type")
@@ -48,7 +48,7 @@ public class OfferApplicationReq {
   /**
    * 此次调用中使用的「序列 ID」的类型
    *
-   * <p>示例值：
+   * <p>示例值："people_admin_job_category_id"
    */
   @Query
   @SerializedName("job_family_id_type")
@@ -57,7 +57,7 @@ public class OfferApplicationReq {
   /**
    * 此次调用中使用的「人员类型 ID」的类型
    *
-   * <p>示例值：
+   * <p>示例值："people_admin_employee_type_id"
    */
   @Query
   @SerializedName("employee_type_id_type")
@@ -104,9 +104,9 @@ public class OfferApplicationReq {
   }
 
   /**
-   * 投递ID
+   * 投递ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)获取
    *
-   * <p>示例值：12312312312
+   * <p>示例值：6949805467799537964
    */
   @Path
   @SerializedName("application_id")
@@ -131,40 +131,40 @@ public class OfferApplicationReq {
      */
     this.userIdType = builder.userIdType;
     /**
-     * 此次调用中使用的部门 ID 的类型
+     * 此次调用中使用的部门 ID 类型。
      *
-     * <p>示例值：
+     * <p>示例值："open_department_id"
      */
     this.departmentIdType = builder.departmentIdType;
     /**
      * 此次调用中使用的「职级 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值："people_admin_job_level_id"
      */
     this.jobLevelIdType = builder.jobLevelIdType;
     /**
      * 此次调用中使用的「序列 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值："people_admin_job_category_id"
      */
     this.jobFamilyIdType = builder.jobFamilyIdType;
     /**
      * 此次调用中使用的「人员类型 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值："people_admin_employee_type_id"
      */
     this.employeeTypeIdType = builder.employeeTypeIdType;
     /**
-     * 投递ID
+     * 投递ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)获取
      *
-     * <p>示例值：12312312312
+     * <p>示例值：6949805467799537964
      */
     this.applicationId = builder.applicationId;
   }
 
   public static class Builder {
     private String userIdType; // 用户 ID 类型
-    private String departmentIdType; // 此次调用中使用的部门 ID 的类型
+    private String departmentIdType; // 此次调用中使用的部门 ID 类型。
     private String jobLevelIdType; // 此次调用中使用的「职级 ID」的类型
     private String jobFamilyIdType; // 此次调用中使用的「序列 ID」的类型
     private String employeeTypeIdType; // 此次调用中使用的「人员类型 ID」的类型
@@ -183,9 +183,9 @@ public class OfferApplicationReq {
     }
 
     /**
-     * 此次调用中使用的部门 ID 的类型
+     * 此次调用中使用的部门 ID 类型。
      *
-     * <p>示例值：
+     * <p>示例值："open_department_id"
      *
      * @param departmentIdType
      * @return
@@ -198,7 +198,7 @@ public class OfferApplicationReq {
     /**
      * 此次调用中使用的「职级 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值："people_admin_job_level_id"
      *
      * @param jobLevelIdType
      * @return
@@ -211,7 +211,7 @@ public class OfferApplicationReq {
     /**
      * 此次调用中使用的「序列 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值："people_admin_job_category_id"
      *
      * @param jobFamilyIdType
      * @return
@@ -224,7 +224,7 @@ public class OfferApplicationReq {
     /**
      * 此次调用中使用的「人员类型 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值："people_admin_employee_type_id"
      *
      * @param employeeTypeIdType
      * @return
@@ -234,12 +234,13 @@ public class OfferApplicationReq {
       return this;
     }
 
-    private String applicationId; // 投递ID
+    private String
+        applicationId; // 投递ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)获取
 
     /**
-     * 投递ID
+     * 投递ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)获取
      *
-     * <p>示例值：12312312312
+     * <p>示例值：6949805467799537964
      *
      * @param applicationId
      * @return

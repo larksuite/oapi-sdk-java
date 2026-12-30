@@ -22,6 +22,7 @@ public enum UpdatePermissionMemberTypeEnum {
   WIKI_SPACE_MEMBER("wiki_space_member"), // 知识库成员。在知识库启用了成员分组功能后不支持该参数
   WIKI_SPACE_VIEWER("wiki_space_viewer"), // 知识库可阅读成员。仅在知识库启用了成员分组功能后才支持该参数
   WIKI_SPACE_EDITOR("wiki_space_editor"), // 知识库可编辑成员。仅在知识库启用了成员分组功能后才支持该参数
+  APP("app"), // 应用
   ;
   private String value;
 

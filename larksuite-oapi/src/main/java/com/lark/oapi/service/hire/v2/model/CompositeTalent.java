@@ -224,6 +224,14 @@ public class CompositeTalent {
   @SerializedName("note_list_v2")
   private TalentNote[] noteListV2;
 
+  /**
+   * 最高职级建议
+   *
+   * <p>示例值：
+   */
+  @SerializedName("top_degree_name")
+  private I18n topDegreeName;
+
   public String getTalentId() {
     return this.talentId;
   }
@@ -433,6 +441,14 @@ public class CompositeTalent {
     this.noteListV2 = noteListV2;
   }
 
+  public I18n getTopDegreeName() {
+    return this.topDegreeName;
+  }
+
+  public void setTopDegreeName(I18n topDegreeName) {
+    this.topDegreeName = topDegreeName;
+  }
+
   // builder 开始
   public CompositeTalent() {}
 
@@ -593,6 +609,12 @@ public class CompositeTalent {
      * <p>示例值：
      */
     this.noteListV2 = builder.noteListV2;
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    this.topDegreeName = builder.topDegreeName;
   }
 
   public static class Builder {
@@ -777,6 +799,13 @@ public class CompositeTalent {
      * <p>示例值：
      */
     private TalentNote[] noteListV2;
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    private I18n topDegreeName;
 
     /**
      * ID
@@ -1114,6 +1143,19 @@ public class CompositeTalent {
      */
     public Builder noteListV2(TalentNote[] noteListV2) {
       this.noteListV2 = noteListV2;
+      return this;
+    }
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     *
+     * @param topDegreeName
+     * @return
+     */
+    public Builder topDegreeName(I18n topDegreeName) {
+      this.topDegreeName = topDegreeName;
       return this;
     }
 

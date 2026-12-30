@@ -26,9 +26,9 @@ public class VisibilityEntity {
   private Integer type;
 
   /**
-   * 实体id
+   * 用户使用union_id，部门使用open_department_id, 群组使用open_chat_id
    *
-   * <p>示例值：1778597714404
+   * <p>示例值：oc_xxx
    */
   @SerializedName("entity_id")
   private String entityId;
@@ -60,9 +60,9 @@ public class VisibilityEntity {
      */
     this.type = builder.type;
     /**
-     * 实体id
+     * 用户使用union_id，部门使用open_department_id, 群组使用open_chat_id
      *
-     * <p>示例值：1778597714404
+     * <p>示例值：oc_xxx
      */
     this.entityId = builder.entityId;
   }
@@ -76,9 +76,9 @@ public class VisibilityEntity {
     private Integer type;
 
     /**
-     * 实体id
+     * 用户使用union_id，部门使用open_department_id, 群组使用open_chat_id
      *
-     * <p>示例值：1778597714404
+     * <p>示例值：oc_xxx
      */
     private String entityId;
 
@@ -111,9 +111,9 @@ public class VisibilityEntity {
     }
 
     /**
-     * 实体id
+     * 用户使用union_id，部门使用open_department_id, 群组使用open_chat_id
      *
-     * <p>示例值：1778597714404
+     * <p>示例值：oc_xxx
      *
      * @param entityId
      * @return

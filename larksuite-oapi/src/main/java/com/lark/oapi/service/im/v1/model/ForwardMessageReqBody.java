@@ -25,12 +25,28 @@ public class ForwardMessageReqBody {
   @SerializedName("receive_id")
   private String receiveId;
 
+  /**
+   * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+   *
+   * <p>示例值：delegated
+   */
+  @SerializedName("send_mode")
+  private String sendMode;
+
   public String getReceiveId() {
     return this.receiveId;
   }
 
   public void setReceiveId(String receiveId) {
     this.receiveId = receiveId;
+  }
+
+  public String getSendMode() {
+    return this.sendMode;
+  }
+
+  public void setSendMode(String sendMode) {
+    this.sendMode = sendMode;
   }
 
   // builder 开始
@@ -43,6 +59,12 @@ public class ForwardMessageReqBody {
      * <p>示例值：ou_a0553eda9014c201e6969b478895c230
      */
     this.receiveId = builder.receiveId;
+    /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     */
+    this.sendMode = builder.sendMode;
   }
 
   public static class Builder {
@@ -54,6 +76,13 @@ public class ForwardMessageReqBody {
     private String receiveId;
 
     /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     */
+    private String sendMode;
+
+    /**
      * 消息接收者 ID，ID 类型与 `receive_id_type` 的值一致。
      *
      * <p>示例值：ou_a0553eda9014c201e6969b478895c230
@@ -63,6 +92,19 @@ public class ForwardMessageReqBody {
      */
     public Builder receiveId(String receiveId) {
       this.receiveId = receiveId;
+      return this;
+    }
+
+    /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     *
+     * @param sendMode
+     * @return
+     */
+    public Builder sendMode(String sendMode) {
+      this.sendMode = sendMode;
       return this;
     }
 

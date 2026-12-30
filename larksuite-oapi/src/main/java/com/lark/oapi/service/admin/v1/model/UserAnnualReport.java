@@ -57,6 +57,14 @@ public class UserAnnualReport {
   @SerializedName("year_2025")
   private UserReport2025 year2025;
 
+  /**
+   * 2026用户年度报告
+   *
+   * <p>示例值：
+   */
+  @SerializedName("year_2026")
+  private UserReport2026 year2026;
+
   public UserReport2021 getYear2021() {
     return this.year2021;
   }
@@ -97,6 +105,14 @@ public class UserAnnualReport {
     this.year2025 = year2025;
   }
 
+  public UserReport2026 getYear2026() {
+    return this.year2026;
+  }
+
+  public void setYear2026(UserReport2026 year2026) {
+    this.year2026 = year2026;
+  }
+
   // builder 开始
   public UserAnnualReport() {}
 
@@ -131,6 +147,12 @@ public class UserAnnualReport {
      * <p>示例值：
      */
     this.year2025 = builder.year2025;
+    /**
+     * 2026用户年度报告
+     *
+     * <p>示例值：
+     */
+    this.year2026 = builder.year2026;
   }
 
   public static class Builder {
@@ -168,6 +190,13 @@ public class UserAnnualReport {
      * <p>示例值：
      */
     private UserReport2025 year2025;
+
+    /**
+     * 2026用户年度报告
+     *
+     * <p>示例值：
+     */
+    private UserReport2026 year2026;
 
     /**
      * 2021用户年度报告
@@ -231,6 +260,19 @@ public class UserAnnualReport {
      */
     public Builder year2025(UserReport2025 year2025) {
       this.year2025 = year2025;
+      return this;
+    }
+
+    /**
+     * 2026用户年度报告
+     *
+     * <p>示例值：
+     *
+     * @param year2026
+     * @return
+     */
+    public Builder year2026(UserReport2026 year2026) {
+      this.year2026 = year2026;
       return this;
     }
 

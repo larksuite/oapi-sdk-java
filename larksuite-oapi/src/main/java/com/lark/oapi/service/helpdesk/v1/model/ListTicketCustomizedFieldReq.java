@@ -22,7 +22,7 @@ public class ListTicketCustomizedFieldReq {
   /**
    * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该page_token 获取查询结果
    *
-   * <p>示例值：
+   * <p>示例值：6948728206392295444
    */
   @Query
   @SerializedName("page_token")
@@ -31,7 +31,7 @@ public class ListTicketCustomizedFieldReq {
   /**
    * 分页大小
    *
-   * <p>示例值：
+   * <p>示例值：10；默认为20
    */
   @Query
   @SerializedName("page_size")
@@ -70,13 +70,13 @@ public class ListTicketCustomizedFieldReq {
     /**
      * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该page_token 获取查询结果
      *
-     * <p>示例值：
+     * <p>示例值：6948728206392295444
      */
     this.pageToken = builder.pageToken;
     /**
      * 分页大小
      *
-     * <p>示例值：
+     * <p>示例值：10；默认为20
      */
     this.pageSize = builder.pageSize;
     this.body = builder.body;
@@ -90,7 +90,7 @@ public class ListTicketCustomizedFieldReq {
     /**
      * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该page_token 获取查询结果
      *
-     * <p>示例值：
+     * <p>示例值：6948728206392295444
      *
      * @param pageToken
      * @return
@@ -103,7 +103,7 @@ public class ListTicketCustomizedFieldReq {
     /**
      * 分页大小
      *
-     * <p>示例值：
+     * <p>示例值：10；默认为20
      *
      * @param pageSize
      * @return

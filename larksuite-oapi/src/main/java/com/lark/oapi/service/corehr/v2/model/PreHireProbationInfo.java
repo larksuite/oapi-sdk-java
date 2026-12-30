@@ -34,12 +34,20 @@ public class PreHireProbationInfo {
   private String probationEndDate;
 
   /**
-   * 试用期时长（单位：天）
+   * 试用期时长（默认单位：月）
    *
    * <p>示例值：6
    */
   @SerializedName("probation_period")
   private Integer probationPeriod;
+
+  /**
+   * 试用期时长单位
+   *
+   * <p>示例值：
+   */
+  @SerializedName("probation_unit")
+  private Enum probationUnit;
 
   public String getProbationStartDate() {
     return this.probationStartDate;
@@ -65,6 +73,14 @@ public class PreHireProbationInfo {
     this.probationPeriod = probationPeriod;
   }
 
+  public Enum getProbationUnit() {
+    return this.probationUnit;
+  }
+
+  public void setProbationUnit(Enum probationUnit) {
+    this.probationUnit = probationUnit;
+  }
+
   // builder 开始
   public PreHireProbationInfo() {}
 
@@ -82,11 +98,17 @@ public class PreHireProbationInfo {
      */
     this.probationEndDate = builder.probationEndDate;
     /**
-     * 试用期时长（单位：天）
+     * 试用期时长（默认单位：月）
      *
      * <p>示例值：6
      */
     this.probationPeriod = builder.probationPeriod;
+    /**
+     * 试用期时长单位
+     *
+     * <p>示例值：
+     */
+    this.probationUnit = builder.probationUnit;
   }
 
   public static class Builder {
@@ -105,11 +127,18 @@ public class PreHireProbationInfo {
     private String probationEndDate;
 
     /**
-     * 试用期时长（单位：天）
+     * 试用期时长（默认单位：月）
      *
      * <p>示例值：6
      */
     private Integer probationPeriod;
+
+    /**
+     * 试用期时长单位
+     *
+     * <p>示例值：
+     */
+    private Enum probationUnit;
 
     /**
      * 试用期开始日期
@@ -138,7 +167,7 @@ public class PreHireProbationInfo {
     }
 
     /**
-     * 试用期时长（单位：天）
+     * 试用期时长（默认单位：月）
      *
      * <p>示例值：6
      *
@@ -147,6 +176,19 @@ public class PreHireProbationInfo {
      */
     public Builder probationPeriod(Integer probationPeriod) {
       this.probationPeriod = probationPeriod;
+      return this;
+    }
+
+    /**
+     * 试用期时长单位
+     *
+     * <p>示例值：
+     *
+     * @param probationUnit
+     * @return
+     */
+    public Builder probationUnit(Enum probationUnit) {
+      this.probationUnit = probationUnit;
       return this;
     }
 

@@ -48,6 +48,14 @@ public class P2NoticeCommentAddV1Data {
   @SerializedName("is_mentioned")
   private Boolean isMentioned;
 
+  /**
+   * 评论可见性
+   *
+   * <p>示例值：public
+   */
+  @SerializedName("visibility")
+  private String visibility;
+
   public Notice getNoticeMeta() {
     return this.noticeMeta;
   }
@@ -78,5 +86,13 @@ public class P2NoticeCommentAddV1Data {
 
   public void setIsMentioned(Boolean isMentioned) {
     this.isMentioned = isMentioned;
+  }
+
+  public String getVisibility() {
+    return this.visibility;
+  }
+
+  public void setVisibility(String visibility) {
+    this.visibility = visibility;
   }
 }

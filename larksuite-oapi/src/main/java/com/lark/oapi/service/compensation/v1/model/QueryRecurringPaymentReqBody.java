@@ -214,6 +214,31 @@ public class QueryRecurringPaymentReqBody {
   @SerializedName("offboard_date_lte")
   private String offboardDateLte;
 
+  /**
+   * 实际停发日期大于等于
+   *
+   * <p>示例值：2023-04-01
+   */
+  @SerializedName("actual_suspension_date_gte")
+  private String actualSuspensionDateGte;
+
+  /**
+   * 实际停发日期小于等于
+   *
+   * <p>示例值：2023-04-01
+   */
+  @SerializedName("actual_suspension_date_lte")
+  private String actualSuspensionDateLte;
+
+  /**
+   * 发放国家id属于（可通过 /open-apis/corehr/v2/basic_info/country_regions/search
+   * 接口查询）
+   *
+   * <p>示例值：
+   */
+  @SerializedName("issuance_country_region_ids")
+  private String[] issuanceCountryRegionIds;
+
   public String[] getIds() {
     return this.ids;
   }
@@ -398,6 +423,30 @@ public class QueryRecurringPaymentReqBody {
     this.offboardDateLte = offboardDateLte;
   }
 
+  public String getActualSuspensionDateGte() {
+    return this.actualSuspensionDateGte;
+  }
+
+  public void setActualSuspensionDateGte(String actualSuspensionDateGte) {
+    this.actualSuspensionDateGte = actualSuspensionDateGte;
+  }
+
+  public String getActualSuspensionDateLte() {
+    return this.actualSuspensionDateLte;
+  }
+
+  public void setActualSuspensionDateLte(String actualSuspensionDateLte) {
+    this.actualSuspensionDateLte = actualSuspensionDateLte;
+  }
+
+  public String[] getIssuanceCountryRegionIds() {
+    return this.issuanceCountryRegionIds;
+  }
+
+  public void setIssuanceCountryRegionIds(String[] issuanceCountryRegionIds) {
+    this.issuanceCountryRegionIds = issuanceCountryRegionIds;
+  }
+
   // builder 开始
   public QueryRecurringPaymentReqBody() {}
 
@@ -553,6 +602,25 @@ public class QueryRecurringPaymentReqBody {
      * <p>示例值：2023-04-01
      */
     this.offboardDateLte = builder.offboardDateLte;
+    /**
+     * 实际停发日期大于等于
+     *
+     * <p>示例值：2023-04-01
+     */
+    this.actualSuspensionDateGte = builder.actualSuspensionDateGte;
+    /**
+     * 实际停发日期小于等于
+     *
+     * <p>示例值：2023-04-01
+     */
+    this.actualSuspensionDateLte = builder.actualSuspensionDateLte;
+    /**
+     * 发放国家id属于（可通过
+     * /open-apis/corehr/v2/basic_info/country_regions/search 接口查询）
+     *
+     * <p>示例值：
+     */
+    this.issuanceCountryRegionIds = builder.issuanceCountryRegionIds;
   }
 
   public static class Builder {
@@ -729,6 +797,28 @@ public class QueryRecurringPaymentReqBody {
      * <p>示例值：2023-04-01
      */
     private String offboardDateLte;
+
+    /**
+     * 实际停发日期大于等于
+     *
+     * <p>示例值：2023-04-01
+     */
+    private String actualSuspensionDateGte;
+
+    /**
+     * 实际停发日期小于等于
+     *
+     * <p>示例值：2023-04-01
+     */
+    private String actualSuspensionDateLte;
+
+    /**
+     * 发放国家id属于（可通过
+     * /open-apis/corehr/v2/basic_info/country_regions/search 接口查询）
+     *
+     * <p>示例值：
+     */
+    private String[] issuanceCountryRegionIds;
 
     /**
      * 经常性支付记录id
@@ -1039,6 +1129,46 @@ public class QueryRecurringPaymentReqBody {
      */
     public Builder offboardDateLte(String offboardDateLte) {
       this.offboardDateLte = offboardDateLte;
+      return this;
+    }
+
+    /**
+     * 实际停发日期大于等于
+     *
+     * <p>示例值：2023-04-01
+     *
+     * @param actualSuspensionDateGte
+     * @return
+     */
+    public Builder actualSuspensionDateGte(String actualSuspensionDateGte) {
+      this.actualSuspensionDateGte = actualSuspensionDateGte;
+      return this;
+    }
+
+    /**
+     * 实际停发日期小于等于
+     *
+     * <p>示例值：2023-04-01
+     *
+     * @param actualSuspensionDateLte
+     * @return
+     */
+    public Builder actualSuspensionDateLte(String actualSuspensionDateLte) {
+      this.actualSuspensionDateLte = actualSuspensionDateLte;
+      return this;
+    }
+
+    /**
+     * 发放国家id属于（可通过
+     * /open-apis/corehr/v2/basic_info/country_regions/search 接口查询）
+     *
+     * <p>示例值：
+     *
+     * @param issuanceCountryRegionIds
+     * @return
+     */
+    public Builder issuanceCountryRegionIds(String[] issuanceCountryRegionIds) {
+      this.issuanceCountryRegionIds = issuanceCountryRegionIds;
       return this;
     }
 

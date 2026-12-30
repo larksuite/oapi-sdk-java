@@ -37,6 +37,15 @@ public class ListOkrObjectiveIndicatorReq {
   @SerializedName("department_id_type")
   private String departmentIdType;
 
+  /**
+   * 是否优先获取草稿数据
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("prefer_draft")
+  private Boolean preferDraft;
+
   public String getUserIdType() {
     return this.userIdType;
   }
@@ -51,6 +60,14 @@ public class ListOkrObjectiveIndicatorReq {
 
   public void setDepartmentIdType(String departmentIdType) {
     this.departmentIdType = departmentIdType;
+  }
+
+  public Boolean getPreferDraft() {
+    return this.preferDraft;
+  }
+
+  public void setPreferDraft(Boolean preferDraft) {
+    this.preferDraft = preferDraft;
   }
 
   /**
@@ -87,6 +104,12 @@ public class ListOkrObjectiveIndicatorReq {
      */
     this.departmentIdType = builder.departmentIdType;
     /**
+     * 是否优先获取草稿数据
+     *
+     * <p>示例值：
+     */
+    this.preferDraft = builder.preferDraft;
+    /**
      * 目标 ID。可通过 [获取用户 OKR 周期内的目标] 接口获取。
      *
      * <p>示例值：7342342398472398473
@@ -97,6 +120,7 @@ public class ListOkrObjectiveIndicatorReq {
   public static class Builder {
     private String userIdType; // 此次调用中使用的用户 ID 的类型
     private String departmentIdType; // 此次调用中使用的部门 ID 的类型
+    private Boolean preferDraft; // 是否优先获取草稿数据
 
     /**
      * 此次调用中使用的用户 ID 的类型
@@ -152,6 +176,19 @@ public class ListOkrObjectiveIndicatorReq {
         com.lark.oapi.service.okr.v2.enums.ListOkrObjectiveIndicatorDepartmentIdTypeEnum
             departmentIdType) {
       this.departmentIdType = departmentIdType.getValue();
+      return this;
+    }
+
+    /**
+     * 是否优先获取草稿数据
+     *
+     * <p>示例值：
+     *
+     * @param preferDraft
+     * @return
+     */
+    public Builder preferDraft(Boolean preferDraft) {
+      this.preferDraft = preferDraft;
       return this;
     }
 

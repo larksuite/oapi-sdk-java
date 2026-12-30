@@ -112,6 +112,14 @@ public class DeleteUserReqBody {
   @SerializedName("anycross_acceptor_user_id")
   private String anycrossAcceptorUserId;
 
+  /**
+   * 智能体资源接收者
+   *
+   * <p>示例值：
+   */
+  @SerializedName("agent_employee_acceptor_user_id")
+  private String agentEmployeeAcceptorUserId;
+
   public String getDepartmentChatAcceptorUserId() {
     return this.departmentChatAcceptorUserId;
   }
@@ -182,6 +190,14 @@ public class DeleteUserReqBody {
 
   public void setAnycrossAcceptorUserId(String anycrossAcceptorUserId) {
     this.anycrossAcceptorUserId = anycrossAcceptorUserId;
+  }
+
+  public String getAgentEmployeeAcceptorUserId() {
+    return this.agentEmployeeAcceptorUserId;
+  }
+
+  public void setAgentEmployeeAcceptorUserId(String agentEmployeeAcceptorUserId) {
+    this.agentEmployeeAcceptorUserId = agentEmployeeAcceptorUserId;
   }
 
   // builder 开始
@@ -265,6 +281,12 @@ public class DeleteUserReqBody {
      * <p>示例值：
      */
     this.anycrossAcceptorUserId = builder.anycrossAcceptorUserId;
+    /**
+     * 智能体资源接收者
+     *
+     * <p>示例值：
+     */
+    this.agentEmployeeAcceptorUserId = builder.agentEmployeeAcceptorUserId;
   }
 
   public static class Builder {
@@ -353,6 +375,13 @@ public class DeleteUserReqBody {
      * <p>示例值：
      */
     private String anycrossAcceptorUserId;
+
+    /**
+     * 智能体资源接收者
+     *
+     * <p>示例值：
+     */
+    private String agentEmployeeAcceptorUserId;
 
     /**
      * 部门群接收者的用户 ID。被删除用户为部门群群主时，转让群主给指定接收者。;;**注意**：;- ID 类型需要与查询参数中的 user_id_type 类型保持一致。用户 ID
@@ -491,6 +520,19 @@ public class DeleteUserReqBody {
      */
     public Builder anycrossAcceptorUserId(String anycrossAcceptorUserId) {
       this.anycrossAcceptorUserId = anycrossAcceptorUserId;
+      return this;
+    }
+
+    /**
+     * 智能体资源接收者
+     *
+     * <p>示例值：
+     *
+     * @param agentEmployeeAcceptorUserId
+     * @return
+     */
+    public Builder agentEmployeeAcceptorUserId(String agentEmployeeAcceptorUserId) {
+      this.agentEmployeeAcceptorUserId = agentEmployeeAcceptorUserId;
       return this;
     }
 

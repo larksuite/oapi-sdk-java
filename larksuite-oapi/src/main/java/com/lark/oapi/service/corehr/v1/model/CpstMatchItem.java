@@ -41,6 +41,14 @@ public class CpstMatchItem {
   @SerializedName("effective_time")
   private String effectiveTime;
 
+  /**
+   * 币种名称
+   *
+   * <p>示例值：
+   */
+  @SerializedName("standard_name")
+  private CpstI18n standardName;
+
   public String getStandardId() {
     return this.standardId;
   }
@@ -65,6 +73,14 @@ public class CpstMatchItem {
     this.effectiveTime = effectiveTime;
   }
 
+  public CpstI18n getStandardName() {
+    return this.standardName;
+  }
+
+  public void setStandardName(CpstI18n standardName) {
+    this.standardName = standardName;
+  }
+
   // builder 开始
   public CpstMatchItem() {}
 
@@ -87,6 +103,12 @@ public class CpstMatchItem {
      * <p>示例值：1660924800000
      */
     this.effectiveTime = builder.effectiveTime;
+    /**
+     * 币种名称
+     *
+     * <p>示例值：
+     */
+    this.standardName = builder.standardName;
   }
 
   public static class Builder {
@@ -110,6 +132,13 @@ public class CpstMatchItem {
      * <p>示例值：1660924800000
      */
     private String effectiveTime;
+
+    /**
+     * 币种名称
+     *
+     * <p>示例值：
+     */
+    private CpstI18n standardName;
 
     /**
      * 薪资标准表ID
@@ -147,6 +176,19 @@ public class CpstMatchItem {
      */
     public Builder effectiveTime(String effectiveTime) {
       this.effectiveTime = effectiveTime;
+      return this;
+    }
+
+    /**
+     * 币种名称
+     *
+     * <p>示例值：
+     *
+     * @param standardName
+     * @return
+     */
+    public Builder standardName(CpstI18n standardName) {
+      this.standardName = standardName;
       return this;
     }
 

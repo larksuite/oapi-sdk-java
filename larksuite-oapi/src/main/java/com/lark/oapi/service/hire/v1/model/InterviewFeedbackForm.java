@@ -64,6 +64,14 @@ public class InterviewFeedbackForm {
   @SerializedName("modules")
   private InterviewFeedbackFormModule[] modules;
 
+  /**
+   * 面试评价表业务ID
+   *
+   * <p>示例值：3453137186734393644
+   */
+  @SerializedName("biz_id")
+  private String bizId;
+
   public String getId() {
     return this.id;
   }
@@ -112,6 +120,14 @@ public class InterviewFeedbackForm {
     this.modules = modules;
   }
 
+  public String getBizId() {
+    return this.bizId;
+  }
+
+  public void setBizId(String bizId) {
+    this.bizId = bizId;
+  }
+
   // builder 开始
   public InterviewFeedbackForm() {}
 
@@ -152,6 +168,12 @@ public class InterviewFeedbackForm {
      * <p>示例值：
      */
     this.modules = builder.modules;
+    /**
+     * 面试评价表业务ID
+     *
+     * <p>示例值：3453137186734393644
+     */
+    this.bizId = builder.bizId;
   }
 
   public static class Builder {
@@ -196,6 +218,13 @@ public class InterviewFeedbackForm {
      * <p>示例值：
      */
     private InterviewFeedbackFormModule[] modules;
+
+    /**
+     * 面试评价表业务ID
+     *
+     * <p>示例值：3453137186734393644
+     */
+    private String bizId;
 
     /**
      * 面试评价表ID
@@ -272,6 +301,19 @@ public class InterviewFeedbackForm {
      */
     public Builder modules(InterviewFeedbackFormModule[] modules) {
       this.modules = modules;
+      return this;
+    }
+
+    /**
+     * 面试评价表业务ID
+     *
+     * <p>示例值：3453137186734393644
+     *
+     * @param bizId
+     * @return
+     */
+    public Builder bizId(String bizId) {
+      this.bizId = bizId;
       return this;
     }
 

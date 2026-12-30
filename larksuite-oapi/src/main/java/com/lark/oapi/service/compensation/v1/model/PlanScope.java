@@ -33,6 +33,14 @@ public class PlanScope {
   @SerializedName("plan_conditions")
   private PlanCondition[] planConditions;
 
+  /**
+   * 条件组合规则
+   *
+   * <p>示例值：1 OR 2
+   */
+  @SerializedName("rule_logic")
+  private String ruleLogic;
+
   public Boolean getIsAll() {
     return this.isAll;
   }
@@ -47,6 +55,14 @@ public class PlanScope {
 
   public void setPlanConditions(PlanCondition[] planConditions) {
     this.planConditions = planConditions;
+  }
+
+  public String getRuleLogic() {
+    return this.ruleLogic;
+  }
+
+  public void setRuleLogic(String ruleLogic) {
+    this.ruleLogic = ruleLogic;
   }
 
   // builder 开始
@@ -65,6 +81,12 @@ public class PlanScope {
      * <p>示例值：
      */
     this.planConditions = builder.planConditions;
+    /**
+     * 条件组合规则
+     *
+     * <p>示例值：1 OR 2
+     */
+    this.ruleLogic = builder.ruleLogic;
   }
 
   public static class Builder {
@@ -81,6 +103,13 @@ public class PlanScope {
      * <p>示例值：
      */
     private PlanCondition[] planConditions;
+
+    /**
+     * 条件组合规则
+     *
+     * <p>示例值：1 OR 2
+     */
+    private String ruleLogic;
 
     /**
      * 是否全部范围
@@ -105,6 +134,19 @@ public class PlanScope {
      */
     public Builder planConditions(PlanCondition[] planConditions) {
       this.planConditions = planConditions;
+      return this;
+    }
+
+    /**
+     * 条件组合规则
+     *
+     * <p>示例值：1 OR 2
+     *
+     * @param ruleLogic
+     * @return
+     */
+    public Builder ruleLogic(String ruleLogic) {
+      this.ruleLogic = ruleLogic;
       return this;
     }
 

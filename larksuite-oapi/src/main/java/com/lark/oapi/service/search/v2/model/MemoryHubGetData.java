@@ -74,6 +74,30 @@ public class MemoryHubGetData {
   @SerializedName("payload")
   private String payload;
 
+  /**
+   * Memory Hub 结构化业务错误
+   *
+   * <p>示例值：
+   */
+  @SerializedName("error")
+  private MemoryHubError error;
+
+  /**
+   * Memory Hub provider 分页信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("page")
+  private MemoryHubPage page;
+
+  /**
+   * 按请求顺序返回的子图结果
+   *
+   * <p>示例值：
+   */
+  @SerializedName("items")
+  private MemoryHubGetItem[] items;
+
   public String getMemoryKey() {
     return this.memoryKey;
   }
@@ -130,6 +154,30 @@ public class MemoryHubGetData {
     this.payload = payload;
   }
 
+  public MemoryHubError getError() {
+    return this.error;
+  }
+
+  public void setError(MemoryHubError error) {
+    this.error = error;
+  }
+
+  public MemoryHubPage getPage() {
+    return this.page;
+  }
+
+  public void setPage(MemoryHubPage page) {
+    this.page = page;
+  }
+
+  public MemoryHubGetItem[] getItems() {
+    return this.items;
+  }
+
+  public void setItems(MemoryHubGetItem[] items) {
+    this.items = items;
+  }
+
   // builder 开始
   public MemoryHubGetData() {}
 
@@ -176,6 +224,24 @@ public class MemoryHubGetData {
      * <p>示例值：{"summary":"..."}
      */
     this.payload = builder.payload;
+    /**
+     * Memory Hub 结构化业务错误
+     *
+     * <p>示例值：
+     */
+    this.error = builder.error;
+    /**
+     * Memory Hub provider 分页信息
+     *
+     * <p>示例值：
+     */
+    this.page = builder.page;
+    /**
+     * 按请求顺序返回的子图结果
+     *
+     * <p>示例值：
+     */
+    this.items = builder.items;
   }
 
   public static class Builder {
@@ -227,6 +293,27 @@ public class MemoryHubGetData {
      * <p>示例值：{"summary":"..."}
      */
     private String payload;
+
+    /**
+     * Memory Hub 结构化业务错误
+     *
+     * <p>示例值：
+     */
+    private MemoryHubError error;
+
+    /**
+     * Memory Hub provider 分页信息
+     *
+     * <p>示例值：
+     */
+    private MemoryHubPage page;
+
+    /**
+     * 按请求顺序返回的子图结果
+     *
+     * <p>示例值：
+     */
+    private MemoryHubGetItem[] items;
 
     /**
      * 记忆标识
@@ -329,6 +416,45 @@ public class MemoryHubGetData {
      */
     public Builder payload(String payload) {
       this.payload = payload;
+      return this;
+    }
+
+    /**
+     * Memory Hub 结构化业务错误
+     *
+     * <p>示例值：
+     *
+     * @param error
+     * @return
+     */
+    public Builder error(MemoryHubError error) {
+      this.error = error;
+      return this;
+    }
+
+    /**
+     * Memory Hub provider 分页信息
+     *
+     * <p>示例值：
+     *
+     * @param page
+     * @return
+     */
+    public Builder page(MemoryHubPage page) {
+      this.page = page;
+      return this;
+    }
+
+    /**
+     * 按请求顺序返回的子图结果
+     *
+     * <p>示例值：
+     *
+     * @param items
+     * @return
+     */
+    public Builder items(MemoryHubGetItem[] items) {
+      this.items = items;
       return this;
     }
 

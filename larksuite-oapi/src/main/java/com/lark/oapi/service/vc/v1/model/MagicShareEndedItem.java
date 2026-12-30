@@ -18,7 +18,7 @@ import com.lark.oapi.service.vc.v1.enums.*;
 
 public class MagicShareEndedItem {
   /**
-   * 结束妙享的操作者
+   * 邀请人
    *
    * <p>示例值：
    */
@@ -70,7 +70,7 @@ public class MagicShareEndedItem {
 
   public MagicShareEndedItem(Builder builder) {
     /**
-     * 结束妙享的操作者
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -91,7 +91,7 @@ public class MagicShareEndedItem {
 
   public static class Builder {
     /**
-     * 结束妙享的操作者
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -112,7 +112,7 @@ public class MagicShareEndedItem {
     private String time;
 
     /**
-     * 结束妙享的操作者
+     * 邀请人
      *
      * <p>示例值：
      *

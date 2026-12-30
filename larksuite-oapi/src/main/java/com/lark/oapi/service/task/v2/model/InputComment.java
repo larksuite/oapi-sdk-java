@@ -49,6 +49,14 @@ public class InputComment {
   @SerializedName("resource_id")
   private String resourceId;
 
+  /**
+   * 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+   *
+   * <p>示例值：run_123
+   */
+  @SerializedName("execution_id")
+  private String executionId;
+
   public String getContent() {
     return this.content;
   }
@@ -81,6 +89,14 @@ public class InputComment {
     this.resourceId = resourceId;
   }
 
+  public String getExecutionId() {
+    return this.executionId;
+  }
+
+  public void setExecutionId(String executionId) {
+    this.executionId = executionId;
+  }
+
   // builder 开始
   public InputComment() {}
 
@@ -109,6 +125,12 @@ public class InputComment {
      * <p>示例值：ccb55625-95d2-2e80-655f-0e40bf67953f
      */
     this.resourceId = builder.resourceId;
+    /**
+     * 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+     *
+     * <p>示例值：run_123
+     */
+    this.executionId = builder.executionId;
   }
 
   public static class Builder {
@@ -139,6 +161,13 @@ public class InputComment {
      * <p>示例值：ccb55625-95d2-2e80-655f-0e40bf67953f
      */
     private String resourceId;
+
+    /**
+     * 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+     *
+     * <p>示例值：run_123
+     */
+    private String executionId;
 
     /**
      * 评论内容。不允许为空，最长3000个UTF-8字符。
@@ -189,6 +218,19 @@ public class InputComment {
      */
     public Builder resourceId(String resourceId) {
       this.resourceId = resourceId;
+      return this;
+    }
+
+    /**
+     * 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+     *
+     * <p>示例值：run_123
+     *
+     * @param executionId
+     * @return
+     */
+    public Builder executionId(String executionId) {
+      this.executionId = executionId;
       return this;
     }
 

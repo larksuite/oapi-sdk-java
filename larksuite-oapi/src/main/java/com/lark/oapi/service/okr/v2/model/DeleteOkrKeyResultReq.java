@@ -15,9 +15,27 @@ package com.lark.oapi.service.okr.v2.model;
 
 import com.google.gson.annotations.SerializedName;
 import com.lark.oapi.core.annotation.Path;
+import com.lark.oapi.core.annotation.Query;
 import com.lark.oapi.service.okr.v2.enums.*;
 
 public class DeleteOkrKeyResultReq {
+  /**
+   * 是否为删除草稿态关键结果
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("apply_to_draft")
+  private Boolean applyToDraft;
+
+  public Boolean getApplyToDraft() {
+    return this.applyToDraft;
+  }
+
+  public void setApplyToDraft(Boolean applyToDraft) {
+    this.applyToDraft = applyToDraft;
+  }
+
   /**
    * 关键结果 ID。ID 类型必须与 user_id_type 或 department_id_type 参数值一致。获取方式：调用「获取目标下的所有关键结果」接口获取。
    *
@@ -40,6 +58,12 @@ public class DeleteOkrKeyResultReq {
 
   public DeleteOkrKeyResultReq(Builder builder) {
     /**
+     * 是否为删除草稿态关键结果
+     *
+     * <p>示例值：
+     */
+    this.applyToDraft = builder.applyToDraft;
+    /**
      * 关键结果 ID。ID 类型必须与 user_id_type 或 department_id_type 参数值一致。获取方式：调用「获取目标下的所有关键结果」接口获取。
      *
      * <p>示例值：7342342398472398473
@@ -48,6 +72,20 @@ public class DeleteOkrKeyResultReq {
   }
 
   public static class Builder {
+    private Boolean applyToDraft; // 是否为删除草稿态关键结果
+
+    /**
+     * 是否为删除草稿态关键结果
+     *
+     * <p>示例值：
+     *
+     * @param applyToDraft
+     * @return
+     */
+    public Builder applyToDraft(Boolean applyToDraft) {
+      this.applyToDraft = applyToDraft;
+      return this;
+    }
 
     private String keyResultId; // 关键结果 ID。ID 类型必须与 user_id_type 或 department_id_type
 

@@ -15,9 +15,27 @@ package com.lark.oapi.service.helpdesk.v1.model;
 
 import com.google.gson.annotations.SerializedName;
 import com.lark.oapi.core.annotation.Path;
+import com.lark.oapi.core.annotation.Query;
 import com.lark.oapi.service.helpdesk.v1.enums.*;
 
 public class GetFaqReq {
+  /**
+   * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+   *
+   * <p>示例值：123456789
+   */
+  @Query
+  @SerializedName("helpdesk_id")
+  private String helpdeskId;
+
+  public String getHelpdeskId() {
+    return this.helpdeskId;
+  }
+
+  public void setHelpdeskId(String helpdeskId) {
+    this.helpdeskId = helpdeskId;
+  }
+
   /**
    * 知识库ID
    *
@@ -40,6 +58,12 @@ public class GetFaqReq {
 
   public GetFaqReq(Builder builder) {
     /**
+     * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+     *
+     * <p>示例值：123456789
+     */
+    this.helpdeskId = builder.helpdeskId;
+    /**
      * 知识库ID
      *
      * <p>示例值：6856395634652479491
@@ -48,6 +72,20 @@ public class GetFaqReq {
   }
 
   public static class Builder {
+    private String helpdeskId; // 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+
+    /**
+     * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+     *
+     * <p>示例值：123456789
+     *
+     * @param helpdeskId
+     * @return
+     */
+    public Builder helpdeskId(String helpdeskId) {
+      this.helpdeskId = helpdeskId;
+      return this;
+    }
 
     private String id; // 知识库ID
 

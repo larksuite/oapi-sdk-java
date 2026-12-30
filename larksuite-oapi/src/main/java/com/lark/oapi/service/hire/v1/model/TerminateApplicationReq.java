@@ -19,7 +19,7 @@ import com.lark.oapi.core.annotation.Path;
 
 public class TerminateApplicationReq {
   /**
-   * 投递ID
+   * 投递ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
    *
    * <p>示例值：12312312312
    */
@@ -50,7 +50,7 @@ public class TerminateApplicationReq {
 
   public TerminateApplicationReq(Builder builder) {
     /**
-     * 投递ID
+     * 投递ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
      *
      * <p>示例值：12312312312
      */
@@ -60,10 +60,11 @@ public class TerminateApplicationReq {
 
   public static class Builder {
 
-    private String applicationId; // 投递ID
+    private String
+        applicationId; // 投递ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
 
     /**
-     * 投递ID
+     * 投递ID，可通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
      *
      * <p>示例值：12312312312
      *

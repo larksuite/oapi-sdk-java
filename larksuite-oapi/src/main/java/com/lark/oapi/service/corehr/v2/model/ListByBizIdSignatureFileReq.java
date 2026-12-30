@@ -54,6 +54,15 @@ public class ListByBizIdSignatureFileReq {
   @SerializedName("select_sign_url")
   private Boolean selectSignUrl;
 
+  /**
+   * 是否返回文件使用的字段信息
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("select_using_fields")
+  private Boolean selectUsingFields;
+
   public String getBizProcessId() {
     return this.bizProcessId;
   }
@@ -86,6 +95,14 @@ public class ListByBizIdSignatureFileReq {
     this.selectSignUrl = selectSignUrl;
   }
 
+  public Boolean getSelectUsingFields() {
+    return this.selectUsingFields;
+  }
+
+  public void setSelectUsingFields(Boolean selectUsingFields) {
+    this.selectUsingFields = selectUsingFields;
+  }
+
   // builder 开始
   public ListByBizIdSignatureFileReq() {}
 
@@ -114,6 +131,12 @@ public class ListByBizIdSignatureFileReq {
      * <p>示例值：
      */
     this.selectSignUrl = builder.selectSignUrl;
+    /**
+     * 是否返回文件使用的字段信息
+     *
+     * <p>示例值：
+     */
+    this.selectUsingFields = builder.selectUsingFields;
   }
 
   public static class Builder {
@@ -121,6 +144,7 @@ public class ListByBizIdSignatureFileReq {
     private String bizType; // 业务类型，开放平台发起的流程传OpenAPI，BPM发起的流程传入Bpm，目前只支持这两种业务类型
     private String userIdType; // 用户 ID 类型
     private Boolean selectSignUrl; // 是否需要返回签署链接
+    private Boolean selectUsingFields; // 是否返回文件使用的字段信息
 
     /**
      * 业务自定义流程ID，唯一不重复，不要超过100字符
@@ -188,6 +212,19 @@ public class ListByBizIdSignatureFileReq {
      */
     public Builder selectSignUrl(Boolean selectSignUrl) {
       this.selectSignUrl = selectSignUrl;
+      return this;
+    }
+
+    /**
+     * 是否返回文件使用的字段信息
+     *
+     * <p>示例值：
+     *
+     * @param selectUsingFields
+     * @return
+     */
+    public Builder selectUsingFields(Boolean selectUsingFields) {
+      this.selectUsingFields = selectUsingFields;
       return this;
     }
 

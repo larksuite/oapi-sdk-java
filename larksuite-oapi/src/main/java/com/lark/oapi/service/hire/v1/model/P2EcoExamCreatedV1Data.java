@@ -51,7 +51,7 @@ public class P2EcoExamCreatedV1Data {
   private EcoExamCreateEventCandidateInfo candidateInfo;
 
   /**
-   * 人才ID
+   * 人才ID。仅字节可用。
    *
    * <p>示例值：7579072355659172140
    */
@@ -59,7 +59,7 @@ public class P2EcoExamCreatedV1Data {
   private String talentId;
 
   /**
-   * 投递ID
+   * 投递ID。仅字节可用。
    *
    * <p>示例值：7576566753091537196
    */
@@ -67,7 +67,7 @@ public class P2EcoExamCreatedV1Data {
   private String applicationId;
 
   /**
-   * 职位信息。字段可能不返回，调用方需按可选字段处理。
+   * 职位信息。仅字节可用。
    *
    * <p>示例值：
    */

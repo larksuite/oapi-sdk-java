@@ -89,6 +89,25 @@ public class ApprovalNode {
   @SerializedName("starter_assignee")
   private String starterAssignee;
 
+  /**
+   * 审批人为空时的处理方式。默认值为 true；true 时自动通过且 empty_assignee_list 必须为空，false 时 empty_assignee_list
+   * 必须非空并使用其中配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("empty_auto_pass")
+  private Boolean emptyAutoPass;
+
+  /**
+   * 审批人为空时的兜底审批人列表。仅在 empty_auto_pass=false 时生效，empty_auto_pass=true 时不得同时传；未传 empty_auto_pass
+   * 且列表非空时按 false 处理。列表内每项 type 和 user_id 均必填，同一节点内 type 必须一致；type=1 表示审批管理员，user_id 必须包含在顶层
+   * process_manager_ids；type=2 表示指定人员。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("empty_assignee_list")
+  private EmptyAssignee[] emptyAssigneeList;
+
   public String getId() {
     return this.id;
   }
@@ -161,6 +180,22 @@ public class ApprovalNode {
     this.starterAssignee = starterAssignee;
   }
 
+  public Boolean getEmptyAutoPass() {
+    return this.emptyAutoPass;
+  }
+
+  public void setEmptyAutoPass(Boolean emptyAutoPass) {
+    this.emptyAutoPass = emptyAutoPass;
+  }
+
+  public EmptyAssignee[] getEmptyAssigneeList() {
+    return this.emptyAssigneeList;
+  }
+
+  public void setEmptyAssigneeList(EmptyAssignee[] emptyAssigneeList) {
+    this.emptyAssigneeList = emptyAssigneeList;
+  }
+
   // builder 开始
   public ApprovalNode() {}
 
@@ -219,6 +254,21 @@ public class ApprovalNode {
      * <p>示例值：STARTER
      */
     this.starterAssignee = builder.starterAssignee;
+    /**
+     * 审批人为空时的处理方式。默认值为 true；true 时自动通过且 empty_assignee_list 必须为空，false 时 empty_assignee_list
+     * 必须非空并使用其中配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+     *
+     * <p>示例值：
+     */
+    this.emptyAutoPass = builder.emptyAutoPass;
+    /**
+     * 审批人为空时的兜底审批人列表。仅在 empty_auto_pass=false 时生效，empty_auto_pass=true 时不得同时传；未传 empty_auto_pass
+     * 且列表非空时按 false 处理。列表内每项 type 和 user_id 均必填，同一节点内 type 必须一致；type=1 表示审批管理员，user_id 必须包含在顶层
+     * process_manager_ids；type=2 表示指定人员。
+     *
+     * <p>示例值：
+     */
+    this.emptyAssigneeList = builder.emptyAssigneeList;
   }
 
   public static class Builder {
@@ -284,6 +334,23 @@ public class ApprovalNode {
      * <p>示例值：STARTER
      */
     private String starterAssignee;
+
+    /**
+     * 审批人为空时的处理方式。默认值为 true；true 时自动通过且 empty_assignee_list 必须为空，false 时 empty_assignee_list
+     * 必须非空并使用其中配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+     *
+     * <p>示例值：
+     */
+    private Boolean emptyAutoPass;
+
+    /**
+     * 审批人为空时的兜底审批人列表。仅在 empty_auto_pass=false 时生效，empty_auto_pass=true 时不得同时传；未传 empty_auto_pass
+     * 且列表非空时按 false 处理。列表内每项 type 和 user_id 均必填，同一节点内 type 必须一致；type=1 表示审批管理员，user_id 必须包含在顶层
+     * process_manager_ids；type=2 表示指定人员。
+     *
+     * <p>示例值：
+     */
+    private EmptyAssignee[] emptyAssigneeList;
 
     /**
      * 节点 ID。;;- 开始节点的 ID 为 START;- 结束节点的 ID 为 END;;开始和结束节点不需要指定 name、node_type 以及 approver。
@@ -428,6 +495,35 @@ public class ApprovalNode {
     public Builder starterAssignee(
         com.lark.oapi.service.approval.v4.enums.ApprovalNodeStarterAssigneeEnum starterAssignee) {
       this.starterAssignee = starterAssignee.getValue();
+      return this;
+    }
+
+    /**
+     * 审批人为空时的处理方式。默认值为 true；true 时自动通过且 empty_assignee_list 必须为空，false 时 empty_assignee_list
+     * 必须非空并使用其中配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+     *
+     * <p>示例值：
+     *
+     * @param emptyAutoPass
+     * @return
+     */
+    public Builder emptyAutoPass(Boolean emptyAutoPass) {
+      this.emptyAutoPass = emptyAutoPass;
+      return this;
+    }
+
+    /**
+     * 审批人为空时的兜底审批人列表。仅在 empty_auto_pass=false 时生效，empty_auto_pass=true 时不得同时传；未传 empty_auto_pass
+     * 且列表非空时按 false 处理。列表内每项 type 和 user_id 均必填，同一节点内 type 必须一致；type=1 表示审批管理员，user_id 必须包含在顶层
+     * process_manager_ids；type=2 表示指定人员。
+     *
+     * <p>示例值：
+     *
+     * @param emptyAssigneeList
+     * @return
+     */
+    public Builder emptyAssigneeList(EmptyAssignee[] emptyAssigneeList) {
+      this.emptyAssigneeList = emptyAssigneeList;
       return this;
     }
 

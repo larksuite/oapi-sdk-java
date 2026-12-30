@@ -21,7 +21,7 @@ public class ListAppReq {
   /**
    * 每页返回的应用数量，取值范围为1-100，默认值为20
    *
-   * <p>示例值：20
+   * <p>示例值：
    */
   @Query
   @SerializedName("page_size")
@@ -37,17 +37,16 @@ public class ListAppReq {
   private String pageToken;
 
   /**
-   * 筛选应用类型，仅返回指定类型的应用。;;可选值：;- `html`：轻量网页应用，基于前端技术栈开发，适用于展示类场景;-
-   * `full_stack`：全栈应用，包含前后端逻辑，支持复杂业务功能
+   * 筛选应用类型，仅返回指定类型的应用。;;可选值例如：;- `frontend`：纯前端应用；;- `full_stack`：全栈应用；
    *
-   * <p>示例值：html
+   * <p>示例值：full_stack
    */
   @Query
   @SerializedName("app_type")
   private String appType;
 
   /**
-   * 用于模糊匹配应用名称或描述，支持中英文关键词。输入后将返回名称或描述中包含该关键词的应用，为空时返回全部有权限查看的应用
+   * 用于模糊匹配应用名称或描述。输入后将返回名称或描述中包含该关键词的应用，为空时返回全部有权限查看的应用
    *
    * <p>示例值：我的应用
    */
@@ -66,13 +65,33 @@ public class ListAppReq {
   private String scope;
 
   /**
-   * Ownership 应用归属过滤，允许值：all / mine（我创建的） / shared（共享给我的）；默认 all（不传等同 all）。
+   * Ownership 应用归属过滤。;可选值：;- `all `：所有；;- `mine`：我创建的；;- `shared`：共享给我的；;;默认 all（不传等同 all）。
    *
    * <p>示例值：all
    */
   @Query
   @SerializedName("ownership")
   private String ownership;
+
+  /**
+   * 按应用 owner 过滤，传入目标用户的 open_id（ou_ 前缀）。仅在调用方本来有权限查看的应用范围内收窄结果，不授予任何新可见性；服务端过滤后再分页。与
+   * ownership、keyword、app_type 同时传入时取交集。不传则不按 owner 过滤，行为与现状一致。网关按 open_id 转换为内部用户 ID（与成员管理
+   * user_open_id 同一套 open:x_user_id 转换），非法或不存在的 open_id 返回参数错误。
+   *
+   * <p>示例值：ou_75e71dde59ef1cbbaf25875b20cc54ef
+   */
+  @Query
+  @SerializedName("owner_id")
+  private String ownerId;
+
+  /**
+   * 此次调用中使用的用户ID的类型
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("user_id_type")
+  private String userIdType;
 
   public Integer getPageSize() {
     return this.pageSize;
@@ -122,6 +141,22 @@ public class ListAppReq {
     this.ownership = ownership;
   }
 
+  public String getOwnerId() {
+    return this.ownerId;
+  }
+
+  public void setOwnerId(String ownerId) {
+    this.ownerId = ownerId;
+  }
+
+  public String getUserIdType() {
+    return this.userIdType;
+  }
+
+  public void setUserIdType(String userIdType) {
+    this.userIdType = userIdType;
+  }
+
   // builder 开始
   public ListAppReq() {}
 
@@ -129,7 +164,7 @@ public class ListAppReq {
     /**
      * 每页返回的应用数量，取值范围为1-100，默认值为20
      *
-     * <p>示例值：20
+     * <p>示例值：
      */
     this.pageSize = builder.pageSize;
     /**
@@ -139,14 +174,13 @@ public class ListAppReq {
      */
     this.pageToken = builder.pageToken;
     /**
-     * 筛选应用类型，仅返回指定类型的应用。;;可选值：;- `html`：轻量网页应用，基于前端技术栈开发，适用于展示类场景;-
-     * `full_stack`：全栈应用，包含前后端逻辑，支持复杂业务功能
+     * 筛选应用类型，仅返回指定类型的应用。;;可选值例如：;- `frontend`：纯前端应用；;- `full_stack`：全栈应用；
      *
-     * <p>示例值：html
+     * <p>示例值：full_stack
      */
     this.appType = builder.appType;
     /**
-     * 用于模糊匹配应用名称或描述，支持中英文关键词。输入后将返回名称或描述中包含该关键词的应用，为空时返回全部有权限查看的应用
+     * 用于模糊匹配应用名称或描述。输入后将返回名称或描述中包含该关键词的应用，为空时返回全部有权限查看的应用
      *
      * <p>示例值：我的应用
      */
@@ -160,29 +194,48 @@ public class ListAppReq {
      */
     this.scope = builder.scope;
     /**
-     * Ownership 应用归属过滤，允许值：all / mine（我创建的） / shared（共享给我的）；默认 all（不传等同 all）。
+     * Ownership 应用归属过滤。;可选值：;- `all `：所有；;- `mine`：我创建的；;- `shared`：共享给我的；;;默认 all（不传等同 all）。
      *
      * <p>示例值：all
      */
     this.ownership = builder.ownership;
+    /**
+     * 按应用 owner 过滤，传入目标用户的 open_id（ou_ 前缀）。仅在调用方本来有权限查看的应用范围内收窄结果，不授予任何新可见性；服务端过滤后再分页。与
+     * ownership、keyword、app_type 同时传入时取交集。不传则不按 owner 过滤，行为与现状一致。网关按 open_id 转换为内部用户 ID（与成员管理
+     * user_open_id 同一套 open:x_user_id 转换），非法或不存在的 open_id 返回参数错误。
+     *
+     * <p>示例值：ou_75e71dde59ef1cbbaf25875b20cc54ef
+     */
+    this.ownerId = builder.ownerId;
+    /**
+     * 此次调用中使用的用户ID的类型
+     *
+     * <p>示例值：
+     */
+    this.userIdType = builder.userIdType;
   }
 
   public static class Builder {
     private Integer pageSize; // 每页返回的应用数量，取值范围为1-100，默认值为20
     private String pageToken; // 分页标记，用于获取下一页数据。首次调用不传，后续调用需传入上一页返回的page_token值，为空表示已无更多数据
-    private String appType; // 筛选应用类型，仅返回指定类型的应用。;;可选值：;- `html`：轻量网页应用，基于前端技术栈开发，适用于展示类场景;-
-    // `full_stack`：全栈应用，包含前后端逻辑，支持复杂业务功能
-    private String keyword; // 用于模糊匹配应用名称或描述，支持中英文关键词。输入后将返回名称或描述中包含该关键词的应用，为空时返回全部有权限查看的应用
+    private String appType; // 筛选应用类型，仅返回指定类型的应用。;;可选值例如：;- `frontend`：纯前端应用；;- `full_stack`：全栈应用；
+    private String keyword; // 用于模糊匹配应用名称或描述。输入后将返回名称或描述中包含该关键词的应用，为空时返回全部有权限查看的应用
     private String scope; // 应用归属范围过滤，用于筛选不同权限范围内的应用。;;可选值：;- `all`：返回所有有权限查看的应用，包含自己创建的和共享给自己的;-
     // `created_by_me`：仅返回当前用户创建的应用;- `shared_with_me`：仅返回其他用户共享给当前用户的应用;;默认值为
     // `all`，不传此参数等同于传入 `all`
     private String
-        ownership; // Ownership 应用归属过滤，允许值：all / mine（我创建的） / shared（共享给我的）；默认 all（不传等同 all）。
+        ownership; // Ownership 应用归属过滤。;可选值：;- `all `：所有；;- `mine`：我创建的；;- `shared`：共享给我的；;;默认
+    // all（不传等同 all）。
+    private String ownerId; // 按应用 owner 过滤，传入目标用户的 open_id（ou_
+    // 前缀）。仅在调用方本来有权限查看的应用范围内收窄结果，不授予任何新可见性；服务端过滤后再分页。与 ownership、keyword、app_type
+    // 同时传入时取交集。不传则不按 owner 过滤，行为与现状一致。网关按 open_id 转换为内部用户 ID（与成员管理 user_open_id 同一套
+    // open:x_user_id 转换），非法或不存在的 open_id 返回参数错误。
+    private String userIdType; // 此次调用中使用的用户ID的类型
 
     /**
      * 每页返回的应用数量，取值范围为1-100，默认值为20
      *
-     * <p>示例值：20
+     * <p>示例值：
      *
      * @param pageSize
      * @return
@@ -206,10 +259,9 @@ public class ListAppReq {
     }
 
     /**
-     * 筛选应用类型，仅返回指定类型的应用。;;可选值：;- `html`：轻量网页应用，基于前端技术栈开发，适用于展示类场景;-
-     * `full_stack`：全栈应用，包含前后端逻辑，支持复杂业务功能
+     * 筛选应用类型，仅返回指定类型的应用。;;可选值例如：;- `frontend`：纯前端应用；;- `full_stack`：全栈应用；
      *
-     * <p>示例值：html
+     * <p>示例值：full_stack
      *
      * @param appType
      * @return
@@ -220,7 +272,7 @@ public class ListAppReq {
     }
 
     /**
-     * 用于模糊匹配应用名称或描述，支持中英文关键词。输入后将返回名称或描述中包含该关键词的应用，为空时返回全部有权限查看的应用
+     * 用于模糊匹配应用名称或描述。输入后将返回名称或描述中包含该关键词的应用，为空时返回全部有权限查看的应用
      *
      * <p>示例值：我的应用
      *
@@ -248,7 +300,7 @@ public class ListAppReq {
     }
 
     /**
-     * Ownership 应用归属过滤，允许值：all / mine（我创建的） / shared（共享给我的）；默认 all（不传等同 all）。
+     * Ownership 应用归属过滤。;可选值：;- `all `：所有；;- `mine`：我创建的；;- `shared`：共享给我的；;;默认 all（不传等同 all）。
      *
      * <p>示例值：all
      *
@@ -257,6 +309,48 @@ public class ListAppReq {
      */
     public Builder ownership(String ownership) {
       this.ownership = ownership;
+      return this;
+    }
+
+    /**
+     * 按应用 owner 过滤，传入目标用户的 open_id（ou_ 前缀）。仅在调用方本来有权限查看的应用范围内收窄结果，不授予任何新可见性；服务端过滤后再分页。与
+     * ownership、keyword、app_type 同时传入时取交集。不传则不按 owner 过滤，行为与现状一致。网关按 open_id 转换为内部用户 ID（与成员管理
+     * user_open_id 同一套 open:x_user_id 转换），非法或不存在的 open_id 返回参数错误。
+     *
+     * <p>示例值：ou_75e71dde59ef1cbbaf25875b20cc54ef
+     *
+     * @param ownerId
+     * @return
+     */
+    public Builder ownerId(String ownerId) {
+      this.ownerId = ownerId;
+      return this;
+    }
+
+    /**
+     * 此次调用中使用的用户ID的类型
+     *
+     * <p>示例值：
+     *
+     * @param userIdType
+     * @return
+     */
+    public Builder userIdType(String userIdType) {
+      this.userIdType = userIdType;
+      return this;
+    }
+
+    /**
+     * 此次调用中使用的用户ID的类型
+     *
+     * <p>示例值：
+     *
+     * @param userIdType {@link com.lark.oapi.service.spark.v1.enums.ListAppUserIdTypeEnum}
+     * @return
+     */
+    public Builder userIdType(
+        com.lark.oapi.service.spark.v1.enums.ListAppUserIdTypeEnum userIdType) {
+      this.userIdType = userIdType.getValue();
       return this;
     }
 

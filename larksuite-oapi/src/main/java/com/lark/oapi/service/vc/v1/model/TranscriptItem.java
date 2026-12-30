@@ -18,7 +18,7 @@ import com.lark.oapi.service.vc.v1.enums.*;
 
 public class TranscriptItem {
   /**
-   * 发言人
+   * 邀请人
    *
    * <p>示例值：
    */
@@ -118,7 +118,7 @@ public class TranscriptItem {
 
   public TranscriptItem(Builder builder) {
     /**
-     * 发言人
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -157,7 +157,7 @@ public class TranscriptItem {
 
   public static class Builder {
     /**
-     * 发言人
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -199,7 +199,7 @@ public class TranscriptItem {
     private String sentenceId;
 
     /**
-     * 发言人
+     * 邀请人
      *
      * <p>示例值：
      *

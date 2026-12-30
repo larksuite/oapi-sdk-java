@@ -81,6 +81,22 @@ public class Minute {
   @SerializedName("note_id")
   private String noteId;
 
+  /**
+   * 妙记来源。目前只有**会议来源**的会返回数据。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("generated_source")
+  private GeneratedSource generatedSource;
+
+  /**
+   * 妙记状态
+   *
+   * <p>示例值：
+   */
+  @SerializedName("status")
+  private Integer status;
+
   public String getToken() {
     return this.token;
   }
@@ -145,6 +161,22 @@ public class Minute {
     this.noteId = noteId;
   }
 
+  public GeneratedSource getGeneratedSource() {
+    return this.generatedSource;
+  }
+
+  public void setGeneratedSource(GeneratedSource generatedSource) {
+    this.generatedSource = generatedSource;
+  }
+
+  public Integer getStatus() {
+    return this.status;
+  }
+
+  public void setStatus(Integer status) {
+    this.status = status;
+  }
+
   // builder 开始
   public Minute() {}
 
@@ -197,6 +229,18 @@ public class Minute {
      * <p>示例值：7616590025794260496
      */
     this.noteId = builder.noteId;
+    /**
+     * 妙记来源。目前只有**会议来源**的会返回数据。
+     *
+     * <p>示例值：
+     */
+    this.generatedSource = builder.generatedSource;
+    /**
+     * 妙记状态
+     *
+     * <p>示例值：
+     */
+    this.status = builder.status;
   }
 
   public static class Builder {
@@ -255,6 +299,20 @@ public class Minute {
      * <p>示例值：7616590025794260496
      */
     private String noteId;
+
+    /**
+     * 妙记来源。目前只有**会议来源**的会返回数据。
+     *
+     * <p>示例值：
+     */
+    private GeneratedSource generatedSource;
+
+    /**
+     * 妙记状态
+     *
+     * <p>示例值：
+     */
+    private Integer status;
 
     /**
      * 妙记token
@@ -357,6 +415,45 @@ public class Minute {
      */
     public Builder noteId(String noteId) {
       this.noteId = noteId;
+      return this;
+    }
+
+    /**
+     * 妙记来源。目前只有**会议来源**的会返回数据。
+     *
+     * <p>示例值：
+     *
+     * @param generatedSource
+     * @return
+     */
+    public Builder generatedSource(GeneratedSource generatedSource) {
+      this.generatedSource = generatedSource;
+      return this;
+    }
+
+    /**
+     * 妙记状态
+     *
+     * <p>示例值：
+     *
+     * @param status
+     * @return
+     */
+    public Builder status(Integer status) {
+      this.status = status;
+      return this;
+    }
+
+    /**
+     * 妙记状态
+     *
+     * <p>示例值：
+     *
+     * @param status {@link com.lark.oapi.service.minutes.v1.enums.MinuteMinuteStatusEnum}
+     * @return
+     */
+    public Builder status(com.lark.oapi.service.minutes.v1.enums.MinuteMinuteStatusEnum status) {
+      this.status = status.getValue();
       return this;
     }
 

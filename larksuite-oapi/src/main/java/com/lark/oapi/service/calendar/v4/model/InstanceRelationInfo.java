@@ -49,6 +49,14 @@ public class InstanceRelationInfo {
   @SerializedName("ai_meeting_notes")
   private String[] aiMeetingNotes;
 
+  /**
+   * 会议详情页链接
+   *
+   * <p>示例值：
+   */
+  @SerializedName("meeting_urls")
+  private String[] meetingUrls;
+
   public String getInstanceId() {
     return this.instanceId;
   }
@@ -81,6 +89,14 @@ public class InstanceRelationInfo {
     this.aiMeetingNotes = aiMeetingNotes;
   }
 
+  public String[] getMeetingUrls() {
+    return this.meetingUrls;
+  }
+
+  public void setMeetingUrls(String[] meetingUrls) {
+    this.meetingUrls = meetingUrls;
+  }
+
   // builder 开始
   public InstanceRelationInfo() {}
 
@@ -109,6 +125,12 @@ public class InstanceRelationInfo {
      * <p>示例值：
      */
     this.aiMeetingNotes = builder.aiMeetingNotes;
+    /**
+     * 会议详情页链接
+     *
+     * <p>示例值：
+     */
+    this.meetingUrls = builder.meetingUrls;
   }
 
   public static class Builder {
@@ -139,6 +161,13 @@ public class InstanceRelationInfo {
      * <p>示例值：
      */
     private String[] aiMeetingNotes;
+
+    /**
+     * 会议详情页链接
+     *
+     * <p>示例值：
+     */
+    private String[] meetingUrls;
 
     /**
      * 日程实例id
@@ -189,6 +218,19 @@ public class InstanceRelationInfo {
      */
     public Builder aiMeetingNotes(String[] aiMeetingNotes) {
       this.aiMeetingNotes = aiMeetingNotes;
+      return this;
+    }
+
+    /**
+     * 会议详情页链接
+     *
+     * <p>示例值：
+     *
+     * @param meetingUrls
+     * @return
+     */
+    public Builder meetingUrls(String[] meetingUrls) {
+      this.meetingUrls = meetingUrls;
       return this;
     }
 

@@ -17,7 +17,7 @@ import com.google.gson.annotations.SerializedName;
 
 public class TransferOnboardApplicationRespBody {
   /**
-   * 员工信息
+   * employee
    *
    * <p>示例值：
    */

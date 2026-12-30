@@ -18,21 +18,23 @@ import com.lark.oapi.service.corehr.v2.enums.*;
 
 public class PhoneForUpdate {
   /**
-   * 手机区号，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * object_api_name：phone;- custom_api_name：international_area_code
+   * 国家区号,枚举值
    *
-   * <p>示例值：
+   * <p>示例值：86_china
    */
   @SerializedName("international_area_code")
   private String internationalAreaCode;
 
-  /** 示例值：178xxxx1234 */
+  /**
+   * 电话号码
+   *
+   * <p>示例值：010-12345678
+   */
   @SerializedName("phone_number")
   private String phoneNumber;
 
   /**
-   * 设备类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * object_api_name：phone;- custom_api_name：device_type
+   * 设备类型，枚举值
    *
    * <p>示例值：mobile_phone
    */
@@ -40,23 +42,26 @@ public class PhoneForUpdate {
   private String deviceType;
 
   /**
-   * 电话用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * custom_api_name：phone_usage;- object_api_name：phone
+   * 电话用途,枚举值
    *
-   * <p>示例值：work
+   * <p>示例值：home
    */
   @SerializedName("phone_usage")
   private String phoneUsage;
 
   /**
-   * 主要电话，若有多个电话，只能有一个电话的「is_primary」为true
+   * 主要电话,若有多个电话，只能有一个电话的「is_primary」为true
    *
-   * <p>示例值：
+   * <p>示例值：true
    */
   @SerializedName("is_primary")
   private Boolean isPrimary;
 
-  /** 示例值： */
+  /**
+   * 公开电话
+   *
+   * <p>示例值：true
+   */
   @SerializedName("is_public")
   private Boolean isPublic;
 
@@ -113,81 +118,90 @@ public class PhoneForUpdate {
 
   public PhoneForUpdate(Builder builder) {
     /**
-     * 手机区号，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：phone;- custom_api_name：international_area_code
+     * 国家区号,枚举值
      *
-     * <p>示例值：
+     * <p>示例值：86_china
      */
     this.internationalAreaCode = builder.internationalAreaCode;
-    /** 示例值：178xxxx1234 */
+    /**
+     * 电话号码
+     *
+     * <p>示例值：010-12345678
+     */
     this.phoneNumber = builder.phoneNumber;
     /**
-     * 设备类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：phone;- custom_api_name：device_type
+     * 设备类型，枚举值
      *
      * <p>示例值：mobile_phone
      */
     this.deviceType = builder.deviceType;
     /**
-     * 电话用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * custom_api_name：phone_usage;- object_api_name：phone
+     * 电话用途,枚举值
      *
-     * <p>示例值：work
+     * <p>示例值：home
      */
     this.phoneUsage = builder.phoneUsage;
     /**
-     * 主要电话，若有多个电话，只能有一个电话的「is_primary」为true
+     * 主要电话,若有多个电话，只能有一个电话的「is_primary」为true
      *
-     * <p>示例值：
+     * <p>示例值：true
      */
     this.isPrimary = builder.isPrimary;
-    /** 示例值： */
+    /**
+     * 公开电话
+     *
+     * <p>示例值：true
+     */
     this.isPublic = builder.isPublic;
   }
 
   public static class Builder {
     /**
-     * 手机区号，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：phone;- custom_api_name：international_area_code
+     * 国家区号,枚举值
      *
-     * <p>示例值：
+     * <p>示例值：86_china
      */
     private String internationalAreaCode;
 
-    /** 示例值：178xxxx1234 */
+    /**
+     * 电话号码
+     *
+     * <p>示例值：010-12345678
+     */
     private String phoneNumber;
 
     /**
-     * 设备类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：phone;- custom_api_name：device_type
+     * 设备类型，枚举值
      *
      * <p>示例值：mobile_phone
      */
     private String deviceType;
 
     /**
-     * 电话用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * custom_api_name：phone_usage;- object_api_name：phone
+     * 电话用途,枚举值
      *
-     * <p>示例值：work
+     * <p>示例值：home
      */
     private String phoneUsage;
 
     /**
-     * 主要电话，若有多个电话，只能有一个电话的「is_primary」为true
+     * 主要电话,若有多个电话，只能有一个电话的「is_primary」为true
      *
-     * <p>示例值：
+     * <p>示例值：true
      */
     private Boolean isPrimary;
 
-    /** 示例值： */
+    /**
+     * 公开电话
+     *
+     * <p>示例值：true
+     */
     private Boolean isPublic;
 
     /**
-     * 手机区号，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：phone;- custom_api_name：international_area_code
+     * 国家区号,枚举值
      *
-     * <p>示例值：
+     * <p>示例值：86_china
      *
      * @param internationalAreaCode
      * @return
@@ -198,7 +212,9 @@ public class PhoneForUpdate {
     }
 
     /**
-     * 示例值：178xxxx1234
+     * 电话号码
+     *
+     * <p>示例值：010-12345678
      *
      * @param phoneNumber
      * @return
@@ -209,8 +225,7 @@ public class PhoneForUpdate {
     }
 
     /**
-     * 设备类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：phone;- custom_api_name：device_type
+     * 设备类型，枚举值
      *
      * <p>示例值：mobile_phone
      *
@@ -223,10 +238,9 @@ public class PhoneForUpdate {
     }
 
     /**
-     * 电话用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * custom_api_name：phone_usage;- object_api_name：phone
+     * 电话用途,枚举值
      *
-     * <p>示例值：work
+     * <p>示例值：home
      *
      * @param phoneUsage
      * @return
@@ -237,9 +251,9 @@ public class PhoneForUpdate {
     }
 
     /**
-     * 主要电话，若有多个电话，只能有一个电话的「is_primary」为true
+     * 主要电话,若有多个电话，只能有一个电话的「is_primary」为true
      *
-     * <p>示例值：
+     * <p>示例值：true
      *
      * @param isPrimary
      * @return
@@ -250,7 +264,9 @@ public class PhoneForUpdate {
     }
 
     /**
-     * 示例值：
+     * 公开电话
+     *
+     * <p>示例值：true
      *
      * @param isPublic
      * @return

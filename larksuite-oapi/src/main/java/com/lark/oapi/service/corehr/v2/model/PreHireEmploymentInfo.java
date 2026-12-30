@@ -454,7 +454,7 @@ public class PreHireEmploymentInfo {
   private PrehireSeniorityAdjustInformationQuery[] seniorityAdjustInformationList;
 
   /**
-   * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+   * 转正后通知期（主动离职）
    *
    * <p>示例值：
    */
@@ -462,7 +462,7 @@ public class PreHireEmploymentInfo {
   private NoticePeriodDetail noticePeriodPositiveVoluntary;
 
   /**
-   * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+   * 试用期内通知期（被动离职）
    *
    * <p>示例值：
    */
@@ -470,7 +470,7 @@ public class PreHireEmploymentInfo {
   private NoticePeriodDetail noticePeriodProbationInvoluntary;
 
   /**
-   * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+   * 转正后通知期（被动离职）
    *
    * <p>示例值：
    */
@@ -478,7 +478,7 @@ public class PreHireEmploymentInfo {
   private NoticePeriodDetail noticePeriodPositiveInvoluntary;
 
   /**
-   * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+   * 试用期内通知期（主动离职)
    *
    * <p>示例值：
    */
@@ -542,7 +542,7 @@ public class PreHireEmploymentInfo {
   private DefaultCostCenter defaultCostCenter;
 
   /**
-   * 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+   * 成本分摊
    *
    * <p>示例值：
    */
@@ -1461,25 +1461,25 @@ public class PreHireEmploymentInfo {
      */
     this.seniorityAdjustInformationList = builder.seniorityAdjustInformationList;
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（主动离职）
      *
      * <p>示例值：
      */
     this.noticePeriodPositiveVoluntary = builder.noticePeriodPositiveVoluntary;
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 试用期内通知期（被动离职）
      *
      * <p>示例值：
      */
     this.noticePeriodProbationInvoluntary = builder.noticePeriodProbationInvoluntary;
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（被动离职）
      *
      * <p>示例值：
      */
     this.noticePeriodPositiveInvoluntary = builder.noticePeriodPositiveInvoluntary;
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 试用期内通知期（主动离职)
      *
      * <p>示例值：
      */
@@ -1527,7 +1527,7 @@ public class PreHireEmploymentInfo {
      */
     this.defaultCostCenter = builder.defaultCostCenter;
     /**
-     * 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 成本分摊
      *
      * <p>示例值：
      */
@@ -1936,28 +1936,28 @@ public class PreHireEmploymentInfo {
     private PrehireSeniorityAdjustInformationQuery[] seniorityAdjustInformationList;
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（主动离职）
      *
      * <p>示例值：
      */
     private NoticePeriodDetail noticePeriodPositiveVoluntary;
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 试用期内通知期（被动离职）
      *
      * <p>示例值：
      */
     private NoticePeriodDetail noticePeriodProbationInvoluntary;
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（被动离职）
      *
      * <p>示例值：
      */
     private NoticePeriodDetail noticePeriodPositiveInvoluntary;
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 试用期内通知期（主动离职)
      *
      * <p>示例值：
      */
@@ -2013,7 +2013,7 @@ public class PreHireEmploymentInfo {
     private DefaultCostCenter defaultCostCenter;
 
     /**
-     * 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 成本分摊
      *
      * <p>示例值：
      */
@@ -2762,7 +2762,7 @@ public class PreHireEmploymentInfo {
     }
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（主动离职）
      *
      * <p>示例值：
      *
@@ -2775,7 +2775,7 @@ public class PreHireEmploymentInfo {
     }
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 试用期内通知期（被动离职）
      *
      * <p>示例值：
      *
@@ -2789,7 +2789,7 @@ public class PreHireEmploymentInfo {
     }
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（被动离职）
      *
      * <p>示例值：
      *
@@ -2803,7 +2803,7 @@ public class PreHireEmploymentInfo {
     }
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 试用期内通知期（主动离职)
      *
      * <p>示例值：
      *
@@ -2908,7 +2908,7 @@ public class PreHireEmploymentInfo {
     }
 
     /**
-     * 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 成本分摊
      *
      * <p>示例值：
      *

@@ -72,6 +72,14 @@ public class BackgroundCheckOrderFeedbackInfo {
   @SerializedName("report_name")
   private String reportName;
 
+  /**
+   * 信息披露
+   *
+   * <p>示例值：
+   */
+  @SerializedName("information_disclosures")
+  private String[] informationDisclosures;
+
   public String getId() {
     return this.id;
   }
@@ -128,6 +136,14 @@ public class BackgroundCheckOrderFeedbackInfo {
     this.reportName = reportName;
   }
 
+  public String[] getInformationDisclosures() {
+    return this.informationDisclosures;
+  }
+
+  public void setInformationDisclosures(String[] informationDisclosures) {
+    this.informationDisclosures = informationDisclosures;
+  }
+
   // builder 开始
   public BackgroundCheckOrderFeedbackInfo() {}
 
@@ -174,6 +190,12 @@ public class BackgroundCheckOrderFeedbackInfo {
      * <p>示例值：张三的背调报告
      */
     this.reportName = builder.reportName;
+    /**
+     * 信息披露
+     *
+     * <p>示例值：
+     */
+    this.informationDisclosures = builder.informationDisclosures;
   }
 
   public static class Builder {
@@ -225,6 +247,13 @@ public class BackgroundCheckOrderFeedbackInfo {
      * <p>示例值：张三的背调报告
      */
     private String reportName;
+
+    /**
+     * 信息披露
+     *
+     * <p>示例值：
+     */
+    private String[] informationDisclosures;
 
     /**
      * 背调报告 ID
@@ -314,6 +343,19 @@ public class BackgroundCheckOrderFeedbackInfo {
      */
     public Builder reportName(String reportName) {
       this.reportName = reportName;
+      return this;
+    }
+
+    /**
+     * 信息披露
+     *
+     * <p>示例值：
+     *
+     * @param informationDisclosures
+     * @return
+     */
+    public Builder informationDisclosures(String[] informationDisclosures) {
+      this.informationDisclosures = informationDisclosures;
       return this;
     }
 

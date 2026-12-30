@@ -321,6 +321,14 @@ public class CreateTransferInfo {
   @SerializedName("target_is_default_cost_center_inherited")
   private Boolean targetIsDefaultCostCenterInherited;
 
+  /**
+   * 招聘需求ID
+   *
+   * <p>示例值：7712639566377863468
+   */
+  @SerializedName("job_requirement_id")
+  private String jobRequirementId;
+
   public String getRemark() {
     return this.remark;
   }
@@ -625,6 +633,14 @@ public class CreateTransferInfo {
     this.targetIsDefaultCostCenterInherited = targetIsDefaultCostCenterInherited;
   }
 
+  public String getJobRequirementId() {
+    return this.jobRequirementId;
+  }
+
+  public void setJobRequirementId(String jobRequirementId) {
+    this.jobRequirementId = jobRequirementId;
+  }
+
   // builder 开始
   public CreateTransferInfo() {}
 
@@ -857,6 +873,12 @@ public class CreateTransferInfo {
      * <p>示例值：
      */
     this.targetIsDefaultCostCenterInherited = builder.targetIsDefaultCostCenterInherited;
+    /**
+     * 招聘需求ID
+     *
+     * <p>示例值：7712639566377863468
+     */
+    this.jobRequirementId = builder.jobRequirementId;
   }
 
   public static class Builder {
@@ -1125,6 +1147,13 @@ public class CreateTransferInfo {
      * <p>示例值：
      */
     private Boolean targetIsDefaultCostCenterInherited;
+
+    /**
+     * 招聘需求ID
+     *
+     * <p>示例值：7712639566377863468
+     */
+    private String jobRequirementId;
 
     /**
      * 备注
@@ -1617,6 +1646,19 @@ public class CreateTransferInfo {
      */
     public Builder targetIsDefaultCostCenterInherited(Boolean targetIsDefaultCostCenterInherited) {
       this.targetIsDefaultCostCenterInherited = targetIsDefaultCostCenterInherited;
+      return this;
+    }
+
+    /**
+     * 招聘需求ID
+     *
+     * <p>示例值：7712639566377863468
+     *
+     * @param jobRequirementId
+     * @return
+     */
+    public Builder jobRequirementId(String jobRequirementId) {
+      this.jobRequirementId = jobRequirementId;
       return this;
     }
 

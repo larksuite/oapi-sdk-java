@@ -51,6 +51,7 @@ import com.lark.oapi.service.corehr.v2.resource.JobLevel;
 import com.lark.oapi.service.corehr.v2.resource.Location;
 import com.lark.oapi.service.corehr.v2.resource.LocationAddress;
 import com.lark.oapi.service.corehr.v2.resource.Offboarding;
+import com.lark.oapi.service.corehr.v2.resource.OnboardingFlow;
 import com.lark.oapi.service.corehr.v2.resource.Pathway;
 import com.lark.oapi.service.corehr.v2.resource.Person;
 import com.lark.oapi.service.corehr.v2.resource.Position;
@@ -71,6 +72,7 @@ import com.lark.oapi.service.corehr.v2.resource.ProcessStatus;
 import com.lark.oapi.service.corehr.v2.resource.ProcessTransfer;
 import com.lark.oapi.service.corehr.v2.resource.ProcessWithdraw;
 import com.lark.oapi.service.corehr.v2.resource.ReportDetailRow;
+import com.lark.oapi.service.corehr.v2.resource.SeverancePay;
 import com.lark.oapi.service.corehr.v2.resource.SignatureFile;
 import com.lark.oapi.service.corehr.v2.resource.SignatureNode;
 import com.lark.oapi.service.corehr.v2.resource.SignatureTemplate;
@@ -119,6 +121,7 @@ public class V2 {
   private final Location location; // location
   private final LocationAddress locationAddress; // location.address
   private final Offboarding offboarding; // offboarding
+  private final OnboardingFlow onboardingFlow; // onboarding_flow
   private final Pathway pathway; // pathway
   private final Person person; // person
   private final Position position; // position
@@ -140,6 +143,7 @@ public class V2 {
   private final ProcessStart processStart; // process_start
   private final ProcessWithdraw processWithdraw; // process_withdraw
   private final ReportDetailRow reportDetailRow; // report_detail_row
+  private final SeverancePay severancePay; // severance_pay
   private final SignatureFile signatureFile; // signature_file
   private final SignatureNode signatureNode; // signature_node
   private final SignatureTemplate signatureTemplate; // signature_template
@@ -187,6 +191,7 @@ public class V2 {
     this.location = new Location(config);
     this.locationAddress = new LocationAddress(config);
     this.offboarding = new Offboarding(config);
+    this.onboardingFlow = new OnboardingFlow(config);
     this.pathway = new Pathway(config);
     this.person = new Person(config);
     this.position = new Position(config);
@@ -207,6 +212,7 @@ public class V2 {
     this.processStart = new ProcessStart(config);
     this.processWithdraw = new ProcessWithdraw(config);
     this.reportDetailRow = new ReportDetailRow(config);
+    this.severancePay = new SeverancePay(config);
     this.signatureFile = new SignatureFile(config);
     this.signatureNode = new SignatureNode(config);
     this.signatureTemplate = new SignatureTemplate(config);
@@ -364,6 +370,10 @@ public class V2 {
     return offboarding;
   }
 
+  public OnboardingFlow onboardingFlow() {
+    return onboardingFlow;
+  }
+
   public Pathway pathway() {
     return pathway;
   }
@@ -442,6 +452,10 @@ public class V2 {
 
   public ReportDetailRow reportDetailRow() {
     return reportDetailRow;
+  }
+
+  public SeverancePay severancePay() {
+    return severancePay;
   }
 
   public SignatureFile signatureFile() {

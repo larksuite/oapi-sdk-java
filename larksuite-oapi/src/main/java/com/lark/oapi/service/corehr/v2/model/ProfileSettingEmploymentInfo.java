@@ -82,7 +82,7 @@ public class ProfileSettingEmploymentInfo {
   private DefaultCostCenterRecord defaultCostCenter;
 
   /**
-   * 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+   * 成本分摊
    *
    * <p>示例值：
    */
@@ -215,7 +215,7 @@ public class ProfileSettingEmploymentInfo {
      */
     this.defaultCostCenter = builder.defaultCostCenter;
     /**
-     * 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 成本分摊
      *
      * <p>示例值：
      */
@@ -280,7 +280,7 @@ public class ProfileSettingEmploymentInfo {
     private DefaultCostCenterRecord defaultCostCenter;
 
     /**
-     * 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 成本分摊
      *
      * <p>示例值：
      */
@@ -392,7 +392,7 @@ public class ProfileSettingEmploymentInfo {
     }
 
     /**
-     * 成本分摊;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 成本分摊
      *
      * <p>示例值：
      *

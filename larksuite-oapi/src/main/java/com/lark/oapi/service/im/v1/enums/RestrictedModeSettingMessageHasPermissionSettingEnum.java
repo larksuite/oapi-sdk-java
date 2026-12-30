@@ -13,7 +13,7 @@
 
 package com.lark.oapi.service.im.v1.enums;
 
-/** 允许复制和转发消息 */
+/** 允许复制和转发消息;;**默认值**：all_members */
 public enum RestrictedModeSettingMessageHasPermissionSettingEnum {
   ALLMEMBERS("all_members"), // 所有成员允许复制和转发消息
   NOTANYONE("not_anyone"), // 所有成员禁止复制和转发消息

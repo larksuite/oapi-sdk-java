@@ -25,8 +25,11 @@ public enum GetPermissionPublicTokenTypeEnum {
   MINDNOTE("mindnote"), // 思维笔记
   MINUTES("minutes"), // 妙记
   SLIDES("slides"), // 幻灯片
+  WHITEBOARD("whiteboard"), // 画板
   FOLDER("folder"), // 文件夹
-  APPS("apps"), // 妙搭应用
+  APPS("apps"), // 妙搭应用创意模式
+  MIAODA_APPS("miaoda_apps"), // 妙搭应用开发
+  HTML("html"), // HTML 网页
   ;
   private String value;
 

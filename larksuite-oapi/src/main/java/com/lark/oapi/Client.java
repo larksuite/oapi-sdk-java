@@ -53,6 +53,7 @@ import com.lark.oapi.service.cardkit.CardkitService;
 import com.lark.oapi.service.compensation.CompensationService;
 import com.lark.oapi.service.contact.ContactService;
 import com.lark.oapi.service.corehr.CorehrService;
+import com.lark.oapi.service.coworker.CoworkerService;
 import com.lark.oapi.service.directory.DirectoryService;
 import com.lark.oapi.service.docs.DocsService;
 import com.lark.oapi.service.document_ai.DocumentAiService;
@@ -118,6 +119,7 @@ public class Client {
   private CompensationService compensation;
   private ContactService contact;
   private CorehrService corehr;
+  private CoworkerService coworker;
   private DirectoryService directory;
   private DocsService docs;
   private DocumentAiService documentAi;
@@ -254,6 +256,10 @@ public class Client {
 
   public CorehrService corehr() {
     return corehr;
+  }
+
+  public CoworkerService coworker() {
+    return coworker;
   }
 
   public DirectoryService directory() {
@@ -532,7 +538,9 @@ public class Client {
       return this;
     }
 
-    /** Sets the ClientAssertion audience and the target-service header for proxied OAuth requests. */
+    /**
+     * Sets the ClientAssertion audience and the target-service header for proxied OAuth requests.
+     */
     public Builder oauthAudience(String audience) {
       config.setOAuthAudience(audience);
       return this;
@@ -623,6 +631,7 @@ public class Client {
       client.compensation = new CompensationService(config);
       client.contact = new ContactService(config);
       client.corehr = new CorehrService(config);
+      client.coworker = new CoworkerService(config);
       client.directory = new DirectoryService(config);
       client.docs = new DocsService(config);
       client.documentAi = new DocumentAiService(config);

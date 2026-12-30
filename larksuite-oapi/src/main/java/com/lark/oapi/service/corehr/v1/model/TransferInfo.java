@@ -497,6 +497,14 @@ public class TransferInfo {
   @SerializedName("target_pathway")
   private String targetPathway;
 
+  /**
+   * 招聘需求ID
+   *
+   * <p>示例值：7712639566377863468
+   */
+  @SerializedName("job_requirement_id")
+  private String jobRequirementId;
+
   public String getRemark() {
     return this.remark;
   }
@@ -977,6 +985,14 @@ public class TransferInfo {
     this.targetPathway = targetPathway;
   }
 
+  public String getJobRequirementId() {
+    return this.jobRequirementId;
+  }
+
+  public void setJobRequirementId(String jobRequirementId) {
+    this.jobRequirementId = jobRequirementId;
+  }
+
   // builder 开始
   public TransferInfo() {}
 
@@ -1341,6 +1357,12 @@ public class TransferInfo {
      * <p>示例值：7289005963599693367
      */
     this.targetPathway = builder.targetPathway;
+    /**
+     * 招聘需求ID
+     *
+     * <p>示例值：7712639566377863468
+     */
+    this.jobRequirementId = builder.jobRequirementId;
   }
 
   public static class Builder {
@@ -1763,6 +1785,13 @@ public class TransferInfo {
      * <p>示例值：7289005963599693367
      */
     private String targetPathway;
+
+    /**
+     * 招聘需求ID
+     *
+     * <p>示例值：7712639566377863468
+     */
+    private String jobRequirementId;
 
     /**
      * 备注
@@ -2541,6 +2570,19 @@ public class TransferInfo {
      */
     public Builder targetPathway(String targetPathway) {
       this.targetPathway = targetPathway;
+      return this;
+    }
+
+    /**
+     * 招聘需求ID
+     *
+     * <p>示例值：7712639566377863468
+     *
+     * @param jobRequirementId
+     * @return
+     */
+    public Builder jobRequirementId(String jobRequirementId) {
+      this.jobRequirementId = jobRequirementId;
       return this;
     }
 

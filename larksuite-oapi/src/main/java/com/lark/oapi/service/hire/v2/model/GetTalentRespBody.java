@@ -224,6 +224,14 @@ public class GetTalentRespBody {
   @SerializedName("note_list_v2")
   private TalentNote[] noteListV2;
 
+  /**
+   * 最高职级建议
+   *
+   * <p>示例值：
+   */
+  @SerializedName("top_degree_name")
+  private I18n topDegreeName;
+
   public String getTalentId() {
     return this.talentId;
   }
@@ -431,5 +439,13 @@ public class GetTalentRespBody {
 
   public void setNoteListV2(TalentNote[] noteListV2) {
     this.noteListV2 = noteListV2;
+  }
+
+  public I18n getTopDegreeName() {
+    return this.topDegreeName;
+  }
+
+  public void setTopDegreeName(I18n topDegreeName) {
+    this.topDegreeName = topDegreeName;
   }
 }

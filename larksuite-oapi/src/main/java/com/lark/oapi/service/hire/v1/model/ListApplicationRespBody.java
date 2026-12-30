@@ -17,7 +17,8 @@ import com.google.gson.annotations.SerializedName;
 
 public class ListApplicationRespBody {
   /**
-   * 投递数据列表
+   * 投递 ID
+   * 列表，详情请参考：[获取投递信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/get)
    *
    * <p>示例值：
    */
@@ -25,15 +26,15 @@ public class ListApplicationRespBody {
   private String[] items;
 
   /**
-   * 游标, 翻下一页数据时使用
+   * 分页标记，当 has_more 为 true 时，会同时返回新的 page_token，否则不返回 page_token
    *
-   * <p>示例值：1
+   * <p>示例值：1721899407885_7395497752245422387
    */
   @SerializedName("page_token")
   private String pageToken;
 
   /**
-   * 是否还有下一页数据
+   * 是否还有更多项
    *
    * <p>示例值：true
    */

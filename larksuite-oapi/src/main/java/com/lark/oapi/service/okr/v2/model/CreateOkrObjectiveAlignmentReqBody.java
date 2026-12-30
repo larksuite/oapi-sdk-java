@@ -33,6 +33,14 @@ public class CreateOkrObjectiveAlignmentReqBody {
   @SerializedName("to_entity_id")
   private String toEntityId;
 
+  /**
+   * 是否为草稿目标创建对齐
+   *
+   * <p>示例值：
+   */
+  @SerializedName("apply_to_draft")
+  private Boolean applyToDraft;
+
   public Integer getToEntityType() {
     return this.toEntityType;
   }
@@ -47,6 +55,14 @@ public class CreateOkrObjectiveAlignmentReqBody {
 
   public void setToEntityId(String toEntityId) {
     this.toEntityId = toEntityId;
+  }
+
+  public Boolean getApplyToDraft() {
+    return this.applyToDraft;
+  }
+
+  public void setApplyToDraft(Boolean applyToDraft) {
+    this.applyToDraft = applyToDraft;
   }
 
   // builder 开始
@@ -65,6 +81,12 @@ public class CreateOkrObjectiveAlignmentReqBody {
      * <p>示例值：7342342398472398473
      */
     this.toEntityId = builder.toEntityId;
+    /**
+     * 是否为草稿目标创建对齐
+     *
+     * <p>示例值：
+     */
+    this.applyToDraft = builder.applyToDraft;
   }
 
   public static class Builder {
@@ -81,6 +103,13 @@ public class CreateOkrObjectiveAlignmentReqBody {
      * <p>示例值：7342342398472398473
      */
     private String toEntityId;
+
+    /**
+     * 是否为草稿目标创建对齐
+     *
+     * <p>示例值：
+     */
+    private Boolean applyToDraft;
 
     /**
      * 被对齐实体类型
@@ -121,6 +150,19 @@ public class CreateOkrObjectiveAlignmentReqBody {
      */
     public Builder toEntityId(String toEntityId) {
       this.toEntityId = toEntityId;
+      return this;
+    }
+
+    /**
+     * 是否为草稿目标创建对齐
+     *
+     * <p>示例值：
+     *
+     * @param applyToDraft
+     * @return
+     */
+    public Builder applyToDraft(Boolean applyToDraft) {
+      this.applyToDraft = applyToDraft;
       return this;
     }
 

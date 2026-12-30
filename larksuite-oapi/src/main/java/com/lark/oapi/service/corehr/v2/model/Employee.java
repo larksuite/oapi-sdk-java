@@ -673,6 +673,22 @@ public class Employee {
   @SerializedName("company_talent_pool_ids")
   private String[] companyTalentPoolIds;
 
+  /**
+   * 是否回流
+   *
+   * <p>示例值：true
+   */
+  @SerializedName("whether_returnee")
+  private Boolean whetherReturnee;
+
+  /**
+   * 是否异地缴纳社保
+   *
+   * <p>示例值：true
+   */
+  @SerializedName("whether_to_pay_social_security_elsewhere")
+  private Boolean whetherToPaySocialSecurityElsewhere;
+
   public String getEmploymentId() {
     return this.employmentId;
   }
@@ -1323,6 +1339,22 @@ public class Employee {
     this.companyTalentPoolIds = companyTalentPoolIds;
   }
 
+  public Boolean getWhetherReturnee() {
+    return this.whetherReturnee;
+  }
+
+  public void setWhetherReturnee(Boolean whetherReturnee) {
+    this.whetherReturnee = whetherReturnee;
+  }
+
+  public Boolean getWhetherToPaySocialSecurityElsewhere() {
+    return this.whetherToPaySocialSecurityElsewhere;
+  }
+
+  public void setWhetherToPaySocialSecurityElsewhere(Boolean whetherToPaySocialSecurityElsewhere) {
+    this.whetherToPaySocialSecurityElsewhere = whetherToPaySocialSecurityElsewhere;
+  }
+
   // builder 开始
   public Employee() {}
 
@@ -1821,6 +1853,18 @@ public class Employee {
      * <p>示例值：
      */
     this.companyTalentPoolIds = builder.companyTalentPoolIds;
+    /**
+     * 是否回流
+     *
+     * <p>示例值：true
+     */
+    this.whetherReturnee = builder.whetherReturnee;
+    /**
+     * 是否异地缴纳社保
+     *
+     * <p>示例值：true
+     */
+    this.whetherToPaySocialSecurityElsewhere = builder.whetherToPaySocialSecurityElsewhere;
   }
 
   public static class Builder {
@@ -2398,6 +2442,20 @@ public class Employee {
      * <p>示例值：
      */
     private String[] companyTalentPoolIds;
+
+    /**
+     * 是否回流
+     *
+     * <p>示例值：true
+     */
+    private Boolean whetherReturnee;
+
+    /**
+     * 是否异地缴纳社保
+     *
+     * <p>示例值：true
+     */
+    private Boolean whetherToPaySocialSecurityElsewhere;
 
     /**
      * 雇佣 ID;- 类型与 user_id_type 一致;- 请使用 employment_id_v2
@@ -3459,6 +3517,33 @@ public class Employee {
      */
     public Builder companyTalentPoolIds(String[] companyTalentPoolIds) {
       this.companyTalentPoolIds = companyTalentPoolIds;
+      return this;
+    }
+
+    /**
+     * 是否回流
+     *
+     * <p>示例值：true
+     *
+     * @param whetherReturnee
+     * @return
+     */
+    public Builder whetherReturnee(Boolean whetherReturnee) {
+      this.whetherReturnee = whetherReturnee;
+      return this;
+    }
+
+    /**
+     * 是否异地缴纳社保
+     *
+     * <p>示例值：true
+     *
+     * @param whetherToPaySocialSecurityElsewhere
+     * @return
+     */
+    public Builder whetherToPaySocialSecurityElsewhere(
+        Boolean whetherToPaySocialSecurityElsewhere) {
+      this.whetherToPaySocialSecurityElsewhere = whetherToPaySocialSecurityElsewhere;
       return this;
     }
 

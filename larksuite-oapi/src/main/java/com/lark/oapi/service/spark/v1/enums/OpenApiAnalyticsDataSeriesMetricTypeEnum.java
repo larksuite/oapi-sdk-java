@@ -19,7 +19,7 @@ public enum OpenApiAnalyticsDataSeriesMetricTypeEnum {
   ACTIVE_USER("ACTIVE_USER"), // 活跃用户数
   NEW_USER("NEW_USER"), // 新增用户数
   PAGE_VIEW("PAGE_VIEW"), // 页面访问数
-  API_REQUEST("API_REQUEST"), // API 请求数
+  API_REQUEST("API_REQUEST"), // 暂不支持
   ;
   private String value;
 

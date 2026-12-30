@@ -37,6 +37,15 @@ public class AuthPermissionMemberReq {
   @SerializedName("action")
   private String action;
 
+  /**
+   * 返回的用户 ID 类型，默认使用 open_id
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("user_id_type")
+  private String userIdType;
+
   public String getType() {
     return this.type;
   }
@@ -51,6 +60,14 @@ public class AuthPermissionMemberReq {
 
   public void setAction(String action) {
     this.action = action;
+  }
+
+  public String getUserIdType() {
+    return this.userIdType;
+  }
+
+  public void setUserIdType(String userIdType) {
+    this.userIdType = userIdType;
   }
 
   /**
@@ -88,6 +105,12 @@ public class AuthPermissionMemberReq {
      */
     this.action = builder.action;
     /**
+     * 返回的用户 ID 类型，默认使用 open_id
+     *
+     * <p>示例值：
+     */
+    this.userIdType = builder.userIdType;
+    /**
      * 云文档的 token，需要与 type 参数指定的云文档类型相匹配。可参考[如何获取云文档资源相关
      * token](https://open.feishu.cn/document/ukTMukTMukTM/uczNzUjL3czM14yN3MTN#08bb5df6)。
      *
@@ -99,6 +122,7 @@ public class AuthPermissionMemberReq {
   public static class Builder {
     private String type; // 云文档类型，需要与云文档的 token 相匹配。
     private String action; // 需要判断的权限
+    private String userIdType; // 返回的用户 ID 类型，默认使用 open_id
 
     /**
      * 云文档类型，需要与云文档的 token 相匹配。
@@ -151,6 +175,34 @@ public class AuthPermissionMemberReq {
     public Builder action(
         com.lark.oapi.service.drive.v1.enums.AuthPermissionMemberPermEnum action) {
       this.action = action.getValue();
+      return this;
+    }
+
+    /**
+     * 返回的用户 ID 类型，默认使用 open_id
+     *
+     * <p>示例值：
+     *
+     * @param userIdType
+     * @return
+     */
+    public Builder userIdType(String userIdType) {
+      this.userIdType = userIdType;
+      return this;
+    }
+
+    /**
+     * 返回的用户 ID 类型，默认使用 open_id
+     *
+     * <p>示例值：
+     *
+     * @param userIdType {@link
+     *     com.lark.oapi.service.drive.v1.enums.AuthPermissionMemberUserIdTypeEnum}
+     * @return
+     */
+    public Builder userIdType(
+        com.lark.oapi.service.drive.v1.enums.AuthPermissionMemberUserIdTypeEnum userIdType) {
+      this.userIdType = userIdType.getValue();
       return this;
     }
 

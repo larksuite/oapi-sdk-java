@@ -17,7 +17,6 @@ package com.lark.oapi.service.approval.v4.enums;
 public enum ListTaskTopicEnum {
   TODOAPPROVAL("1"), // 待办审批
   DONEAPPROVAL("2"), // 已办审批
-  INITIATEDAPPROVAL("3"), // 已发起审批
   UNREADNOTICE("17"), // 未读知会
   READNOTICE("18"), // 已读知会
   ;

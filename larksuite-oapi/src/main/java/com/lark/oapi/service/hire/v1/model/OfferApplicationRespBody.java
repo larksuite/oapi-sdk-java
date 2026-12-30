@@ -16,7 +16,11 @@ package com.lark.oapi.service.hire.v1.model;
 import com.google.gson.annotations.SerializedName;
 
 public class OfferApplicationRespBody {
-  /** 示例值： */
+  /**
+   * Offer数据
+   *
+   * <p>示例值：
+   */
   @SerializedName("offer")
   private ApplicationOffer offer;
 

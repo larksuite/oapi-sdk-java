@@ -41,6 +41,13 @@ public enum MediaUploadInfoParentTypeEnum {
   BITABLE_TMP_POINT("bitable_tmp_point"), // 表单临时上传提交附件
   OFFICE_SHEET_FILE("office_sheet_file"), // 豆包表格文件本地打开AI编辑
   OFFICE_SLIDE_FILE("office_slide_file"), // 豆包pptx文件本地打开AI编辑
+  DOCX_AI_EDIT_TEMP("docx_ai_edit_temp"), // ccm docx业务支持lark-cli,用于上传图片获取下载链接
+  VC_RECORDING("vc_recording"), // 妙记壁纸功能
+  OFFICE_DOCX_FILE("office_docx_file"), // 豆包docx文件本地打开AI编辑需求
+  MM_MEETING_AUDIO("mm_meeting_audio"), // 妙记面试会议支持录制音频
+  DOUBAO_ATTACHMENT("doubao_attachment"), // 豆包html和md附件图片
+  SITE_FILE("site_file"), // Base site业务图标场景
+  CCM_ROLLOUT("ccm_rollout"), // 豆包 ccm文件离线训练
   ;
   private String value;
 

@@ -17,7 +17,8 @@ import com.google.gson.annotations.SerializedName;
 
 public class CreateApplicationRespBody {
   /**
-   * 投递ID
+   * 投递
+   * ID，详情请参考[获取投递信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/get);
    *
    * <p>示例值：6920175883425581324
    */

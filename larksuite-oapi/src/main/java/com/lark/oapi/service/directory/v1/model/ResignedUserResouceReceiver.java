@@ -35,7 +35,7 @@ public class ResignedUserResouceReceiver {
   private String externalChatAcceptorEmployeeId;
 
   /**
-   * 文档接收者。ID值与查询参数中的employee_id_type 对应。;用户被删除时，其拥有的文档转让给接收者。不指定接收者则将文档资源保留在该用户名下。
+   * 文档接收者。ID值与查询参数中的employee_id_type 对应。;用户被删除时，其拥有的文档转让给接收者。不指定接收者则默认转让给该用户的直属上级。
    *
    * <p>示例值：eehsdna
    */
@@ -114,6 +114,14 @@ public class ResignedUserResouceReceiver {
    */
   @SerializedName("anycross_acceptor_employee_id")
   private String anycrossAcceptorEmployeeId;
+
+  /**
+   * 智能体资源Owner
+   *
+   * <p>示例值：eehsdna
+   */
+  @SerializedName("agent_employee_acceptor_employee_id")
+  private String agentEmployeeAcceptorEmployeeId;
 
   public String getDepartmentChatAcceptorEmployeeId() {
     return this.departmentChatAcceptorEmployeeId;
@@ -211,6 +219,14 @@ public class ResignedUserResouceReceiver {
     this.anycrossAcceptorEmployeeId = anycrossAcceptorEmployeeId;
   }
 
+  public String getAgentEmployeeAcceptorEmployeeId() {
+    return this.agentEmployeeAcceptorEmployeeId;
+  }
+
+  public void setAgentEmployeeAcceptorEmployeeId(String agentEmployeeAcceptorEmployeeId) {
+    this.agentEmployeeAcceptorEmployeeId = agentEmployeeAcceptorEmployeeId;
+  }
+
   // builder 开始
   public ResignedUserResouceReceiver() {}
 
@@ -229,7 +245,7 @@ public class ResignedUserResouceReceiver {
      */
     this.externalChatAcceptorEmployeeId = builder.externalChatAcceptorEmployeeId;
     /**
-     * 文档接收者。ID值与查询参数中的employee_id_type 对应。;用户被删除时，其拥有的文档转让给接收者。不指定接收者则将文档资源保留在该用户名下。
+     * 文档接收者。ID值与查询参数中的employee_id_type 对应。;用户被删除时，其拥有的文档转让给接收者。不指定接收者则默认转让给该用户的直属上级。
      *
      * <p>示例值：eehsdna
      */
@@ -289,6 +305,12 @@ public class ResignedUserResouceReceiver {
      * <p>示例值：eehsdna
      */
     this.anycrossAcceptorEmployeeId = builder.anycrossAcceptorEmployeeId;
+    /**
+     * 智能体资源Owner
+     *
+     * <p>示例值：eehsdna
+     */
+    this.agentEmployeeAcceptorEmployeeId = builder.agentEmployeeAcceptorEmployeeId;
   }
 
   public static class Builder {
@@ -308,7 +330,7 @@ public class ResignedUserResouceReceiver {
     private String externalChatAcceptorEmployeeId;
 
     /**
-     * 文档接收者。ID值与查询参数中的employee_id_type 对应。;用户被删除时，其拥有的文档转让给接收者。不指定接收者则将文档资源保留在该用户名下。
+     * 文档接收者。ID值与查询参数中的employee_id_type 对应。;用户被删除时，其拥有的文档转让给接收者。不指定接收者则默认转让给该用户的直属上级。
      *
      * <p>示例值：eehsdna
      */
@@ -379,6 +401,13 @@ public class ResignedUserResouceReceiver {
     private String anycrossAcceptorEmployeeId;
 
     /**
+     * 智能体资源Owner
+     *
+     * <p>示例值：eehsdna
+     */
+    private String agentEmployeeAcceptorEmployeeId;
+
+    /**
      * 部门群接收者。ID值与查询参数中的employee_id_type 对应。;被删除用户为部门群群主时，转让群主给指定接收者，不指定接收者则默认转让给群内第一个入群的人。
      *
      * <p>示例值：ou_7dab8a3d3cdcc9da365777c7ad535d62
@@ -406,7 +435,7 @@ public class ResignedUserResouceReceiver {
     }
 
     /**
-     * 文档接收者。ID值与查询参数中的employee_id_type 对应。;用户被删除时，其拥有的文档转让给接收者。不指定接收者则将文档资源保留在该用户名下。
+     * 文档接收者。ID值与查询参数中的employee_id_type 对应。;用户被删除时，其拥有的文档转让给接收者。不指定接收者则默认转让给该用户的直属上级。
      *
      * <p>示例值：eehsdna
      *
@@ -533,6 +562,19 @@ public class ResignedUserResouceReceiver {
      */
     public Builder anycrossAcceptorEmployeeId(String anycrossAcceptorEmployeeId) {
       this.anycrossAcceptorEmployeeId = anycrossAcceptorEmployeeId;
+      return this;
+    }
+
+    /**
+     * 智能体资源Owner
+     *
+     * <p>示例值：eehsdna
+     *
+     * @param agentEmployeeAcceptorEmployeeId
+     * @return
+     */
+    public Builder agentEmployeeAcceptorEmployeeId(String agentEmployeeAcceptorEmployeeId) {
+      this.agentEmployeeAcceptorEmployeeId = agentEmployeeAcceptorEmployeeId;
       return this;
     }
 

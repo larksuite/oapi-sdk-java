@@ -18,19 +18,17 @@ import com.lark.oapi.service.corehr.v2.enums.*;
 
 public class ResidentTaxForUpdate {
   /**
-   * 国家 /
-   * 地区ID，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+   * 国家 / 地区ID
    *
-   * <p>示例值：
+   * <p>示例值：6862995757234914824
    */
   @SerializedName("tax_country_region")
   private String taxCountryRegion;
 
   /**
-   * 居民身份，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：
-   * ;- object_api_name = resident_tax;- custom_api_name = resident_status
+   * 居民身份
    *
-   * <p>示例值：
+   * <p>示例值：tax_residence
    */
   @SerializedName("resident_status")
   private String residentStatus;
@@ -43,11 +41,19 @@ public class ResidentTaxForUpdate {
   @SerializedName("tax_address")
   private AddressForUpdate taxAddress;
 
-  /** 示例值：文本内容，对纳税身份的补充说明信息 */
+  /**
+   * 居民纳税身份说明
+   *
+   * <p>示例值：xxx
+   */
   @SerializedName("resident_status_specification")
   private String residentStatusSpecification;
 
-  /** 示例值： */
+  /**
+   * 年度
+   *
+   * <p>示例值：2006-01-01
+   */
   @SerializedName("year_resident_tax")
   private String yearResidentTax;
 
@@ -112,17 +118,15 @@ public class ResidentTaxForUpdate {
 
   public ResidentTaxForUpdate(Builder builder) {
     /**
-     * 国家 /
-     * 地区ID，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+     * 国家 / 地区ID
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      */
     this.taxCountryRegion = builder.taxCountryRegion;
     /**
-     * 居民身份，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：
-     * ;- object_api_name = resident_tax;- custom_api_name = resident_status
+     * 居民身份
      *
-     * <p>示例值：
+     * <p>示例值：tax_residence
      */
     this.residentStatus = builder.residentStatus;
     /**
@@ -131,9 +135,17 @@ public class ResidentTaxForUpdate {
      * <p>示例值：
      */
     this.taxAddress = builder.taxAddress;
-    /** 示例值：文本内容，对纳税身份的补充说明信息 */
+    /**
+     * 居民纳税身份说明
+     *
+     * <p>示例值：xxx
+     */
     this.residentStatusSpecification = builder.residentStatusSpecification;
-    /** 示例值： */
+    /**
+     * 年度
+     *
+     * <p>示例值：2006-01-01
+     */
     this.yearResidentTax = builder.yearResidentTax;
     /**
      * 自定义字段
@@ -145,18 +157,16 @@ public class ResidentTaxForUpdate {
 
   public static class Builder {
     /**
-     * 国家 /
-     * 地区ID，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+     * 国家 / 地区ID
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      */
     private String taxCountryRegion;
 
     /**
-     * 居民身份，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：
-     * ;- object_api_name = resident_tax;- custom_api_name = resident_status
+     * 居民身份
      *
-     * <p>示例值：
+     * <p>示例值：tax_residence
      */
     private String residentStatus;
 
@@ -167,10 +177,18 @@ public class ResidentTaxForUpdate {
      */
     private AddressForUpdate taxAddress;
 
-    /** 示例值：文本内容，对纳税身份的补充说明信息 */
+    /**
+     * 居民纳税身份说明
+     *
+     * <p>示例值：xxx
+     */
     private String residentStatusSpecification;
 
-    /** 示例值： */
+    /**
+     * 年度
+     *
+     * <p>示例值：2006-01-01
+     */
     private String yearResidentTax;
 
     /**
@@ -181,10 +199,9 @@ public class ResidentTaxForUpdate {
     private ObjectFieldData[] customFields;
 
     /**
-     * 国家 /
-     * 地区ID，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+     * 国家 / 地区ID
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      *
      * @param taxCountryRegion
      * @return
@@ -195,10 +212,9 @@ public class ResidentTaxForUpdate {
     }
 
     /**
-     * 居民身份，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：
-     * ;- object_api_name = resident_tax;- custom_api_name = resident_status
+     * 居民身份
      *
-     * <p>示例值：
+     * <p>示例值：tax_residence
      *
      * @param residentStatus
      * @return
@@ -222,7 +238,9 @@ public class ResidentTaxForUpdate {
     }
 
     /**
-     * 示例值：文本内容，对纳税身份的补充说明信息
+     * 居民纳税身份说明
+     *
+     * <p>示例值：xxx
      *
      * @param residentStatusSpecification
      * @return
@@ -233,7 +251,9 @@ public class ResidentTaxForUpdate {
     }
 
     /**
-     * 示例值：
+     * 年度
+     *
+     * <p>示例值：2006-01-01
      *
      * @param yearResidentTax
      * @return

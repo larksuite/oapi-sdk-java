@@ -22,6 +22,8 @@ public enum GetFileStatisticsFileTypeEnum {
   WIKI("wiki"), // 知识库文档
   FILE("file"), // 文件
   DOCX("docx"), // 新版文档
+  HTML("html"), // HTML 网页
+  WHITEBOARD("whiteboard"), // 画板
   ;
   private String value;
 

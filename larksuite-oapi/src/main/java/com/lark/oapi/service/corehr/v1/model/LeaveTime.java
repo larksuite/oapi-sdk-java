@@ -28,7 +28,7 @@ public class LeaveTime {
   /**
    * 时间（小时假时需要填写，如：12:00）
    *
-   * <p>示例值：
+   * <p>示例值：12:00
    */
   @SerializedName("time")
   private String time;
@@ -78,7 +78,7 @@ public class LeaveTime {
     /**
      * 时间（小时假时需要填写，如：12:00）
      *
-     * <p>示例值：
+     * <p>示例值：12:00
      */
     this.time = builder.time;
     /**
@@ -100,7 +100,7 @@ public class LeaveTime {
     /**
      * 时间（小时假时需要填写，如：12:00）
      *
-     * <p>示例值：
+     * <p>示例值：12:00
      */
     private String time;
 
@@ -127,7 +127,7 @@ public class LeaveTime {
     /**
      * 时间（小时假时需要填写，如：12:00）
      *
-     * <p>示例值：
+     * <p>示例值：12:00
      *
      * @param time
      * @return

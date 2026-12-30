@@ -18,15 +18,19 @@ import com.lark.oapi.service.corehr.v2.enums.*;
 
 public class PersonalProfileForUpdate {
   /**
-   * 资料类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * object_api_name：personal_profile;- custom_api_name：profile_type
+   * 资料类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "personal_profile" - custom_api_name =
+   * "profile_type"
    *
-   * <p>示例值：profile_type_1_101_101011
+   * <p>示例值：1
    */
   @SerializedName("personal_profile_type")
   private String personalProfileType;
 
-  /** 示例值： */
+  /**
+   * 资料文件列表
+   *
+   * <p>示例值：
+   */
   @SerializedName("files")
   private File[] files;
 
@@ -51,33 +55,41 @@ public class PersonalProfileForUpdate {
 
   public PersonalProfileForUpdate(Builder builder) {
     /**
-     * 资料类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：personal_profile;- custom_api_name：profile_type
+     * 资料类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "personal_profile" - custom_api_name =
+     * "profile_type"
      *
-     * <p>示例值：profile_type_1_101_101011
+     * <p>示例值：1
      */
     this.personalProfileType = builder.personalProfileType;
-    /** 示例值： */
+    /**
+     * 资料文件列表
+     *
+     * <p>示例值：
+     */
     this.files = builder.files;
   }
 
   public static class Builder {
     /**
-     * 资料类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：personal_profile;- custom_api_name：profile_type
+     * 资料类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "personal_profile" - custom_api_name =
+     * "profile_type"
      *
-     * <p>示例值：profile_type_1_101_101011
+     * <p>示例值：1
      */
     private String personalProfileType;
 
-    /** 示例值： */
+    /**
+     * 资料文件列表
+     *
+     * <p>示例值：
+     */
     private File[] files;
 
     /**
-     * 资料类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：personal_profile;- custom_api_name：profile_type
+     * 资料类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "personal_profile" - custom_api_name =
+     * "profile_type"
      *
-     * <p>示例值：profile_type_1_101_101011
+     * <p>示例值：1
      *
      * @param personalProfileType
      * @return
@@ -88,7 +100,9 @@ public class PersonalProfileForUpdate {
     }
 
     /**
-     * 示例值：
+     * 资料文件列表
+     *
+     * <p>示例值：
      *
      * @param files
      * @return

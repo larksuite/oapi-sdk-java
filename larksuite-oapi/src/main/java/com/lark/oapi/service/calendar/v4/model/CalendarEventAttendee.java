@@ -138,6 +138,14 @@ public class CalendarEventAttendee {
   @SerializedName("approval_reason")
   private String approvalReason;
 
+  /**
+   * 网络研讨会参与人角色，仅网络研讨会日程的用户和群参与人返回；speaker 表示嘉宾，audience 表示观众。会议室参与人不返回此字段。
+   *
+   * <p>示例值：speaker
+   */
+  @SerializedName("webinar_role")
+  private String webinarRole;
+
   public String getType() {
     return this.type;
   }
@@ -259,6 +267,14 @@ public class CalendarEventAttendee {
     this.approvalReason = approvalReason;
   }
 
+  public String getWebinarRole() {
+    return this.webinarRole;
+  }
+
+  public void setWebinarRole(String webinarRole) {
+    this.webinarRole = webinarRole;
+  }
+
   // builder 开始
   public CalendarEventAttendee() {}
 
@@ -354,6 +370,12 @@ public class CalendarEventAttendee {
      * <p>示例值：申请审批原因
      */
     this.approvalReason = builder.approvalReason;
+    /**
+     * 网络研讨会参与人角色，仅网络研讨会日程的用户和群参与人返回；speaker 表示嘉宾，audience 表示观众。会议室参与人不返回此字段。
+     *
+     * <p>示例值：speaker
+     */
+    this.webinarRole = builder.webinarRole;
   }
 
   public static class Builder {
@@ -462,6 +484,13 @@ public class CalendarEventAttendee {
      * <p>示例值：申请审批原因
      */
     private String approvalReason;
+
+    /**
+     * 网络研讨会参与人角色，仅网络研讨会日程的用户和群参与人返回；speaker 表示嘉宾，audience 表示观众。会议室参与人不返回此字段。
+     *
+     * <p>示例值：speaker
+     */
+    private String webinarRole;
 
     /**
      * 参与人类型，仅当新建参与人时可设置类型;type为User时，值为open_id/user_id/union_id;type为Chat时，值为open_chat_id;type为Resource时，值为open_room_id;type为ThirdParty时，值为third_party_email；不支持通过API新建该类型参与人
@@ -687,6 +716,19 @@ public class CalendarEventAttendee {
      */
     public Builder approvalReason(String approvalReason) {
       this.approvalReason = approvalReason;
+      return this;
+    }
+
+    /**
+     * 网络研讨会参与人角色，仅网络研讨会日程的用户和群参与人返回；speaker 表示嘉宾，audience 表示观众。会议室参与人不返回此字段。
+     *
+     * <p>示例值：speaker
+     *
+     * @param webinarRole
+     * @return
+     */
+    public Builder webinarRole(String webinarRole) {
+      this.webinarRole = webinarRole;
       return this;
     }
 

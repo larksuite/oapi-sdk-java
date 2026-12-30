@@ -23,6 +23,8 @@ public enum MoveFileTypeEnum {
   MINDNOTE("mindnote"), // 思维笔记类型
   FOLDER("folder"), // 文件夹类型
   SLIDES("slides"), // 幻灯片类型
+  APPS("apps"), // 妙搭创意设计
+  MIAODAAPPS("miaoda_apps"), // 妙搭应用开发
   ;
   private String value;
 

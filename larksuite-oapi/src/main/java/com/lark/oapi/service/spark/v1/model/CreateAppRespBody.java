@@ -24,11 +24,27 @@ public class CreateAppRespBody {
   @SerializedName("app")
   private App app;
 
+  /**
+   * 本次创建对分享范围的设置结果。分享范围设置失败不影响应用创建，创建接口仍返回成功。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("access_scope_result")
+  private CreateAppAccessScopeResult accessScopeResult;
+
   public App getApp() {
     return this.app;
   }
 
   public void setApp(App app) {
     this.app = app;
+  }
+
+  public CreateAppAccessScopeResult getAccessScopeResult() {
+    return this.accessScopeResult;
+  }
+
+  public void setAccessScopeResult(CreateAppAccessScopeResult accessScopeResult) {
+    this.accessScopeResult = accessScopeResult;
   }
 }

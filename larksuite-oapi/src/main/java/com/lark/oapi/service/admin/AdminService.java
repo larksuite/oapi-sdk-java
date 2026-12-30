@@ -17,6 +17,7 @@ import com.lark.oapi.service.admin.v1.V1;
 import com.lark.oapi.service.admin.v1.model.*;
 import com.lark.oapi.service.admin.v1.resource.AdminDeptStat;
 import com.lark.oapi.service.admin.v1.resource.AdminUserStat;
+import com.lark.oapi.service.admin.v1.resource.AiUsageLog;
 import com.lark.oapi.service.admin.v1.resource.AuditInfo;
 import com.lark.oapi.service.admin.v1.resource.Badge;
 import com.lark.oapi.service.admin.v1.resource.BadgeGrant;
@@ -27,6 +28,7 @@ public class AdminService {
   private final V1 v1;
   private final AdminDeptStat adminDeptStat; // admin_dept_stat
   private final AdminUserStat adminUserStat; // admin_user_stat
+  private final AiUsageLog aiUsageLog; // ai_usage_log
   private final AuditInfo auditInfo; // audit_info
   private final Badge badge; // badge
   private final BadgeGrant badgeGrant; // badge.grant
@@ -37,6 +39,7 @@ public class AdminService {
     this.v1 = new V1(config);
     this.adminDeptStat = new AdminDeptStat(config);
     this.adminUserStat = new AdminUserStat(config);
+    this.aiUsageLog = new AiUsageLog(config);
     this.auditInfo = new AuditInfo(config);
     this.badge = new Badge(config);
     this.badgeGrant = new BadgeGrant(config);
@@ -54,6 +57,10 @@ public class AdminService {
 
   public AdminUserStat adminUserStat() {
     return adminUserStat;
+  }
+
+  public AiUsageLog aiUsageLog() {
+    return aiUsageLog;
   }
 
   public AuditInfo auditInfo() {

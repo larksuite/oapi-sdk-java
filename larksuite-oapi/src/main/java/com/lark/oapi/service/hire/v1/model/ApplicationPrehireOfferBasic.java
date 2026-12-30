@@ -70,7 +70,7 @@ public class ApplicationPrehireOfferBasic {
    * <p>示例值：1111233344
    */
   @SerializedName("onboard_time")
-  private Integer onboardTime;
+  private Long onboardTime;
 
   /**
    * 时区
@@ -160,11 +160,11 @@ public class ApplicationPrehireOfferBasic {
     this.expireTime = expireTime;
   }
 
-  public Integer getOnboardTime() {
+  public Long getOnboardTime() {
     return this.onboardTime;
   }
 
-  public void setOnboardTime(Integer onboardTime) {
+  public void setOnboardTime(Long onboardTime) {
     this.onboardTime = onboardTime;
   }
 
@@ -334,7 +334,7 @@ public class ApplicationPrehireOfferBasic {
      *
      * <p>示例值：1111233344
      */
-    private Integer onboardTime;
+    private Long onboardTime;
 
     /**
      * 时区
@@ -457,7 +457,7 @@ public class ApplicationPrehireOfferBasic {
      * @param onboardTime
      * @return
      */
-    public Builder onboardTime(Integer onboardTime) {
+    public Builder onboardTime(Long onboardTime) {
       this.onboardTime = onboardTime;
       return this;
     }

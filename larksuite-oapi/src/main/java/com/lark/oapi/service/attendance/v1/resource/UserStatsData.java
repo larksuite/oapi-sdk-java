@@ -60,7 +60,7 @@ public class UserStatsData {
             reqOptions,
             "POST",
             "/open-apis/attendance/v1/user_stats_datas/query",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
             req);
 
     // 反序列化
@@ -106,7 +106,7 @@ public class UserStatsData {
             reqOptions,
             "POST",
             "/open-apis/attendance/v1/user_stats_datas/query",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
             req);
 
     // 反序列化

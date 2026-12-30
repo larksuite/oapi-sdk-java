@@ -73,6 +73,14 @@ public class Sender {
   @SerializedName("sender_i18n_names")
   private I18nNames senderI18nNames;
 
+  /**
+   * 发送者是否为agent employee
+   *
+   * <p>示例值：
+   */
+  @SerializedName("is_agent")
+  private Boolean isAgent;
+
   public String getId() {
     return this.id;
   }
@@ -129,6 +137,14 @@ public class Sender {
     this.senderI18nNames = senderI18nNames;
   }
 
+  public Boolean getIsAgent() {
+    return this.isAgent;
+  }
+
+  public void setIsAgent(Boolean isAgent) {
+    this.isAgent = isAgent;
+  }
+
   // builder 开始
   public Sender() {}
 
@@ -175,6 +191,12 @@ public class Sender {
      * <p>示例值：
      */
     this.senderI18nNames = builder.senderI18nNames;
+    /**
+     * 发送者是否为agent employee
+     *
+     * <p>示例值：
+     */
+    this.isAgent = builder.isAgent;
   }
 
   public static class Builder {
@@ -226,6 +248,13 @@ public class Sender {
      * <p>示例值：
      */
     private I18nNames senderI18nNames;
+
+    /**
+     * 发送者是否为agent employee
+     *
+     * <p>示例值：
+     */
+    private Boolean isAgent;
 
     /**
      * 该字段标识发送者的id
@@ -315,6 +344,19 @@ public class Sender {
      */
     public Builder senderI18nNames(I18nNames senderI18nNames) {
       this.senderI18nNames = senderI18nNames;
+      return this;
+    }
+
+    /**
+     * 发送者是否为agent employee
+     *
+     * <p>示例值：
+     *
+     * @param isAgent
+     * @return
+     */
+    public Builder isAgent(Boolean isAgent) {
+      this.isAgent = isAgent;
       return this;
     }
 

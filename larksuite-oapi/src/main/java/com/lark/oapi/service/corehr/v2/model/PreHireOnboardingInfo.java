@@ -156,6 +156,14 @@ public class PreHireOnboardingInfo {
   @SerializedName("withdrawn_reason")
   private String withdrawnReason;
 
+  /**
+   * 流程类型
+   *
+   * <p>示例值：
+   */
+  @SerializedName("flow_type")
+  private Enum flowType;
+
   public String getOfferId() {
     return this.offerId;
   }
@@ -292,6 +300,14 @@ public class PreHireOnboardingInfo {
     this.withdrawnReason = withdrawnReason;
   }
 
+  public Enum getFlowType() {
+    return this.flowType;
+  }
+
+  public void setFlowType(Enum flowType) {
+    this.flowType = flowType;
+  }
+
   // builder 开始
   public PreHireOnboardingInfo() {}
 
@@ -401,6 +417,12 @@ public class PreHireOnboardingInfo {
      * <p>示例值：撤销原因
      */
     this.withdrawnReason = builder.withdrawnReason;
+    /**
+     * 流程类型
+     *
+     * <p>示例值：
+     */
+    this.flowType = builder.flowType;
   }
 
   public static class Builder {
@@ -525,6 +547,13 @@ public class PreHireOnboardingInfo {
      * <p>示例值：撤销原因
      */
     private String withdrawnReason;
+
+    /**
+     * 流程类型
+     *
+     * <p>示例值：
+     */
+    private Enum flowType;
 
     /**
      * Offer id , 可以通过招聘【获取 Offer 列表】接口获取
@@ -747,6 +776,19 @@ public class PreHireOnboardingInfo {
      */
     public Builder withdrawnReason(String withdrawnReason) {
       this.withdrawnReason = withdrawnReason;
+      return this;
+    }
+
+    /**
+     * 流程类型
+     *
+     * <p>示例值：
+     *
+     * @param flowType
+     * @return
+     */
+    public Builder flowType(Enum flowType) {
+      this.flowType = flowType;
       return this;
     }
 

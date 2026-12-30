@@ -18,7 +18,7 @@ import com.lark.oapi.service.corehr.v2.enums.*;
 
 public class WorkforcePlanMultiPeriodValue {
   /**
-   * 周期的最后一天。注意需要在填报选择的周期范围内。
+   * 周期的最后一天。注意需要在填报选择的周期范围内。“填写自然周期编制规划信息时，此字段必填”
    *
    * <p>示例值：2022-10-31
    */
@@ -86,7 +86,7 @@ public class WorkforcePlanMultiPeriodValue {
 
   public WorkforcePlanMultiPeriodValue(Builder builder) {
     /**
-     * 周期的最后一天。注意需要在填报选择的周期范围内。
+     * 周期的最后一天。注意需要在填报选择的周期范围内。“填写自然周期编制规划信息时，此字段必填”
      *
      * <p>示例值：2022-10-31
      */
@@ -113,7 +113,7 @@ public class WorkforcePlanMultiPeriodValue {
 
   public static class Builder {
     /**
-     * 周期的最后一天。注意需要在填报选择的周期范围内。
+     * 周期的最后一天。注意需要在填报选择的周期范围内。“填写自然周期编制规划信息时，此字段必填”
      *
      * <p>示例值：2022-10-31
      */
@@ -141,7 +141,7 @@ public class WorkforcePlanMultiPeriodValue {
     private String individualsToBeRemoved;
 
     /**
-     * 周期的最后一天。注意需要在填报选择的周期范围内。
+     * 周期的最后一天。注意需要在填报选择的周期范围内。“填写自然周期编制规划信息时，此字段必填”
      *
      * <p>示例值：2022-10-31
      *

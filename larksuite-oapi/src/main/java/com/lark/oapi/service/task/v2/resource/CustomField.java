@@ -61,7 +61,7 @@ public class CustomField {
             reqOptions,
             "POST",
             "/open-apis/task/v2/custom_fields/:custom_field_guid/add",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -109,7 +109,7 @@ public class CustomField {
             reqOptions,
             "POST",
             "/open-apis/task/v2/custom_fields/:custom_field_guid/add",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -172,7 +172,7 @@ public class CustomField {
             reqOptions,
             "POST",
             "/open-apis/task/v2/custom_fields",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -232,7 +232,7 @@ public class CustomField {
             reqOptions,
             "POST",
             "/open-apis/task/v2/custom_fields",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -282,7 +282,7 @@ public class CustomField {
             reqOptions,
             "GET",
             "/open-apis/task/v2/custom_fields/:custom_field_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -330,7 +330,7 @@ public class CustomField {
             reqOptions,
             "GET",
             "/open-apis/task/v2/custom_fields/:custom_field_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -379,7 +379,7 @@ public class CustomField {
             reqOptions,
             "GET",
             "/open-apis/task/v2/custom_fields",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -425,7 +425,7 @@ public class CustomField {
             reqOptions,
             "GET",
             "/open-apis/task/v2/custom_fields",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -502,7 +502,7 @@ public class CustomField {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/custom_fields/:custom_field_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -576,7 +576,7 @@ public class CustomField {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/custom_fields/:custom_field_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -627,7 +627,7 @@ public class CustomField {
             reqOptions,
             "POST",
             "/open-apis/task/v2/custom_fields/:custom_field_guid/remove",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -675,7 +675,7 @@ public class CustomField {
             reqOptions,
             "POST",
             "/open-apis/task/v2/custom_fields/:custom_field_guid/remove",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

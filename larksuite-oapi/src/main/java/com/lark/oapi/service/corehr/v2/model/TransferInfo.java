@@ -1025,6 +1025,14 @@ public class TransferInfo {
   @SerializedName("details_of_job_status_change")
   private I18nV2[] detailsOfJobStatusChange;
 
+  /**
+   * 招聘需求ID
+   *
+   * <p>示例值：7712639566377863468
+   */
+  @SerializedName("job_requirement_id")
+  private String jobRequirementId;
+
   public String getRemark() {
     return this.remark;
   }
@@ -2034,6 +2042,14 @@ public class TransferInfo {
     this.detailsOfJobStatusChange = detailsOfJobStatusChange;
   }
 
+  public String getJobRequirementId() {
+    return this.jobRequirementId;
+  }
+
+  public void setJobRequirementId(String jobRequirementId) {
+    this.jobRequirementId = jobRequirementId;
+  }
+
   // builder 开始
   public TransferInfo() {}
 
@@ -2794,6 +2810,12 @@ public class TransferInfo {
      * <p>示例值：
      */
     this.detailsOfJobStatusChange = builder.detailsOfJobStatusChange;
+    /**
+     * 招聘需求ID
+     *
+     * <p>示例值：7712639566377863468
+     */
+    this.jobRequirementId = builder.jobRequirementId;
   }
 
   public static class Builder {
@@ -3678,6 +3700,13 @@ public class TransferInfo {
      * <p>示例值：
      */
     private I18nV2[] detailsOfJobStatusChange;
+
+    /**
+     * 招聘需求ID
+     *
+     * <p>示例值：7712639566377863468
+     */
+    private String jobRequirementId;
 
     /**
      * 备注
@@ -5315,6 +5344,19 @@ public class TransferInfo {
      */
     public Builder detailsOfJobStatusChange(I18nV2[] detailsOfJobStatusChange) {
       this.detailsOfJobStatusChange = detailsOfJobStatusChange;
+      return this;
+    }
+
+    /**
+     * 招聘需求ID
+     *
+     * <p>示例值：7712639566377863468
+     *
+     * @param jobRequirementId
+     * @return
+     */
+    public Builder jobRequirementId(String jobRequirementId) {
+      this.jobRequirementId = jobRequirementId;
       return this;
     }
 

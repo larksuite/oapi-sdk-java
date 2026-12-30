@@ -19,7 +19,8 @@ import com.lark.oapi.service.vc.v1.enums.*;
 
 public class UserActiveMeetingBotReq {
   /**
-   * 目标用户的 open_id，格式为 ou_ 开头；应用身份调用时必填。
+   * 目标用户的 ID。其类型由 user_id_type 指定：open_id（以 ou_ 开头）、union_id 或 user_id。user_id 的格式必须与 user_id_type
+   * 的取值一致；应用身份调用时必填。
    *
    * <p>示例值：;ou_3ec3f6a28a0d08c45d895276e8e5e19b
    */
@@ -57,7 +58,8 @@ public class UserActiveMeetingBotReq {
 
   public UserActiveMeetingBotReq(Builder builder) {
     /**
-     * 目标用户的 open_id，格式为 ou_ 开头；应用身份调用时必填。
+     * 目标用户的 ID。其类型由 user_id_type 指定：open_id（以 ou_ 开头）、union_id 或 user_id。user_id 的格式必须与
+     * user_id_type 的取值一致；应用身份调用时必填。
      *
      * <p>示例值：;ou_3ec3f6a28a0d08c45d895276e8e5e19b
      */
@@ -71,11 +73,14 @@ public class UserActiveMeetingBotReq {
   }
 
   public static class Builder {
-    private String userId; // 目标用户的 open_id，格式为 ou_ 开头；应用身份调用时必填。
+    private String
+        userId; // 目标用户的 ID。其类型由 user_id_type 指定：open_id（以 ou_ 开头）、union_id 或 user_id。user_id 的格式必须与
+    // user_id_type 的取值一致；应用身份调用时必填。
     private String userIdType; // 此次调用中使用的用户ID的类型
 
     /**
-     * 目标用户的 open_id，格式为 ou_ 开头；应用身份调用时必填。
+     * 目标用户的 ID。其类型由 user_id_type 指定：open_id（以 ou_ 开头）、union_id 或 user_id。user_id 的格式必须与
+     * user_id_type 的取值一致；应用身份调用时必填。
      *
      * <p>示例值：;ou_3ec3f6a28a0d08c45d895276e8e5e19b
      *

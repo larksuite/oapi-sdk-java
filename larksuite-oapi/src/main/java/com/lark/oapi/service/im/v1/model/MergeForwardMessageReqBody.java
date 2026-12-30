@@ -39,6 +39,14 @@ public class MergeForwardMessageReqBody {
   @SerializedName("message_id_list")
   private String[] messageIdList;
 
+  /**
+   * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+   *
+   * <p>示例值：delegated
+   */
+  @SerializedName("send_mode")
+  private String sendMode;
+
   public String getReceiveId() {
     return this.receiveId;
   }
@@ -53,6 +61,14 @@ public class MergeForwardMessageReqBody {
 
   public void setMessageIdList(String[] messageIdList) {
     this.messageIdList = messageIdList;
+  }
+
+  public String getSendMode() {
+    return this.sendMode;
+  }
+
+  public void setSendMode(String sendMode) {
+    this.sendMode = sendMode;
   }
 
   // builder 开始
@@ -77,6 +93,12 @@ public class MergeForwardMessageReqBody {
      * <p>示例值：
      */
     this.messageIdList = builder.messageIdList;
+    /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     */
+    this.sendMode = builder.sendMode;
   }
 
   public static class Builder {
@@ -99,6 +121,13 @@ public class MergeForwardMessageReqBody {
      * <p>示例值：
      */
     private String[] messageIdList;
+
+    /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     */
+    private String sendMode;
 
     /**
      * 消息接收者 ID，ID 类型与 `receive_id_type` 的值一致。
@@ -129,6 +158,19 @@ public class MergeForwardMessageReqBody {
      */
     public Builder messageIdList(String[] messageIdList) {
       this.messageIdList = messageIdList;
+      return this;
+    }
+
+    /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     *
+     * @param sendMode
+     * @return
+     */
+    public Builder sendMode(String sendMode) {
+      this.sendMode = sendMode;
       return this;
     }
 

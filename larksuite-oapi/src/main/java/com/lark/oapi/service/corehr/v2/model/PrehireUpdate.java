@@ -35,9 +35,8 @@ public class PrehireUpdate {
 
   /**
    * 指定需要更新的系统字段，只支持最多下钻一层，格式如下：; -
-   * basic_info_update字段：basic_info_update.names（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）;
-   * -
-   * offer_info_update字段：offer_info_update.onboarding_method;;注意，如果指定了要更新的系统字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+   * basic_info_update字段：basic_info_update.name（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）;
+   * - offer_info_update字段：offer_info_update.onboarding_method; - 招聘ID：ats_application_id
    *
    * <p>示例值：\["basic_info_update.names","offer_info_update.onboarding_method"\]
    */
@@ -45,7 +44,7 @@ public class PrehireUpdate {
   private String[] standardUpdateFields;
 
   /**
-   * 指定需要更新的pre_hire对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+   * 指定需要更新的PreHire对象上的自定义字段，格式如下：; - custom_field1__c
    *
    * <p>示例值：\["custom_field1__c","custom_field2__c"\]
    */
@@ -53,7 +52,7 @@ public class PrehireUpdate {
   private String[] customUpdateFields;
 
   /**
-   * 指定需要更新的person对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+   * 指定需要更新的Person对象上的自定义字段，格式如下：; - custom_field1__c
    *
    * <p>示例值：\["custom_field1__c","custom_field2__c"\]
    */
@@ -118,21 +117,20 @@ public class PrehireUpdate {
     this.offerInfoUpdate = builder.offerInfoUpdate;
     /**
      * 指定需要更新的系统字段，只支持最多下钻一层，格式如下：; -
-     * basic_info_update字段：basic_info_update.names（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）;
-     * -
-     * offer_info_update字段：offer_info_update.onboarding_method;;注意，如果指定了要更新的系统字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+     * basic_info_update字段：basic_info_update.name（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）;
+     * - offer_info_update字段：offer_info_update.onboarding_method; - 招聘ID：ats_application_id
      *
      * <p>示例值：\["basic_info_update.names","offer_info_update.onboarding_method"\]
      */
     this.standardUpdateFields = builder.standardUpdateFields;
     /**
-     * 指定需要更新的pre_hire对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+     * 指定需要更新的PreHire对象上的自定义字段，格式如下：; - custom_field1__c
      *
      * <p>示例值：\["custom_field1__c","custom_field2__c"\]
      */
     this.customUpdateFields = builder.customUpdateFields;
     /**
-     * 指定需要更新的person对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+     * 指定需要更新的Person对象上的自定义字段，格式如下：; - custom_field1__c
      *
      * <p>示例值：\["custom_field1__c","custom_field2__c"\]
      */
@@ -156,23 +154,22 @@ public class PrehireUpdate {
 
     /**
      * 指定需要更新的系统字段，只支持最多下钻一层，格式如下：; -
-     * basic_info_update字段：basic_info_update.names（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）;
-     * -
-     * offer_info_update字段：offer_info_update.onboarding_method;;注意，如果指定了要更新的系统字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+     * basic_info_update字段：basic_info_update.name（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）;
+     * - offer_info_update字段：offer_info_update.onboarding_method; - 招聘ID：ats_application_id
      *
      * <p>示例值：\["basic_info_update.names","offer_info_update.onboarding_method"\]
      */
     private String[] standardUpdateFields;
 
     /**
-     * 指定需要更新的pre_hire对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+     * 指定需要更新的PreHire对象上的自定义字段，格式如下：; - custom_field1__c
      *
      * <p>示例值：\["custom_field1__c","custom_field2__c"\]
      */
     private String[] customUpdateFields;
 
     /**
-     * 指定需要更新的person对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+     * 指定需要更新的Person对象上的自定义字段，格式如下：; - custom_field1__c
      *
      * <p>示例值：\["custom_field1__c","custom_field2__c"\]
      */
@@ -206,9 +203,8 @@ public class PrehireUpdate {
 
     /**
      * 指定需要更新的系统字段，只支持最多下钻一层，格式如下：; -
-     * basic_info_update字段：basic_info_update.names（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）;
-     * -
-     * offer_info_update字段：offer_info_update.onboarding_method;;注意，如果指定了要更新的系统字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+     * basic_info_update字段：basic_info_update.name（对name整体进行覆盖更新）；basic_info_update.emails（对邮箱整体进行更新）;
+     * - offer_info_update字段：offer_info_update.onboarding_method; - 招聘ID：ats_application_id
      *
      * <p>示例值：\["basic_info_update.names","offer_info_update.onboarding_method"\]
      *
@@ -221,7 +217,7 @@ public class PrehireUpdate {
     }
 
     /**
-     * 指定需要更新的pre_hire对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+     * 指定需要更新的PreHire对象上的自定义字段，格式如下：; - custom_field1__c
      *
      * <p>示例值：\["custom_field1__c","custom_field2__c"\]
      *
@@ -234,7 +230,7 @@ public class PrehireUpdate {
     }
 
     /**
-     * 指定需要更新的person对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得;;注意：如果指定了要更新的自定义字段但是没有在结构体中传对应的值，那么就会清空该字段的值
+     * 指定需要更新的Person对象上的自定义字段，格式如下：; - custom_field1__c
      *
      * <p>示例值：\["custom_field1__c","custom_field2__c"\]
      *

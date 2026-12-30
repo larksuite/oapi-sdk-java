@@ -439,7 +439,7 @@ public class Department {
             reqOptions,
             "GET",
             "/open-apis/contact/v3/departments/:department_id",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -484,7 +484,7 @@ public class Department {
             reqOptions,
             "GET",
             "/open-apis/contact/v3/departments/:department_id",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

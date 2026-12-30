@@ -201,6 +201,14 @@ public class Message {
   @SerializedName("body_calendar")
   private String bodyCalendar;
 
+  /**
+   * 可唤起 Lark 客户端并打开当前邮件的跳转链接
+   *
+   * <p>示例值：https://applink.larksuite.com/client/mail/thread/xxxxxxxx
+   */
+  @SerializedName("applink")
+  private String applink;
+
   public String getRaw() {
     return this.raw;
   }
@@ -385,6 +393,14 @@ public class Message {
     this.bodyCalendar = bodyCalendar;
   }
 
+  public String getApplink() {
+    return this.applink;
+  }
+
+  public void setApplink(String applink) {
+    this.applink = applink;
+  }
+
   // builder 开始
   public Message() {}
 
@@ -527,6 +543,12 @@ public class Message {
      * <p>示例值：QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KLi4uDQpFTkQ6VkNBTEVOREFS
      */
     this.bodyCalendar = builder.bodyCalendar;
+    /**
+     * 可唤起 Lark 客户端并打开当前邮件的跳转链接
+     *
+     * <p>示例值：https://applink.larksuite.com/client/mail/thread/xxxxxxxx
+     */
+    this.applink = builder.applink;
   }
 
   public static class Builder {
@@ -690,6 +712,13 @@ public class Message {
      * <p>示例值：QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KLi4uDQpFTkQ6VkNBTEVOREFS
      */
     private String bodyCalendar;
+
+    /**
+     * 可唤起 Lark 客户端并打开当前邮件的跳转链接
+     *
+     * <p>示例值：https://applink.larksuite.com/client/mail/thread/xxxxxxxx
+     */
+    private String applink;
 
     /**
      * MIME邮件数据，基于base64url编码
@@ -1001,6 +1030,19 @@ public class Message {
      */
     public Builder bodyCalendar(String bodyCalendar) {
       this.bodyCalendar = bodyCalendar;
+      return this;
+    }
+
+    /**
+     * 可唤起 Lark 客户端并打开当前邮件的跳转链接
+     *
+     * <p>示例值：https://applink.larksuite.com/client/mail/thread/xxxxxxxx
+     *
+     * @param applink
+     * @return
+     */
+    public Builder applink(String applink) {
+      this.applink = applink;
       return this;
     }
 

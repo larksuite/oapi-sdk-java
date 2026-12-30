@@ -62,7 +62,7 @@ public class ArchiveRule {
             reqOptions,
             "POST",
             "/open-apis/attendance/v1/archive_rule/del_report",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -110,7 +110,7 @@ public class ArchiveRule {
             reqOptions,
             "POST",
             "/open-apis/attendance/v1/archive_rule/del_report",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.Tenant),
             req);
 
     // 反序列化

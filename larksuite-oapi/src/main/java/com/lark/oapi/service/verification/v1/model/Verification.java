@@ -32,6 +32,22 @@ public class Verification {
   @SerializedName("has_verification")
   private Boolean hasVerification;
 
+  /**
+   * 统一信用代码
+   *
+   * <p>示例值：9*****************
+   */
+  @SerializedName("usci")
+  private String usci;
+
+  /**
+   * 认证来源
+   *
+   * <p>示例值：
+   */
+  @SerializedName("verification_source")
+  private Integer verificationSource;
+
   public String getName() {
     return this.name;
   }
@@ -46,6 +62,22 @@ public class Verification {
 
   public void setHasVerification(Boolean hasVerification) {
     this.hasVerification = hasVerification;
+  }
+
+  public String getUsci() {
+    return this.usci;
+  }
+
+  public void setUsci(String usci) {
+    this.usci = usci;
+  }
+
+  public Integer getVerificationSource() {
+    return this.verificationSource;
+  }
+
+  public void setVerificationSource(Integer verificationSource) {
+    this.verificationSource = verificationSource;
   }
 
   // builder 开始
@@ -64,6 +96,18 @@ public class Verification {
      * <p>示例值：
      */
     this.hasVerification = builder.hasVerification;
+    /**
+     * 统一信用代码
+     *
+     * <p>示例值：9*****************
+     */
+    this.usci = builder.usci;
+    /**
+     * 认证来源
+     *
+     * <p>示例值：
+     */
+    this.verificationSource = builder.verificationSource;
   }
 
   public static class Builder {
@@ -80,6 +124,20 @@ public class Verification {
      * <p>示例值：
      */
     private Boolean hasVerification;
+
+    /**
+     * 统一信用代码
+     *
+     * <p>示例值：9*****************
+     */
+    private String usci;
+
+    /**
+     * 认证来源
+     *
+     * <p>示例值：
+     */
+    private Integer verificationSource;
 
     /**
      * 企业主体名称
@@ -104,6 +162,32 @@ public class Verification {
      */
     public Builder hasVerification(Boolean hasVerification) {
       this.hasVerification = hasVerification;
+      return this;
+    }
+
+    /**
+     * 统一信用代码
+     *
+     * <p>示例值：9*****************
+     *
+     * @param usci
+     * @return
+     */
+    public Builder usci(String usci) {
+      this.usci = usci;
+      return this;
+    }
+
+    /**
+     * 认证来源
+     *
+     * <p>示例值：
+     *
+     * @param verificationSource
+     * @return
+     */
+    public Builder verificationSource(Integer verificationSource) {
+      this.verificationSource = verificationSource;
       return this;
     }
 

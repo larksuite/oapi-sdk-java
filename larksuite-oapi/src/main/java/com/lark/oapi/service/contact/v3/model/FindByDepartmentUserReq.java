@@ -49,6 +49,15 @@ public class FindByDepartmentUserReq {
   private String departmentId;
 
   /**
+   * 查询结果是否包含agent员工
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("with_agent")
+  private Boolean withAgent;
+
+  /**
    * 分页大小，即本次请求所返回的用户信息列表内的最大条目数。
    *
    * <p>示例值：10
@@ -88,6 +97,14 @@ public class FindByDepartmentUserReq {
 
   public void setDepartmentId(String departmentId) {
     this.departmentId = departmentId;
+  }
+
+  public Boolean getWithAgent() {
+    return this.withAgent;
+  }
+
+  public void setWithAgent(Boolean withAgent) {
+    this.withAgent = withAgent;
   }
 
   public Integer getPageSize() {
@@ -132,6 +149,12 @@ public class FindByDepartmentUserReq {
      */
     this.departmentId = builder.departmentId;
     /**
+     * 查询结果是否包含agent员工
+     *
+     * <p>示例值：
+     */
+    this.withAgent = builder.withAgent;
+    /**
      * 分页大小，即本次请求所返回的用户信息列表内的最大条目数。
      *
      * <p>示例值：10
@@ -152,6 +175,7 @@ public class FindByDepartmentUserReq {
     private String
         departmentId; // 部门 ID，ID 类型与 department_id_type 的取值保持一致。;;**说明**：;- 根部门的部门 ID 为 0。;-
     // 你可以调用[搜索部门](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/search)接口，通过部门名称关键词获取对应的部门 ID。
+    private Boolean withAgent; // 查询结果是否包含agent员工
     private Integer pageSize; // 分页大小，即本次请求所返回的用户信息列表内的最大条目数。
     private String
         pageToken; // 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该page_token 获取查询结果
@@ -229,6 +253,19 @@ public class FindByDepartmentUserReq {
      */
     public Builder departmentId(String departmentId) {
       this.departmentId = departmentId;
+      return this;
+    }
+
+    /**
+     * 查询结果是否包含agent员工
+     *
+     * <p>示例值：
+     *
+     * @param withAgent
+     * @return
+     */
+    public Builder withAgent(Boolean withAgent) {
+      this.withAgent = withAgent;
       return this;
     }
 

@@ -41,6 +41,30 @@ public class TenantRestrictionDeviceAllowListPolicy {
   @SerializedName("observe_mode")
   private Boolean observeMode;
 
+  /**
+   * 是否管控OpenAPI
+   *
+   * <p>示例值：
+   */
+  @SerializedName("control_openapi_enabled")
+  private Boolean controlOpenapiEnabled;
+
+  /**
+   * OpenAPI管控生效的LSA范围
+   *
+   * <p>示例值：
+   */
+  @SerializedName("openapi_applicable_lsa_clients")
+  private String[] openapiApplicableLsaClients;
+
+  /**
+   * OpenAPI管控排除的LSA范围
+   *
+   * <p>示例值：
+   */
+  @SerializedName("openapi_inapplicable_lsa_clients")
+  private String[] openapiInapplicableLsaClients;
+
   public Boolean getSelfOnly() {
     return this.selfOnly;
   }
@@ -65,6 +89,30 @@ public class TenantRestrictionDeviceAllowListPolicy {
     this.observeMode = observeMode;
   }
 
+  public Boolean getControlOpenapiEnabled() {
+    return this.controlOpenapiEnabled;
+  }
+
+  public void setControlOpenapiEnabled(Boolean controlOpenapiEnabled) {
+    this.controlOpenapiEnabled = controlOpenapiEnabled;
+  }
+
+  public String[] getOpenapiApplicableLsaClients() {
+    return this.openapiApplicableLsaClients;
+  }
+
+  public void setOpenapiApplicableLsaClients(String[] openapiApplicableLsaClients) {
+    this.openapiApplicableLsaClients = openapiApplicableLsaClients;
+  }
+
+  public String[] getOpenapiInapplicableLsaClients() {
+    return this.openapiInapplicableLsaClients;
+  }
+
+  public void setOpenapiInapplicableLsaClients(String[] openapiInapplicableLsaClients) {
+    this.openapiInapplicableLsaClients = openapiInapplicableLsaClients;
+  }
+
   // builder 开始
   public TenantRestrictionDeviceAllowListPolicy() {}
 
@@ -87,6 +135,24 @@ public class TenantRestrictionDeviceAllowListPolicy {
      * <p>示例值：false
      */
     this.observeMode = builder.observeMode;
+    /**
+     * 是否管控OpenAPI
+     *
+     * <p>示例值：
+     */
+    this.controlOpenapiEnabled = builder.controlOpenapiEnabled;
+    /**
+     * OpenAPI管控生效的LSA范围
+     *
+     * <p>示例值：
+     */
+    this.openapiApplicableLsaClients = builder.openapiApplicableLsaClients;
+    /**
+     * OpenAPI管控排除的LSA范围
+     *
+     * <p>示例值：
+     */
+    this.openapiInapplicableLsaClients = builder.openapiInapplicableLsaClients;
   }
 
   public static class Builder {
@@ -110,6 +176,27 @@ public class TenantRestrictionDeviceAllowListPolicy {
      * <p>示例值：false
      */
     private Boolean observeMode;
+
+    /**
+     * 是否管控OpenAPI
+     *
+     * <p>示例值：
+     */
+    private Boolean controlOpenapiEnabled;
+
+    /**
+     * OpenAPI管控生效的LSA范围
+     *
+     * <p>示例值：
+     */
+    private String[] openapiApplicableLsaClients;
+
+    /**
+     * OpenAPI管控排除的LSA范围
+     *
+     * <p>示例值：
+     */
+    private String[] openapiInapplicableLsaClients;
 
     /**
      * 只能登录本企业账号
@@ -147,6 +234,45 @@ public class TenantRestrictionDeviceAllowListPolicy {
      */
     public Builder observeMode(Boolean observeMode) {
       this.observeMode = observeMode;
+      return this;
+    }
+
+    /**
+     * 是否管控OpenAPI
+     *
+     * <p>示例值：
+     *
+     * @param controlOpenapiEnabled
+     * @return
+     */
+    public Builder controlOpenapiEnabled(Boolean controlOpenapiEnabled) {
+      this.controlOpenapiEnabled = controlOpenapiEnabled;
+      return this;
+    }
+
+    /**
+     * OpenAPI管控生效的LSA范围
+     *
+     * <p>示例值：
+     *
+     * @param openapiApplicableLsaClients
+     * @return
+     */
+    public Builder openapiApplicableLsaClients(String[] openapiApplicableLsaClients) {
+      this.openapiApplicableLsaClients = openapiApplicableLsaClients;
+      return this;
+    }
+
+    /**
+     * OpenAPI管控排除的LSA范围
+     *
+     * <p>示例值：
+     *
+     * @param openapiInapplicableLsaClients
+     * @return
+     */
+    public Builder openapiInapplicableLsaClients(String[] openapiInapplicableLsaClients) {
+      this.openapiInapplicableLsaClients = openapiInapplicableLsaClients;
       return this;
     }
 

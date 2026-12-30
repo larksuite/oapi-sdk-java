@@ -20,7 +20,7 @@ import com.lark.oapi.service.helpdesk.v1.enums.*;
 
 public class ListTicketMessageReq {
   /**
-   * 起始时间
+   * 查询起始时间，Unix 时间戳，单位为秒。不支持毫秒时间戳。若不传，默认从 Unix 时间起点开始查询。
    *
    * <p>示例值：1617960686
    */
@@ -29,7 +29,7 @@ public class ListTicketMessageReq {
   private Integer timeStart;
 
   /**
-   * 结束时间
+   * 查询结束时间，Unix 时间戳，单位为秒。不支持毫秒时间戳；不传时默认为当前时间
    *
    * <p>示例值：1617960687
    */
@@ -88,7 +88,7 @@ public class ListTicketMessageReq {
   }
 
   /**
-   * 工单ID
+   * 工单 ID。可通过「获取工单列表」接口返回的工单 ID 获取，也可从工单相关事件回调中的工单 ID 字段获取。
    *
    * <p>示例值：6948728206392295444
    */
@@ -109,13 +109,13 @@ public class ListTicketMessageReq {
 
   public ListTicketMessageReq(Builder builder) {
     /**
-     * 起始时间
+     * 查询起始时间，Unix 时间戳，单位为秒。不支持毫秒时间戳。若不传，默认从 Unix 时间起点开始查询。
      *
      * <p>示例值：1617960686
      */
     this.timeStart = builder.timeStart;
     /**
-     * 结束时间
+     * 查询结束时间，Unix 时间戳，单位为秒。不支持毫秒时间戳；不传时默认为当前时间
      *
      * <p>示例值：1617960687
      */
@@ -133,7 +133,7 @@ public class ListTicketMessageReq {
      */
     this.pageSize = builder.pageSize;
     /**
-     * 工单ID
+     * 工单 ID。可通过「获取工单列表」接口返回的工单 ID 获取，也可从工单相关事件回调中的工单 ID 字段获取。
      *
      * <p>示例值：6948728206392295444
      */
@@ -141,13 +141,13 @@ public class ListTicketMessageReq {
   }
 
   public static class Builder {
-    private Integer timeStart; // 起始时间
-    private Integer timeEnd; // 结束时间
+    private Integer timeStart; // 查询起始时间，Unix 时间戳，单位为秒。不支持毫秒时间戳。若不传，默认从 Unix 时间起点开始查询。
+    private Integer timeEnd; // 查询结束时间，Unix 时间戳，单位为秒。不支持毫秒时间戳；不传时默认为当前时间
     private Integer page; // 页数ID
     private Integer pageSize; // 消息数量，最大200，默认20
 
     /**
-     * 起始时间
+     * 查询起始时间，Unix 时间戳，单位为秒。不支持毫秒时间戳。若不传，默认从 Unix 时间起点开始查询。
      *
      * <p>示例值：1617960686
      *
@@ -160,7 +160,7 @@ public class ListTicketMessageReq {
     }
 
     /**
-     * 结束时间
+     * 查询结束时间，Unix 时间戳，单位为秒。不支持毫秒时间戳；不传时默认为当前时间
      *
      * <p>示例值：1617960687
      *
@@ -198,10 +198,10 @@ public class ListTicketMessageReq {
       return this;
     }
 
-    private String ticketId; // 工单ID
+    private String ticketId; // 工单 ID。可通过「获取工单列表」接口返回的工单 ID 获取，也可从工单相关事件回调中的工单 ID 字段获取。
 
     /**
-     * 工单ID
+     * 工单 ID。可通过「获取工单列表」接口返回的工单 ID 获取，也可从工单相关事件回调中的工单 ID 字段获取。
      *
      * <p>示例值：6948728206392295444
      *

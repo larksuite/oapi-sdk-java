@@ -26,8 +26,7 @@ public class EducationInfo {
   private String schoolName;
 
   /**
-   * 学历，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * object_api_name：education;- custom_api_name：level_of_education
+   * 学历
    *
    * <p>示例值：phd
    */
@@ -35,7 +34,7 @@ public class EducationInfo {
   private String education;
 
   /**
-   * 开始时间，格式："YYYY-MM-DD"
+   * 开始时间
    *
    * <p>示例值：2017-04-01
    */
@@ -43,7 +42,7 @@ public class EducationInfo {
   private String startTime;
 
   /**
-   * 结束时间，格式："YYYY-MM-DD"
+   * 结束时间
    *
    * <p>示例值：2018-04-01
    */
@@ -58,13 +57,16 @@ public class EducationInfo {
   @SerializedName("field_of_study")
   private String fieldOfStudy;
 
-  /** 示例值： */
+  /**
+   * 自定义字段
+   *
+   * <p>示例值：
+   */
   @SerializedName("custom_fields")
   private ObjectFieldData[] customFields;
 
   /**
-   * 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * object_api_name：education;- custom_api_name：degree
+   * 学位
    *
    * <p>示例值：
    */
@@ -138,20 +140,19 @@ public class EducationInfo {
      */
     this.schoolName = builder.schoolName;
     /**
-     * 学历，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：education;- custom_api_name：level_of_education
+     * 学历
      *
      * <p>示例值：phd
      */
     this.education = builder.education;
     /**
-     * 开始时间，格式："YYYY-MM-DD"
+     * 开始时间
      *
      * <p>示例值：2017-04-01
      */
     this.startTime = builder.startTime;
     /**
-     * 结束时间，格式："YYYY-MM-DD"
+     * 结束时间
      *
      * <p>示例值：2018-04-01
      */
@@ -162,11 +163,14 @@ public class EducationInfo {
      * <p>示例值：医学影像技术
      */
     this.fieldOfStudy = builder.fieldOfStudy;
-    /** 示例值： */
+    /**
+     * 自定义字段
+     *
+     * <p>示例值：
+     */
     this.customFields = builder.customFields;
     /**
-     * 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：education;- custom_api_name：degree
+     * 学位
      *
      * <p>示例值：
      */
@@ -182,22 +186,21 @@ public class EducationInfo {
     private String schoolName;
 
     /**
-     * 学历，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：education;- custom_api_name：level_of_education
+     * 学历
      *
      * <p>示例值：phd
      */
     private String education;
 
     /**
-     * 开始时间，格式："YYYY-MM-DD"
+     * 开始时间
      *
      * <p>示例值：2017-04-01
      */
     private String startTime;
 
     /**
-     * 结束时间，格式："YYYY-MM-DD"
+     * 结束时间
      *
      * <p>示例值：2018-04-01
      */
@@ -210,12 +213,15 @@ public class EducationInfo {
      */
     private String fieldOfStudy;
 
-    /** 示例值： */
+    /**
+     * 自定义字段
+     *
+     * <p>示例值：
+     */
     private ObjectFieldData[] customFields;
 
     /**
-     * 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：education;- custom_api_name：degree
+     * 学位
      *
      * <p>示例值：
      */
@@ -235,8 +241,7 @@ public class EducationInfo {
     }
 
     /**
-     * 学历，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：education;- custom_api_name：level_of_education
+     * 学历
      *
      * <p>示例值：phd
      *
@@ -249,7 +254,7 @@ public class EducationInfo {
     }
 
     /**
-     * 开始时间，格式："YYYY-MM-DD"
+     * 开始时间
      *
      * <p>示例值：2017-04-01
      *
@@ -262,7 +267,7 @@ public class EducationInfo {
     }
 
     /**
-     * 结束时间，格式："YYYY-MM-DD"
+     * 结束时间
      *
      * <p>示例值：2018-04-01
      *
@@ -288,7 +293,9 @@ public class EducationInfo {
     }
 
     /**
-     * 示例值：
+     * 自定义字段
+     *
+     * <p>示例值：
      *
      * @param customFields
      * @return
@@ -299,8 +306,7 @@ public class EducationInfo {
     }
 
     /**
-     * 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：education;- custom_api_name：degree
+     * 学位
      *
      * <p>示例值：
      *

@@ -68,7 +68,7 @@ public class RecurringPayment {
   /**
    * 发放开始日期
    *
-   * <p>示例值：2024-01-10
+   * <p>示例值：1722441600000
    */
   @SerializedName("start_date")
   private String startDate;
@@ -76,7 +76,7 @@ public class RecurringPayment {
   /**
    * 发放结束日期
    *
-   * <p>示例值：2025-01-20
+   * <p>示例值：1742400000000
    */
   @SerializedName("end_date")
   private String endDate;
@@ -113,6 +113,22 @@ public class RecurringPayment {
    */
   @SerializedName("issuance_country_region_id")
   private String issuanceCountryRegionId;
+
+  /**
+   * 实际停发日期
+   *
+   * <p>示例值：2024-01-10
+   */
+  @SerializedName("actual_suspension_date")
+  private String actualSuspensionDate;
+
+  /**
+   * 更正时间（东八区时间，使用 Asia/Shanghai（UTC+08:00）解析）
+   *
+   * <p>示例值：2024-01-01 00:00:00
+   */
+  @SerializedName("modify_time")
+  private String modifyTime;
 
   public String getId() {
     return this.id;
@@ -210,6 +226,22 @@ public class RecurringPayment {
     this.issuanceCountryRegionId = issuanceCountryRegionId;
   }
 
+  public String getActualSuspensionDate() {
+    return this.actualSuspensionDate;
+  }
+
+  public void setActualSuspensionDate(String actualSuspensionDate) {
+    this.actualSuspensionDate = actualSuspensionDate;
+  }
+
+  public String getModifyTime() {
+    return this.modifyTime;
+  }
+
+  public void setModifyTime(String modifyTime) {
+    this.modifyTime = modifyTime;
+  }
+
   // builder 开始
   public RecurringPayment() {}
 
@@ -253,13 +285,13 @@ public class RecurringPayment {
     /**
      * 发放开始日期
      *
-     * <p>示例值：2024-01-10
+     * <p>示例值：1722441600000
      */
     this.startDate = builder.startDate;
     /**
      * 发放结束日期
      *
-     * <p>示例值：2025-01-20
+     * <p>示例值：1742400000000
      */
     this.endDate = builder.endDate;
     /**
@@ -287,6 +319,18 @@ public class RecurringPayment {
      * <p>示例值：6862995745046267400
      */
     this.issuanceCountryRegionId = builder.issuanceCountryRegionId;
+    /**
+     * 实际停发日期
+     *
+     * <p>示例值：2024-01-10
+     */
+    this.actualSuspensionDate = builder.actualSuspensionDate;
+    /**
+     * 更正时间（东八区时间，使用 Asia/Shanghai（UTC+08:00）解析）
+     *
+     * <p>示例值：2024-01-01 00:00:00
+     */
+    this.modifyTime = builder.modifyTime;
   }
 
   public static class Builder {
@@ -335,14 +379,14 @@ public class RecurringPayment {
     /**
      * 发放开始日期
      *
-     * <p>示例值：2024-01-10
+     * <p>示例值：1722441600000
      */
     private String startDate;
 
     /**
      * 发放结束日期
      *
-     * <p>示例值：2025-01-20
+     * <p>示例值：1742400000000
      */
     private String endDate;
 
@@ -374,6 +418,20 @@ public class RecurringPayment {
      * <p>示例值：6862995745046267400
      */
     private String issuanceCountryRegionId;
+
+    /**
+     * 实际停发日期
+     *
+     * <p>示例值：2024-01-10
+     */
+    private String actualSuspensionDate;
+
+    /**
+     * 更正时间（东八区时间，使用 Asia/Shanghai（UTC+08:00）解析）
+     *
+     * <p>示例值：2024-01-01 00:00:00
+     */
+    private String modifyTime;
 
     /**
      * 经常性支付记录id
@@ -471,7 +529,7 @@ public class RecurringPayment {
     /**
      * 发放开始日期
      *
-     * <p>示例值：2024-01-10
+     * <p>示例值：1722441600000
      *
      * @param startDate
      * @return
@@ -484,7 +542,7 @@ public class RecurringPayment {
     /**
      * 发放结束日期
      *
-     * <p>示例值：2025-01-20
+     * <p>示例值：1742400000000
      *
      * @param endDate
      * @return
@@ -560,6 +618,32 @@ public class RecurringPayment {
      */
     public Builder issuanceCountryRegionId(String issuanceCountryRegionId) {
       this.issuanceCountryRegionId = issuanceCountryRegionId;
+      return this;
+    }
+
+    /**
+     * 实际停发日期
+     *
+     * <p>示例值：2024-01-10
+     *
+     * @param actualSuspensionDate
+     * @return
+     */
+    public Builder actualSuspensionDate(String actualSuspensionDate) {
+      this.actualSuspensionDate = actualSuspensionDate;
+      return this;
+    }
+
+    /**
+     * 更正时间（东八区时间，使用 Asia/Shanghai（UTC+08:00）解析）
+     *
+     * <p>示例值：2024-01-01 00:00:00
+     *
+     * @param modifyTime
+     * @return
+     */
+    public Builder modifyTime(String modifyTime) {
+      this.modifyTime = modifyTime;
       return this;
     }
 

@@ -15,9 +15,9 @@ package com.lark.oapi.service.drive.v1.enums;
 
 /** 版本文档状态 */
 public enum CreateFileVersionStatusEnum {
-  STATUSEXIST("0"), //
-  STATUSDELETED("1"), //
-  STATUSTRASH("2"), //
+  STATUSEXIST("0"), // 正常状态
+  STATUSDELETED("1"), // 删除状态
+  STATUSTRASH("2"), // 回收站状态
   ;
   private String value;
 

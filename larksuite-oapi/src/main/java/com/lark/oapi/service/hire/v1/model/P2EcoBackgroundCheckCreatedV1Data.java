@@ -83,6 +83,30 @@ public class P2EcoBackgroundCheckCreatedV1Data {
   @SerializedName("custom_field_list")
   private EcoBackgroundCheckCreateEventCustomKv[] customFieldList;
 
+  /**
+   * 预计入职时间，Unix 毫秒时间戳
+   *
+   * <p>示例值：1767225600000
+   */
+  @SerializedName("expected_entry_time")
+  private Long expectedEntryTime;
+
+  /**
+   * 人才附件简历记录 ID
+   *
+   * <p>示例值：6985833807195212076
+   */
+  @SerializedName("attachment_resume_id")
+  private String attachmentResumeId;
+
+  /**
+   * 单一招聘地点节点 code，可为 Country、State 或 City
+   *
+   * <p>示例值：CN_1
+   */
+  @SerializedName("office_location_code")
+  private String officeLocationCode;
+
   public String getBackgroundCheckId() {
     return this.backgroundCheckId;
   }
@@ -145,5 +169,29 @@ public class P2EcoBackgroundCheckCreatedV1Data {
 
   public void setCustomFieldList(EcoBackgroundCheckCreateEventCustomKv[] customFieldList) {
     this.customFieldList = customFieldList;
+  }
+
+  public Long getExpectedEntryTime() {
+    return this.expectedEntryTime;
+  }
+
+  public void setExpectedEntryTime(Long expectedEntryTime) {
+    this.expectedEntryTime = expectedEntryTime;
+  }
+
+  public String getAttachmentResumeId() {
+    return this.attachmentResumeId;
+  }
+
+  public void setAttachmentResumeId(String attachmentResumeId) {
+    this.attachmentResumeId = attachmentResumeId;
+  }
+
+  public String getOfficeLocationCode() {
+    return this.officeLocationCode;
+  }
+
+  public void setOfficeLocationCode(String officeLocationCode) {
+    this.officeLocationCode = officeLocationCode;
   }
 }

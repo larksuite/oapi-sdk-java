@@ -59,7 +59,7 @@ public class Item {
             reqOptions,
             "GET",
             "/open-apis/compensation/v1/items",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -104,7 +104,7 @@ public class Item {
             reqOptions,
             "GET",
             "/open-apis/compensation/v1/items",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

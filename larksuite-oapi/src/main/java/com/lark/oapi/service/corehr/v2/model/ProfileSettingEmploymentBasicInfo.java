@@ -91,6 +91,30 @@ public class ProfileSettingEmploymentBasicInfo {
   private String userGeo;
 
   /**
+   * 数字员工品牌
+   *
+   * <p>示例值：dot
+   */
+  @SerializedName("digital_worker_brand")
+  private String digitalWorkerBrand;
+
+  /**
+   * 数字员工身份 ID
+   *
+   * <p>示例值：dwid-001
+   */
+  @SerializedName("digital_worker_identity_id")
+  private String digitalWorkerIdentityId;
+
+  /**
+   * 数字员工数据驻留地
+   *
+   * <p>示例值：cn
+   */
+  @SerializedName("digital_worker_geo")
+  private String digitalWorkerGeo;
+
+  /**
    * 自定义字段;-
    * 请参考[自定义字段说明](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom-fields-guide)
    *
@@ -171,6 +195,30 @@ public class ProfileSettingEmploymentBasicInfo {
     this.userGeo = userGeo;
   }
 
+  public String getDigitalWorkerBrand() {
+    return this.digitalWorkerBrand;
+  }
+
+  public void setDigitalWorkerBrand(String digitalWorkerBrand) {
+    this.digitalWorkerBrand = digitalWorkerBrand;
+  }
+
+  public String getDigitalWorkerIdentityId() {
+    return this.digitalWorkerIdentityId;
+  }
+
+  public void setDigitalWorkerIdentityId(String digitalWorkerIdentityId) {
+    this.digitalWorkerIdentityId = digitalWorkerIdentityId;
+  }
+
+  public String getDigitalWorkerGeo() {
+    return this.digitalWorkerGeo;
+  }
+
+  public void setDigitalWorkerGeo(String digitalWorkerGeo) {
+    this.digitalWorkerGeo = digitalWorkerGeo;
+  }
+
   public ProfileSettingCustomField[] getCustomFields() {
     return this.customFields;
   }
@@ -238,6 +286,24 @@ public class ProfileSettingEmploymentBasicInfo {
      * <p>示例值：cn
      */
     this.userGeo = builder.userGeo;
+    /**
+     * 数字员工品牌
+     *
+     * <p>示例值：dot
+     */
+    this.digitalWorkerBrand = builder.digitalWorkerBrand;
+    /**
+     * 数字员工身份 ID
+     *
+     * <p>示例值：dwid-001
+     */
+    this.digitalWorkerIdentityId = builder.digitalWorkerIdentityId;
+    /**
+     * 数字员工数据驻留地
+     *
+     * <p>示例值：cn
+     */
+    this.digitalWorkerGeo = builder.digitalWorkerGeo;
     /**
      * 自定义字段;-
      * 请参考[自定义字段说明](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom-fields-guide)
@@ -311,6 +377,27 @@ public class ProfileSettingEmploymentBasicInfo {
      * <p>示例值：cn
      */
     private String userGeo;
+
+    /**
+     * 数字员工品牌
+     *
+     * <p>示例值：dot
+     */
+    private String digitalWorkerBrand;
+
+    /**
+     * 数字员工身份 ID
+     *
+     * <p>示例值：dwid-001
+     */
+    private String digitalWorkerIdentityId;
+
+    /**
+     * 数字员工数据驻留地
+     *
+     * <p>示例值：cn
+     */
+    private String digitalWorkerGeo;
 
     /**
      * 自定义字段;-
@@ -435,6 +522,62 @@ public class ProfileSettingEmploymentBasicInfo {
      */
     public Builder userGeo(String userGeo) {
       this.userGeo = userGeo;
+      return this;
+    }
+
+    /**
+     * 数字员工品牌
+     *
+     * <p>示例值：dot
+     *
+     * @param digitalWorkerBrand
+     * @return
+     */
+    public Builder digitalWorkerBrand(String digitalWorkerBrand) {
+      this.digitalWorkerBrand = digitalWorkerBrand;
+      return this;
+    }
+
+    /**
+     * 数字员工品牌
+     *
+     * <p>示例值：dot
+     *
+     * @param digitalWorkerBrand {@link
+     *     com.lark.oapi.service.corehr.v2.enums.ProfileSettingEmploymentBasicInfoDigitalWorkerBrandEnum}
+     * @return
+     */
+    public Builder digitalWorkerBrand(
+        com.lark.oapi.service.corehr.v2.enums
+                .ProfileSettingEmploymentBasicInfoDigitalWorkerBrandEnum
+            digitalWorkerBrand) {
+      this.digitalWorkerBrand = digitalWorkerBrand.getValue();
+      return this;
+    }
+
+    /**
+     * 数字员工身份 ID
+     *
+     * <p>示例值：dwid-001
+     *
+     * @param digitalWorkerIdentityId
+     * @return
+     */
+    public Builder digitalWorkerIdentityId(String digitalWorkerIdentityId) {
+      this.digitalWorkerIdentityId = digitalWorkerIdentityId;
+      return this;
+    }
+
+    /**
+     * 数字员工数据驻留地
+     *
+     * <p>示例值：cn
+     *
+     * @param digitalWorkerGeo
+     * @return
+     */
+    public Builder digitalWorkerGeo(String digitalWorkerGeo) {
+      this.digitalWorkerGeo = digitalWorkerGeo;
       return this;
     }
 

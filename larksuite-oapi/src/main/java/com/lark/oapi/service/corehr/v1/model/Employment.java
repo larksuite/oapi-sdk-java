@@ -138,6 +138,14 @@ public class Employment {
   private String expirationTime;
 
   /**
+   * 招聘类型
+   *
+   * <p>示例值：
+   */
+  @SerializedName("recruitment_type")
+  private Enum recruitmentType;
+
+  /**
    * 雇佣类型
    *
    * <p>示例值：
@@ -177,6 +185,22 @@ public class Employment {
    */
   @SerializedName("probation_end_date")
   private String probationEndDate;
+
+  /**
+   * 是否异地缴纳社保
+   *
+   * <p>示例值：true
+   */
+  @SerializedName("whether_to_pay_social_security_elsewhere")
+  private Boolean whetherToPaySocialSecurityElsewhere;
+
+  /**
+   * 是否为回流人员
+   *
+   * <p>示例值：true
+   */
+  @SerializedName("whether_returnee")
+  private Boolean whetherReturnee;
 
   /**
    * 是否是主雇佣信息
@@ -411,6 +435,14 @@ public class Employment {
     this.expirationTime = expirationTime;
   }
 
+  public Enum getRecruitmentType() {
+    return this.recruitmentType;
+  }
+
+  public void setRecruitmentType(Enum recruitmentType) {
+    this.recruitmentType = recruitmentType;
+  }
+
   public Enum getEmploymentType() {
     return this.employmentType;
   }
@@ -449,6 +481,22 @@ public class Employment {
 
   public void setProbationEndDate(String probationEndDate) {
     this.probationEndDate = probationEndDate;
+  }
+
+  public Boolean getWhetherToPaySocialSecurityElsewhere() {
+    return this.whetherToPaySocialSecurityElsewhere;
+  }
+
+  public void setWhetherToPaySocialSecurityElsewhere(Boolean whetherToPaySocialSecurityElsewhere) {
+    this.whetherToPaySocialSecurityElsewhere = whetherToPaySocialSecurityElsewhere;
+  }
+
+  public Boolean getWhetherReturnee() {
+    return this.whetherReturnee;
+  }
+
+  public void setWhetherReturnee(Boolean whetherReturnee) {
+    this.whetherReturnee = whetherReturnee;
   }
 
   public Boolean getPrimaryEmployment() {
@@ -658,6 +706,12 @@ public class Employment {
      */
     this.expirationTime = builder.expirationTime;
     /**
+     * 招聘类型
+     *
+     * <p>示例值：
+     */
+    this.recruitmentType = builder.recruitmentType;
+    /**
      * 雇佣类型
      *
      * <p>示例值：
@@ -688,6 +742,18 @@ public class Employment {
      * <p>示例值：2022-01-01
      */
     this.probationEndDate = builder.probationEndDate;
+    /**
+     * 是否异地缴纳社保
+     *
+     * <p>示例值：true
+     */
+    this.whetherToPaySocialSecurityElsewhere = builder.whetherToPaySocialSecurityElsewhere;
+    /**
+     * 是否为回流人员
+     *
+     * <p>示例值：true
+     */
+    this.whetherReturnee = builder.whetherReturnee;
     /**
      * 是否是主雇佣信息
      *
@@ -882,6 +948,13 @@ public class Employment {
     private String expirationTime;
 
     /**
+     * 招聘类型
+     *
+     * <p>示例值：
+     */
+    private Enum recruitmentType;
+
+    /**
      * 雇佣类型
      *
      * <p>示例值：
@@ -916,6 +989,20 @@ public class Employment {
      * <p>示例值：2022-01-01
      */
     private String probationEndDate;
+
+    /**
+     * 是否异地缴纳社保
+     *
+     * <p>示例值：true
+     */
+    private Boolean whetherToPaySocialSecurityElsewhere;
+
+    /**
+     * 是否为回流人员
+     *
+     * <p>示例值：true
+     */
+    private Boolean whetherReturnee;
 
     /**
      * 是否是主雇佣信息
@@ -1212,6 +1299,19 @@ public class Employment {
     }
 
     /**
+     * 招聘类型
+     *
+     * <p>示例值：
+     *
+     * @param recruitmentType
+     * @return
+     */
+    public Builder recruitmentType(Enum recruitmentType) {
+      this.recruitmentType = recruitmentType;
+      return this;
+    }
+
+    /**
      * 雇佣类型
      *
      * <p>示例值：
@@ -1274,6 +1374,33 @@ public class Employment {
      */
     public Builder probationEndDate(String probationEndDate) {
       this.probationEndDate = probationEndDate;
+      return this;
+    }
+
+    /**
+     * 是否异地缴纳社保
+     *
+     * <p>示例值：true
+     *
+     * @param whetherToPaySocialSecurityElsewhere
+     * @return
+     */
+    public Builder whetherToPaySocialSecurityElsewhere(
+        Boolean whetherToPaySocialSecurityElsewhere) {
+      this.whetherToPaySocialSecurityElsewhere = whetherToPaySocialSecurityElsewhere;
+      return this;
+    }
+
+    /**
+     * 是否为回流人员
+     *
+     * <p>示例值：true
+     *
+     * @param whetherReturnee
+     * @return
+     */
+    public Builder whetherReturnee(Boolean whetherReturnee) {
+      this.whetherReturnee = whetherReturnee;
       return this;
     }
 

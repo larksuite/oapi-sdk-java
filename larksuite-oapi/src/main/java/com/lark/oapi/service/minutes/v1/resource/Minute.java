@@ -36,7 +36,7 @@ public class Minute {
   }
 
   /**
-   * 获取妙记AI产物，通过妙记唯一标识minute_token获取AI产物
+   * 获取妙记AI产物，通过妙记唯一标识minute_token获取妙记总结、章节、待办、关键词、逐字稿等AI产物
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=artifacts&project=minutes&resource=minute&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=artifacts&project=minutes&resource=minute&version=v1</a>
@@ -60,7 +60,7 @@ public class Minute {
             reqOptions,
             "GET",
             "/open-apis/minutes/v1/minutes/:minute_token/artifacts",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -85,7 +85,7 @@ public class Minute {
   }
 
   /**
-   * 获取妙记AI产物，通过妙记唯一标识minute_token获取AI产物
+   * 获取妙记AI产物，通过妙记唯一标识minute_token获取妙记总结、章节、待办、关键词、逐字稿等AI产物
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=artifacts&project=minutes&resource=minute&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=artifacts&project=minutes&resource=minute&version=v1</a>
@@ -106,7 +106,7 @@ public class Minute {
             reqOptions,
             "GET",
             "/open-apis/minutes/v1/minutes/:minute_token/artifacts",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -117,6 +117,104 @@ public class Minute {
           String.format(
               "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
               "/open-apis/minutes/v1/minutes/:minute_token/artifacts",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 创建妙记片段，基于一篇已完成的妙记及指定的时间范围，创建一篇新的妙记片段。接口成功响应表示妙记片段已提交创建，不代表文字记录和媒体文件已生成完成，文字记录和媒体文件将在后台异步生成。
+   *
+   * <p>- 妙记必须存在、已生成完成、不在回收站中且不能处于审核失败状态。;- 妙记片段不能继续创建子片段。;- 调用用户必须拥有创建该妙记片段的权限，并通过数据访问控制检查。;-
+   * 妙记所有者必须有足够的存储空间。;- 每个时间范围必须大于 1000 毫秒；重叠或相邻范围会被合并。 ;
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=clip&project=minutes&resource=minute&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=clip&project=minutes&resource=minute&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/minutesv1/ClipMinuteSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/minutesv1/ClipMinuteSample.java</a>
+   * ;
+   */
+  public ClipMinuteResp clip(ClipMinuteReq req, RequestOptions reqOptions) throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/minutes/v1/minutes/:minute_token/clip",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    ClipMinuteResp resp = UnmarshalRespUtil.unmarshalResp(httpResponse, ClipMinuteResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/minutes/v1/minutes/:minute_token/clip",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 创建妙记片段，基于一篇已完成的妙记及指定的时间范围，创建一篇新的妙记片段。接口成功响应表示妙记片段已提交创建，不代表文字记录和媒体文件已生成完成，文字记录和媒体文件将在后台异步生成。
+   *
+   * <p>- 妙记必须存在、已生成完成、不在回收站中且不能处于审核失败状态。;- 妙记片段不能继续创建子片段。;- 调用用户必须拥有创建该妙记片段的权限，并通过数据访问控制检查。;-
+   * 妙记所有者必须有足够的存储空间。;- 每个时间范围必须大于 1000 毫秒；重叠或相邻范围会被合并。 ;
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=clip&project=minutes&resource=minute&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=clip&project=minutes&resource=minute&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/minutesv1/ClipMinuteSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/minutesv1/ClipMinuteSample.java</a>
+   * ;
+   */
+  public ClipMinuteResp clip(ClipMinuteReq req) throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/minutes/v1/minutes/:minute_token/clip",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    ClipMinuteResp resp = UnmarshalRespUtil.unmarshalResp(httpResponse, ClipMinuteResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/minutes/v1/minutes/:minute_token/clip",
               Jsons.DEFAULT.toJson(req),
               Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
               httpResponse.getStatusCode(),
@@ -246,7 +344,7 @@ public class Minute {
             reqOptions,
             "POST",
             "/open-apis/minutes/v1/minutes/search",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -291,7 +389,7 @@ public class Minute {
             reqOptions,
             "POST",
             "/open-apis/minutes/v1/minutes/search",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -491,6 +589,106 @@ public class Minute {
           String.format(
               "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
               "/open-apis/minutes/v1/minutes/unsubscription",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 云空间文件生成妙记，先获取云空间文件的token，再根据给定的云空间文件token生成妙记。云空间文件token的获取方式请参考[云空间文件概述](https://open.feishu.cn/document/docs/drive-v1/file/file-overview)
+   *
+   * <p>-
+   * 以user_access_token（用户身份访问令牌）发起请求时，用户需要对云空间文件具有下载权限。你可以使用[获取云文档权限设置](https://open.feishu.cn/document/server-docs/docs/permission/permission-public/get-2)或在云文档页面->分享->权限设置中检查“谁可以创建副本、打印和下载”。
+   * ;
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=upload&project=minutes&resource=minute&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=upload&project=minutes&resource=minute&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/minutesv1/UploadMinuteSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/minutesv1/UploadMinuteSample.java</a>
+   * ;
+   */
+  public UploadMinuteResp upload(UploadMinuteReq req, RequestOptions reqOptions) throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/minutes/v1/minutes/upload",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    UploadMinuteResp resp = UnmarshalRespUtil.unmarshalResp(httpResponse, UploadMinuteResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/minutes/v1/minutes/upload",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 云空间文件生成妙记，先获取云空间文件的token，再根据给定的云空间文件token生成妙记。云空间文件token的获取方式请参考[云空间文件概述](https://open.feishu.cn/document/docs/drive-v1/file/file-overview)
+   *
+   * <p>-
+   * 以user_access_token（用户身份访问令牌）发起请求时，用户需要对云空间文件具有下载权限。你可以使用[获取云文档权限设置](https://open.feishu.cn/document/server-docs/docs/permission/permission-public/get-2)或在云文档页面->分享->权限设置中检查“谁可以创建副本、打印和下载”。
+   * ;
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=upload&project=minutes&resource=minute&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=upload&project=minutes&resource=minute&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/minutesv1/UploadMinuteSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/minutesv1/UploadMinuteSample.java</a>
+   * ;
+   */
+  public UploadMinuteResp upload(UploadMinuteReq req) throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/minutes/v1/minutes/upload",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    UploadMinuteResp resp = UnmarshalRespUtil.unmarshalResp(httpResponse, UploadMinuteResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/minutes/v1/minutes/upload",
               Jsons.DEFAULT.toJson(req),
               Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
               httpResponse.getStatusCode(),

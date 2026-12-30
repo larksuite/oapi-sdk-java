@@ -63,6 +63,14 @@ public class CreateMessageReqBody {
   @SerializedName("uuid")
   private String uuid;
 
+  /**
+   * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+   *
+   * <p>示例值：delegated
+   */
+  @SerializedName("send_mode")
+  private String sendMode;
+
   public String getReceiveId() {
     return this.receiveId;
   }
@@ -93,6 +101,14 @@ public class CreateMessageReqBody {
 
   public void setUuid(String uuid) {
     this.uuid = uuid;
+  }
+
+  public String getSendMode() {
+    return this.sendMode;
+  }
+
+  public void setSendMode(String sendMode) {
+    this.sendMode = sendMode;
   }
 
   // builder 开始
@@ -138,6 +154,12 @@ public class CreateMessageReqBody {
      * <p>示例值：选填，每次调用前请更换，如a0d69e20-1dd1-458b-k525-dfeca4015204
      */
     this.uuid = builder.uuid;
+    /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     */
+    this.sendMode = builder.sendMode;
   }
 
   public static class Builder {
@@ -183,6 +205,13 @@ public class CreateMessageReqBody {
      * <p>示例值：选填，每次调用前请更换，如a0d69e20-1dd1-458b-k525-dfeca4015204
      */
     private String uuid;
+
+    /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     */
+    private String sendMode;
 
     /**
      * 消息接收者的 ID，ID 类型与查询参数 `receive_id_type` 的取值一致。;;**注意事项**：;-
@@ -248,6 +277,19 @@ public class CreateMessageReqBody {
      */
     public Builder uuid(String uuid) {
       this.uuid = uuid;
+      return this;
+    }
+
+    /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     *
+     * @param sendMode
+     * @return
+     */
+    public Builder sendMode(String sendMode) {
+      this.sendMode = sendMode;
       return this;
     }
 

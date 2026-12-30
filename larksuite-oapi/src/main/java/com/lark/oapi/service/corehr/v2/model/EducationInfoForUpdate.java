@@ -17,27 +17,43 @@ import com.google.gson.annotations.SerializedName;
 import com.lark.oapi.service.corehr.v2.enums.*;
 
 public class EducationInfoForUpdate {
-  /** 示例值： */
+  /**
+   * 学校名称
+   *
+   * <p>示例值：长安大学
+   */
   @SerializedName("school_name")
   private String schoolName;
 
   /**
-   * 学历，枚举值可通过文档[枚举常量介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/feishu-people-enum-constant)学历（level_of_education）枚举定义获得
+   * 学历
    *
-   * <p>示例值：
+   * <p>示例值：phd
    */
   @SerializedName("education")
   private String education;
 
-  /** 示例值： */
+  /**
+   * 开始时间
+   *
+   * <p>示例值：2017-04-01
+   */
   @SerializedName("start_time")
   private String startTime;
 
-  /** 示例值： */
+  /**
+   * 结束时间
+   *
+   * <p>示例值：2018-04-01
+   */
   @SerializedName("end_time")
   private String endTime;
 
-  /** 示例值： */
+  /**
+   * 专业
+   *
+   * <p>示例值：医学影像技术
+   */
   @SerializedName("field_of_study")
   private String fieldOfStudy;
 
@@ -50,8 +66,7 @@ public class EducationInfoForUpdate {
   private ObjectFieldData[] customFields;
 
   /**
-   * 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * object_api_name：education;- custom_api_name：degree
+   * 学位
    *
    * <p>示例值：
    */
@@ -118,19 +133,35 @@ public class EducationInfoForUpdate {
   public EducationInfoForUpdate() {}
 
   public EducationInfoForUpdate(Builder builder) {
-    /** 示例值： */
+    /**
+     * 学校名称
+     *
+     * <p>示例值：长安大学
+     */
     this.schoolName = builder.schoolName;
     /**
-     * 学历，枚举值可通过文档[枚举常量介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/feishu-people-enum-constant)学历（level_of_education）枚举定义获得
+     * 学历
      *
-     * <p>示例值：
+     * <p>示例值：phd
      */
     this.education = builder.education;
-    /** 示例值： */
+    /**
+     * 开始时间
+     *
+     * <p>示例值：2017-04-01
+     */
     this.startTime = builder.startTime;
-    /** 示例值： */
+    /**
+     * 结束时间
+     *
+     * <p>示例值：2018-04-01
+     */
     this.endTime = builder.endTime;
-    /** 示例值： */
+    /**
+     * 专业
+     *
+     * <p>示例值：医学影像技术
+     */
     this.fieldOfStudy = builder.fieldOfStudy;
     /**
      * 自定义字段
@@ -139,8 +170,7 @@ public class EducationInfoForUpdate {
      */
     this.customFields = builder.customFields;
     /**
-     * 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：education;- custom_api_name：degree
+     * 学位
      *
      * <p>示例值：
      */
@@ -148,23 +178,39 @@ public class EducationInfoForUpdate {
   }
 
   public static class Builder {
-    /** 示例值： */
+    /**
+     * 学校名称
+     *
+     * <p>示例值：长安大学
+     */
     private String schoolName;
 
     /**
-     * 学历，枚举值可通过文档[枚举常量介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/feishu-people-enum-constant)学历（level_of_education）枚举定义获得
+     * 学历
      *
-     * <p>示例值：
+     * <p>示例值：phd
      */
     private String education;
 
-    /** 示例值： */
+    /**
+     * 开始时间
+     *
+     * <p>示例值：2017-04-01
+     */
     private String startTime;
 
-    /** 示例值： */
+    /**
+     * 结束时间
+     *
+     * <p>示例值：2018-04-01
+     */
     private String endTime;
 
-    /** 示例值： */
+    /**
+     * 专业
+     *
+     * <p>示例值：医学影像技术
+     */
     private String fieldOfStudy;
 
     /**
@@ -175,15 +221,16 @@ public class EducationInfoForUpdate {
     private ObjectFieldData[] customFields;
 
     /**
-     * 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：education;- custom_api_name：degree
+     * 学位
      *
      * <p>示例值：
      */
     private String degree;
 
     /**
-     * 示例值：
+     * 学校名称
+     *
+     * <p>示例值：长安大学
      *
      * @param schoolName
      * @return
@@ -194,9 +241,9 @@ public class EducationInfoForUpdate {
     }
 
     /**
-     * 学历，枚举值可通过文档[枚举常量介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/feishu-people-enum-constant)学历（level_of_education）枚举定义获得
+     * 学历
      *
-     * <p>示例值：
+     * <p>示例值：phd
      *
      * @param education
      * @return
@@ -207,7 +254,9 @@ public class EducationInfoForUpdate {
     }
 
     /**
-     * 示例值：
+     * 开始时间
+     *
+     * <p>示例值：2017-04-01
      *
      * @param startTime
      * @return
@@ -218,7 +267,9 @@ public class EducationInfoForUpdate {
     }
 
     /**
-     * 示例值：
+     * 结束时间
+     *
+     * <p>示例值：2018-04-01
      *
      * @param endTime
      * @return
@@ -229,7 +280,9 @@ public class EducationInfoForUpdate {
     }
 
     /**
-     * 示例值：
+     * 专业
+     *
+     * <p>示例值：医学影像技术
      *
      * @param fieldOfStudy
      * @return
@@ -253,8 +306,7 @@ public class EducationInfoForUpdate {
     }
 
     /**
-     * 学位，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：education;- custom_api_name：degree
+     * 学位
      *
      * <p>示例值：
      *

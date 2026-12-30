@@ -22,6 +22,8 @@ public enum ListFileCommentReplyFileTypeEnum {
   SLIDES("slides"), // 幻灯片
   BITABLE("bitable"), // 多维表格
   APPS("apps"), // 妙搭应用
+  HTML("html"), // HTML 文档
+  WHITEBOARD("whiteboard"), // 画板
   ;
   private String value;
 

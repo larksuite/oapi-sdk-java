@@ -50,6 +50,26 @@ public class AddRoleAssignAuthorizationReq {
   @SerializedName("role_id")
   private String roleId;
 
+  /**
+   * 生效日期 ;> ;生效日期与失效日期须同时填写或均不填写;> ;- **同时填写**：失效日期须晚于生效日期。授权有效区间为 [生效日期, 失效日期);-
+   * **均不填写**：授权立即生效，按同一员工、角色及组织范围分为以下三种情况：; - **已有生效中的授权：** 保留原失效日期。; - **已有未来生效的授权：**
+   * 提前生效，保留原失效日期。; - **没有授权：** 默认长期有效。;
+   *
+   * <p>示例值：2026-11-01 00:00:00
+   */
+  @Query
+  @SerializedName("effective_time")
+  private String effectiveTime;
+
+  /**
+   * 失效日期
+   *
+   * <p>示例值：2026-11-30 00:00:00
+   */
+  @Query
+  @SerializedName("expiration_time")
+  private String expirationTime;
+
   public String getEmploymentId() {
     return this.employmentId;
   }
@@ -72,6 +92,22 @@ public class AddRoleAssignAuthorizationReq {
 
   public void setRoleId(String roleId) {
     this.roleId = roleId;
+  }
+
+  public String getEffectiveTime() {
+    return this.effectiveTime;
+  }
+
+  public void setEffectiveTime(String effectiveTime) {
+    this.effectiveTime = effectiveTime;
+  }
+
+  public String getExpirationTime() {
+    return this.expirationTime;
+  }
+
+  public void setExpirationTime(String expirationTime) {
+    this.expirationTime = expirationTime;
   }
 
   @Body private AddRoleAssignAuthorizationReqBody body;
@@ -110,6 +146,20 @@ public class AddRoleAssignAuthorizationReq {
      * <p>示例值：7358732070333613619
      */
     this.roleId = builder.roleId;
+    /**
+     * 生效日期 ;> ;生效日期与失效日期须同时填写或均不填写;> ;- **同时填写**：失效日期须晚于生效日期。授权有效区间为 [生效日期, 失效日期);-
+     * **均不填写**：授权立即生效，按同一员工、角色及组织范围分为以下三种情况：; - **已有生效中的授权：** 保留原失效日期。; - **已有未来生效的授权：**
+     * 提前生效，保留原失效日期。; - **没有授权：** 默认长期有效。;
+     *
+     * <p>示例值：2026-11-01 00:00:00
+     */
+    this.effectiveTime = builder.effectiveTime;
+    /**
+     * 失效日期
+     *
+     * <p>示例值：2026-11-30 00:00:00
+     */
+    this.expirationTime = builder.expirationTime;
     this.body = builder.body;
   }
 
@@ -120,9 +170,13 @@ public class AddRoleAssignAuthorizationReq {
     // [ID转换服务](https://open.larkoffice.com/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/common_data-id/convert) 换取 ==employment_id==
     private String userIdType; // 用户 ID 类型
     private String roleId; // 被授权角色的 ID，一次仅可授权一个角色。你可以使用
-
     // [批量获取角色列表](https://open.larkoffice.com/document/server-docs/corehr-v1/authorization/list)
     // 获取，或者在角色详情中获取（URL 末的数字）
+    private String
+        effectiveTime; // 生效日期 ;> ;生效日期与失效日期须同时填写或均不填写;> ;- **同时填写**：失效日期须晚于生效日期。授权有效区间为 [生效日期,
+    // 失效日期);- **均不填写**：授权立即生效，按同一员工、角色及组织范围分为以下三种情况：; - **已有生效中的授权：** 保留原失效日期。;
+    // - **已有未来生效的授权：** 提前生效，保留原失效日期。; - **没有授权：** 默认长期有效。;
+    private String expirationTime; // 失效日期
 
     /**
      * 被授权用户的 ID，ID类型与user_id_type的取值意义一致。默认为飞书人事中的 ==employment_id==。; > ;如果你需要不同类型的ID进行转换，可以使用
@@ -181,6 +235,34 @@ public class AddRoleAssignAuthorizationReq {
      */
     public Builder roleId(String roleId) {
       this.roleId = roleId;
+      return this;
+    }
+
+    /**
+     * 生效日期 ;> ;生效日期与失效日期须同时填写或均不填写;> ;- **同时填写**：失效日期须晚于生效日期。授权有效区间为 [生效日期, 失效日期);-
+     * **均不填写**：授权立即生效，按同一员工、角色及组织范围分为以下三种情况：; - **已有生效中的授权：** 保留原失效日期。; - **已有未来生效的授权：**
+     * 提前生效，保留原失效日期。; - **没有授权：** 默认长期有效。;
+     *
+     * <p>示例值：2026-11-01 00:00:00
+     *
+     * @param effectiveTime
+     * @return
+     */
+    public Builder effectiveTime(String effectiveTime) {
+      this.effectiveTime = effectiveTime;
+      return this;
+    }
+
+    /**
+     * 失效日期
+     *
+     * <p>示例值：2026-11-30 00:00:00
+     *
+     * @param expirationTime
+     * @return
+     */
+    public Builder expirationTime(String expirationTime) {
+      this.expirationTime = expirationTime;
       return this;
     }
 

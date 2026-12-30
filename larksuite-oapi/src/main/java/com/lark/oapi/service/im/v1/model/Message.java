@@ -153,6 +153,30 @@ public class Message {
   @SerializedName("thread_message_position")
   private String threadMessagePosition;
 
+  /**
+   * 话题回复的时候，选择了同步发送到群时相关的信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("sync_to_chat_info")
+  private SyncToChatInfo syncToChatInfo;
+
+  /**
+   * 群类型
+   *
+   * <p>示例值：p2p
+   */
+  @SerializedName("chat_type")
+  private String chatType;
+
+  /**
+   * 群默认名称
+   *
+   * <p>示例值：群聊名
+   */
+  @SerializedName("chat_default_name")
+  private String chatDefaultName;
+
   public String getMessageId() {
     return this.messageId;
   }
@@ -289,6 +313,30 @@ public class Message {
     this.threadMessagePosition = threadMessagePosition;
   }
 
+  public SyncToChatInfo getSyncToChatInfo() {
+    return this.syncToChatInfo;
+  }
+
+  public void setSyncToChatInfo(SyncToChatInfo syncToChatInfo) {
+    this.syncToChatInfo = syncToChatInfo;
+  }
+
+  public String getChatType() {
+    return this.chatType;
+  }
+
+  public void setChatType(String chatType) {
+    this.chatType = chatType;
+  }
+
+  public String getChatDefaultName() {
+    return this.chatDefaultName;
+  }
+
+  public void setChatDefaultName(String chatDefaultName) {
+    this.chatDefaultName = chatDefaultName;
+  }
+
   // builder 开始
   public Message() {}
 
@@ -395,6 +443,24 @@ public class Message {
      * <p>示例值：1
      */
     this.threadMessagePosition = builder.threadMessagePosition;
+    /**
+     * 话题回复的时候，选择了同步发送到群时相关的信息
+     *
+     * <p>示例值：
+     */
+    this.syncToChatInfo = builder.syncToChatInfo;
+    /**
+     * 群类型
+     *
+     * <p>示例值：p2p
+     */
+    this.chatType = builder.chatType;
+    /**
+     * 群默认名称
+     *
+     * <p>示例值：群聊名
+     */
+    this.chatDefaultName = builder.chatDefaultName;
   }
 
   public static class Builder {
@@ -516,6 +582,27 @@ public class Message {
      * <p>示例值：1
      */
     private String threadMessagePosition;
+
+    /**
+     * 话题回复的时候，选择了同步发送到群时相关的信息
+     *
+     * <p>示例值：
+     */
+    private SyncToChatInfo syncToChatInfo;
+
+    /**
+     * 群类型
+     *
+     * <p>示例值：p2p
+     */
+    private String chatType;
+
+    /**
+     * 群默认名称
+     *
+     * <p>示例值：群聊名
+     */
+    private String chatDefaultName;
 
     /**
      * 消息id open_message_id
@@ -735,6 +822,45 @@ public class Message {
      */
     public Builder threadMessagePosition(String threadMessagePosition) {
       this.threadMessagePosition = threadMessagePosition;
+      return this;
+    }
+
+    /**
+     * 话题回复的时候，选择了同步发送到群时相关的信息
+     *
+     * <p>示例值：
+     *
+     * @param syncToChatInfo
+     * @return
+     */
+    public Builder syncToChatInfo(SyncToChatInfo syncToChatInfo) {
+      this.syncToChatInfo = syncToChatInfo;
+      return this;
+    }
+
+    /**
+     * 群类型
+     *
+     * <p>示例值：p2p
+     *
+     * @param chatType
+     * @return
+     */
+    public Builder chatType(String chatType) {
+      this.chatType = chatType;
+      return this;
+    }
+
+    /**
+     * 群默认名称
+     *
+     * <p>示例值：群聊名
+     *
+     * @param chatDefaultName
+     * @return
+     */
+    public Builder chatDefaultName(String chatDefaultName) {
+      this.chatDefaultName = chatDefaultName;
       return this;
     }
 

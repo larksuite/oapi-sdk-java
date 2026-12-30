@@ -249,6 +249,22 @@ public class CalendarEvent {
   @SerializedName("description_rich")
   private String descriptionRich;
 
+  /**
+   * 是否是外部日程
+   *
+   * <p>示例值：false
+   */
+  @SerializedName("is_external")
+  private Boolean isExternal;
+
+  /**
+   * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+   *
+   * <p>示例值：false
+   */
+  @SerializedName("is_webinar")
+  private Boolean isWebinar;
+
   public String getEventId() {
     return this.eventId;
   }
@@ -481,6 +497,22 @@ public class CalendarEvent {
     this.descriptionRich = descriptionRich;
   }
 
+  public Boolean getIsExternal() {
+    return this.isExternal;
+  }
+
+  public void setIsExternal(Boolean isExternal) {
+    this.isExternal = isExternal;
+  }
+
+  public Boolean getIsWebinar() {
+    return this.isWebinar;
+  }
+
+  public void setIsWebinar(Boolean isWebinar) {
+    this.isWebinar = isWebinar;
+  }
+
   // builder 开始
   public CalendarEvent() {}
 
@@ -659,6 +691,18 @@ public class CalendarEvent {
      * <p>示例值：desc
      */
     this.descriptionRich = builder.descriptionRich;
+    /**
+     * 是否是外部日程
+     *
+     * <p>示例值：false
+     */
+    this.isExternal = builder.isExternal;
+    /**
+     * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+     *
+     * <p>示例值：false
+     */
+    this.isWebinar = builder.isWebinar;
   }
 
   public static class Builder {
@@ -864,6 +908,20 @@ public class CalendarEvent {
      * <p>示例值：desc
      */
     private String descriptionRich;
+
+    /**
+     * 是否是外部日程
+     *
+     * <p>示例值：false
+     */
+    private Boolean isExternal;
+
+    /**
+     * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+     *
+     * <p>示例值：false
+     */
+    private Boolean isWebinar;
 
     /**
      * 日程ID
@@ -1315,6 +1373,32 @@ public class CalendarEvent {
      */
     public Builder descriptionRich(String descriptionRich) {
       this.descriptionRich = descriptionRich;
+      return this;
+    }
+
+    /**
+     * 是否是外部日程
+     *
+     * <p>示例值：false
+     *
+     * @param isExternal
+     * @return
+     */
+    public Builder isExternal(Boolean isExternal) {
+      this.isExternal = isExternal;
+      return this;
+    }
+
+    /**
+     * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+     *
+     * <p>示例值：false
+     *
+     * @param isWebinar
+     * @return
+     */
+    public Builder isWebinar(Boolean isWebinar) {
+      this.isWebinar = isWebinar;
       return this;
     }
 

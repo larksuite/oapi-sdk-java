@@ -113,6 +113,14 @@ public class Objective {
   @SerializedName("category_id")
   private String categoryId;
 
+  /**
+   * 目标是否为草稿态
+   *
+   * <p>示例值：
+   */
+  @SerializedName("is_draft")
+  private Boolean isDraft;
+
   public String getId() {
     return this.id;
   }
@@ -209,6 +217,14 @@ public class Objective {
     this.categoryId = categoryId;
   }
 
+  public Boolean getIsDraft() {
+    return this.isDraft;
+  }
+
+  public void setIsDraft(Boolean isDraft) {
+    this.isDraft = isDraft;
+  }
+
   // builder 开始
   public Objective() {}
 
@@ -285,6 +301,12 @@ public class Objective {
      * <p>示例值：1
      */
     this.categoryId = builder.categoryId;
+    /**
+     * 目标是否为草稿态
+     *
+     * <p>示例值：
+     */
+    this.isDraft = builder.isDraft;
   }
 
   public static class Builder {
@@ -371,6 +393,13 @@ public class Objective {
      * <p>示例值：1
      */
     private String categoryId;
+
+    /**
+     * 目标是否为草稿态
+     *
+     * <p>示例值：
+     */
+    private Boolean isDraft;
 
     /**
      * 目标的 ID
@@ -525,6 +554,19 @@ public class Objective {
      */
     public Builder categoryId(String categoryId) {
       this.categoryId = categoryId;
+      return this;
+    }
+
+    /**
+     * 目标是否为草稿态
+     *
+     * <p>示例值：
+     *
+     * @param isDraft
+     * @return
+     */
+    public Builder isDraft(Boolean isDraft) {
+      this.isDraft = isDraft;
       return this;
     }
 

@@ -33,6 +33,14 @@ public class BatchGetUserMailboxMessageReqBody {
   @SerializedName("message_ids")
   private String[] messageIds;
 
+  /**
+   * 是否返回邮件 applink
+   *
+   * <p>示例值：
+   */
+  @SerializedName("include_applink")
+  private Boolean includeApplink;
+
   public String getFormat() {
     return this.format;
   }
@@ -47,6 +55,14 @@ public class BatchGetUserMailboxMessageReqBody {
 
   public void setMessageIds(String[] messageIds) {
     this.messageIds = messageIds;
+  }
+
+  public Boolean getIncludeApplink() {
+    return this.includeApplink;
+  }
+
+  public void setIncludeApplink(Boolean includeApplink) {
+    this.includeApplink = includeApplink;
   }
 
   // builder 开始
@@ -65,6 +81,12 @@ public class BatchGetUserMailboxMessageReqBody {
      * <p>示例值：
      */
     this.messageIds = builder.messageIds;
+    /**
+     * 是否返回邮件 applink
+     *
+     * <p>示例值：
+     */
+    this.includeApplink = builder.includeApplink;
   }
 
   public static class Builder {
@@ -81,6 +103,13 @@ public class BatchGetUserMailboxMessageReqBody {
      * <p>示例值：
      */
     private String[] messageIds;
+
+    /**
+     * 是否返回邮件 applink
+     *
+     * <p>示例值：
+     */
+    private Boolean includeApplink;
 
     /**
      * 需要获取的邮件内容
@@ -121,6 +150,19 @@ public class BatchGetUserMailboxMessageReqBody {
      */
     public Builder messageIds(String[] messageIds) {
       this.messageIds = messageIds;
+      return this;
+    }
+
+    /**
+     * 是否返回邮件 applink
+     *
+     * <p>示例值：
+     *
+     * @param includeApplink
+     * @return
+     */
+    public Builder includeApplink(Boolean includeApplink) {
+      this.includeApplink = includeApplink;
       return this;
     }
 

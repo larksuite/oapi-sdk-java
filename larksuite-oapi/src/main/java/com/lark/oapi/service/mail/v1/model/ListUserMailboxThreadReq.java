@@ -38,7 +38,8 @@ public class ListUserMailboxThreadReq {
   private String pageToken;
 
   /**
-   * 文件夹 id，支持INBOX、SENT、SPAM、ARCHIVED、SCHEDULED、TRASH、DRAFT以及自定义文件夹ID
+   * 文件夹 id，支持INBOX、SENT、SPAM、ARCHIVED、SCHEDULED、TRASH、DRAFT以及自定义文件夹ID。与 label_id
+   * 必须且只能传一个；两个都不传或两个都传都会报错
    *
    * <p>示例值：INBOX 或者用户文件夹 id
    */
@@ -56,7 +57,7 @@ public class ListUserMailboxThreadReq {
   private Boolean onlyUnread;
 
   /**
-   * 标签id，支持IMPORTANT、OTHER、FLAGGED以及自定义标签ID
+   * 标签id，支持IMPORTANT、OTHER、FLAGGED以及自定义标签ID。与 folder_id 必须且只能传一个；两个都不传或两个都传都会报错
    *
    * <p>示例值：FLAGGED
    */
@@ -138,7 +139,8 @@ public class ListUserMailboxThreadReq {
      */
     this.pageToken = builder.pageToken;
     /**
-     * 文件夹 id，支持INBOX、SENT、SPAM、ARCHIVED、SCHEDULED、TRASH、DRAFT以及自定义文件夹ID
+     * 文件夹 id，支持INBOX、SENT、SPAM、ARCHIVED、SCHEDULED、TRASH、DRAFT以及自定义文件夹ID。与 label_id
+     * 必须且只能传一个；两个都不传或两个都传都会报错
      *
      * <p>示例值：INBOX 或者用户文件夹 id
      */
@@ -150,7 +152,7 @@ public class ListUserMailboxThreadReq {
      */
     this.onlyUnread = builder.onlyUnread;
     /**
-     * 标签id，支持IMPORTANT、OTHER、FLAGGED以及自定义标签ID
+     * 标签id，支持IMPORTANT、OTHER、FLAGGED以及自定义标签ID。与 folder_id 必须且只能传一个；两个都不传或两个都传都会报错
      *
      * <p>示例值：FLAGGED
      */
@@ -168,9 +170,12 @@ public class ListUserMailboxThreadReq {
     private String
         pageToken; // 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token
     // 获取查询结果
-    private String folderId; // 文件夹 id，支持INBOX、SENT、SPAM、ARCHIVED、SCHEDULED、TRASH、DRAFT以及自定义文件夹ID
+    private String
+        folderId; // 文件夹 id，支持INBOX、SENT、SPAM、ARCHIVED、SCHEDULED、TRASH、DRAFT以及自定义文件夹ID。与 label_id
+    // 必须且只能传一个；两个都不传或两个都传都会报错
     private Boolean onlyUnread; // 是否只查询未读会话
-    private String labelId; // 标签id，支持IMPORTANT、OTHER、FLAGGED以及自定义标签ID
+    private String
+        labelId; // 标签id，支持IMPORTANT、OTHER、FLAGGED以及自定义标签ID。与 folder_id 必须且只能传一个；两个都不传或两个都传都会报错
 
     /**
      * 分页大小
@@ -199,7 +204,8 @@ public class ListUserMailboxThreadReq {
     }
 
     /**
-     * 文件夹 id，支持INBOX、SENT、SPAM、ARCHIVED、SCHEDULED、TRASH、DRAFT以及自定义文件夹ID
+     * 文件夹 id，支持INBOX、SENT、SPAM、ARCHIVED、SCHEDULED、TRASH、DRAFT以及自定义文件夹ID。与 label_id
+     * 必须且只能传一个；两个都不传或两个都传都会报错
      *
      * <p>示例值：INBOX 或者用户文件夹 id
      *
@@ -225,7 +231,7 @@ public class ListUserMailboxThreadReq {
     }
 
     /**
-     * 标签id，支持IMPORTANT、OTHER、FLAGGED以及自定义标签ID
+     * 标签id，支持IMPORTANT、OTHER、FLAGGED以及自定义标签ID。与 folder_id 必须且只能传一个；两个都不传或两个都传都会报错
      *
      * <p>示例值：FLAGGED
      *

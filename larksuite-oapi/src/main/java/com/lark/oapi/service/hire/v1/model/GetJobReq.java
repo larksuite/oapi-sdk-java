@@ -28,9 +28,9 @@ public class GetJobReq {
   private String userIdType;
 
   /**
-   * 此次调用中使用的部门 ID 的类型
+   * 部门ID类型
    *
-   * <p>示例值：
+   * <p>示例值：open_department_id
    */
   @Query
   @SerializedName("department_id_type")
@@ -114,9 +114,9 @@ public class GetJobReq {
      */
     this.userIdType = builder.userIdType;
     /**
-     * 此次调用中使用的部门 ID 的类型
+     * 部门ID类型
      *
-     * <p>示例值：
+     * <p>示例值：open_department_id
      */
     this.departmentIdType = builder.departmentIdType;
     /**
@@ -141,7 +141,7 @@ public class GetJobReq {
 
   public static class Builder {
     private String userIdType; // 此次调用中使用的用户ID的类型
-    private String departmentIdType; // 此次调用中使用的部门 ID 的类型
+    private String departmentIdType; // 部门ID类型
     private String jobLevelIdType; // 此次调用中使用的「职级 ID」的类型
     private String jobFamilyIdType; // 此次调用中使用的「序列 ID」的类型
 
@@ -159,9 +159,9 @@ public class GetJobReq {
     }
 
     /**
-     * 此次调用中使用的部门 ID 的类型
+     * 部门ID类型
      *
-     * <p>示例值：
+     * <p>示例值：open_department_id
      *
      * @param departmentIdType
      * @return

@@ -177,6 +177,14 @@ public class Instance {
   @SerializedName("description_rich")
   private String descriptionRich;
 
+  /**
+   * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+   *
+   * <p>示例值：false
+   */
+  @SerializedName("is_webinar")
+  private Boolean isWebinar;
+
   public String getEventId() {
     return this.eventId;
   }
@@ -337,6 +345,14 @@ public class Instance {
     this.descriptionRich = descriptionRich;
   }
 
+  public Boolean getIsWebinar() {
+    return this.isWebinar;
+  }
+
+  public void setIsWebinar(Boolean isWebinar) {
+    this.isWebinar = isWebinar;
+  }
+
   // builder 开始
   public Instance() {}
 
@@ -461,6 +477,12 @@ public class Instance {
      * <p>示例值：desc
      */
     this.descriptionRich = builder.descriptionRich;
+    /**
+     * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+     *
+     * <p>示例值：false
+     */
+    this.isWebinar = builder.isWebinar;
   }
 
   public static class Builder {
@@ -603,6 +625,13 @@ public class Instance {
      * <p>示例值：desc
      */
     private String descriptionRich;
+
+    /**
+     * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+     *
+     * <p>示例值：false
+     */
+    private Boolean isWebinar;
 
     /**
      * 日程实例ID
@@ -932,6 +961,19 @@ public class Instance {
      */
     public Builder descriptionRich(String descriptionRich) {
       this.descriptionRich = descriptionRich;
+      return this;
+    }
+
+    /**
+     * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+     *
+     * <p>示例值：false
+     *
+     * @param isWebinar
+     * @return
+     */
+    public Builder isWebinar(Boolean isWebinar) {
+      this.isWebinar = isWebinar;
       return this;
     }
 

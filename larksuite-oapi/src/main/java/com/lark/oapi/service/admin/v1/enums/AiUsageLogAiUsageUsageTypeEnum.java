@@ -13,7 +13,7 @@
 
 package com.lark.oapi.service.admin.v1.enums;
 
-/** */
+/** 本条记录的用量类型，例如企业付费或免费试用。 */
 public enum AiUsageLogAiUsageUsageTypeEnum {
   ENTERPRISEPAID(1), // 企业付费
   FREETRIAL(2), // 免费试用

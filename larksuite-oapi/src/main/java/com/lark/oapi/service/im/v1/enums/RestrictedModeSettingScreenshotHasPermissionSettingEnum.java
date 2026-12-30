@@ -13,7 +13,7 @@
 
 package com.lark.oapi.service.im.v1.enums;
 
-/** 允许截屏录屏 */
+/** 允许截屏录屏;;**默认值**：all_members */
 public enum RestrictedModeSettingScreenshotHasPermissionSettingEnum {
   ALLMEMBERS("all_members"), // 所有成员允许截屏录屏
   NOTANYONE("not_anyone"), // 所有成员禁止截屏录屏

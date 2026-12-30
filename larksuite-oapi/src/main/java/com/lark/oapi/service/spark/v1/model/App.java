@@ -97,6 +97,63 @@ public class App {
   @SerializedName("meta_token")
   private String metaToken;
 
+  /**
+   * 应用启用状态：启用(enabled) / 停用(disabled)
+   *
+   * <p>示例值：enabled
+   */
+  @SerializedName("status")
+  private String status;
+
+  /**
+   * 应用所有者 UserID
+   *
+   * <p>示例值：7615135553960283664
+   */
+  @SerializedName("owner_id")
+  private String ownerId;
+
+  /**
+   * 应用创建者 UserID
+   *
+   * <p>示例值：7615135553960283664
+   */
+  @SerializedName("creator_id")
+  private String creatorId;
+
+  /**
+   * 应用管理员 UserID 列表
+   *
+   * <p>示例值：["7615135553960283664"]
+   */
+  @SerializedName("admin_ids")
+  private String[] adminIds;
+
+  /**
+   * 应用开发者 UserID 列表
+   *
+   * <p>示例值：["7615135553960283664"]
+   */
+  @SerializedName("developer_ids")
+  private String[] developerIds;
+
+  /**
+   * CCM 文档类型：apps 表示创意设计（含豆包 Web 应用，对应 CCM 113），miaoda_apps 表示应用开发（对应 CCM
+   * 114）。仅查询详情和列表返回；未绑定文档、未知类型或补充信息读取失败时省略。
+   *
+   * <p>示例值：apps
+   */
+  @SerializedName("meta_doc_type")
+  private String metaDocType;
+
+  /**
+   * 应用运行页品牌标识状态：open=展示妙搭品牌标识，close=隐藏。存量应用未显式存储时回显 open；免费版应用不允许关闭
+   *
+   * <p>示例值：open
+   */
+  @SerializedName("badge_status")
+  private String badgeStatus;
+
   public String getAppId() {
     return this.appId;
   }
@@ -177,6 +234,62 @@ public class App {
     this.metaToken = metaToken;
   }
 
+  public String getStatus() {
+    return this.status;
+  }
+
+  public void setStatus(String status) {
+    this.status = status;
+  }
+
+  public String getOwnerId() {
+    return this.ownerId;
+  }
+
+  public void setOwnerId(String ownerId) {
+    this.ownerId = ownerId;
+  }
+
+  public String getCreatorId() {
+    return this.creatorId;
+  }
+
+  public void setCreatorId(String creatorId) {
+    this.creatorId = creatorId;
+  }
+
+  public String[] getAdminIds() {
+    return this.adminIds;
+  }
+
+  public void setAdminIds(String[] adminIds) {
+    this.adminIds = adminIds;
+  }
+
+  public String[] getDeveloperIds() {
+    return this.developerIds;
+  }
+
+  public void setDeveloperIds(String[] developerIds) {
+    this.developerIds = developerIds;
+  }
+
+  public String getMetaDocType() {
+    return this.metaDocType;
+  }
+
+  public void setMetaDocType(String metaDocType) {
+    this.metaDocType = metaDocType;
+  }
+
+  public String getBadgeStatus() {
+    return this.badgeStatus;
+  }
+
+  public void setBadgeStatus(String badgeStatus) {
+    this.badgeStatus = badgeStatus;
+  }
+
   // builder 开始
   public App() {}
 
@@ -241,6 +354,49 @@ public class App {
      * <p>示例值：wfjgyiyN2Fk17H8cgfFanWe
      */
     this.metaToken = builder.metaToken;
+    /**
+     * 应用启用状态：启用(enabled) / 停用(disabled)
+     *
+     * <p>示例值：enabled
+     */
+    this.status = builder.status;
+    /**
+     * 应用所有者 UserID
+     *
+     * <p>示例值：7615135553960283664
+     */
+    this.ownerId = builder.ownerId;
+    /**
+     * 应用创建者 UserID
+     *
+     * <p>示例值：7615135553960283664
+     */
+    this.creatorId = builder.creatorId;
+    /**
+     * 应用管理员 UserID 列表
+     *
+     * <p>示例值：["7615135553960283664"]
+     */
+    this.adminIds = builder.adminIds;
+    /**
+     * 应用开发者 UserID 列表
+     *
+     * <p>示例值：["7615135553960283664"]
+     */
+    this.developerIds = builder.developerIds;
+    /**
+     * CCM 文档类型：apps 表示创意设计（含豆包 Web 应用，对应 CCM 113），miaoda_apps 表示应用开发（对应 CCM
+     * 114）。仅查询详情和列表返回；未绑定文档、未知类型或补充信息读取失败时省略。
+     *
+     * <p>示例值：apps
+     */
+    this.metaDocType = builder.metaDocType;
+    /**
+     * 应用运行页品牌标识状态：open=展示妙搭品牌标识，close=隐藏。存量应用未显式存储时回显 open；免费版应用不允许关闭
+     *
+     * <p>示例值：open
+     */
+    this.badgeStatus = builder.badgeStatus;
   }
 
   public static class Builder {
@@ -313,6 +469,56 @@ public class App {
      * <p>示例值：wfjgyiyN2Fk17H8cgfFanWe
      */
     private String metaToken;
+
+    /**
+     * 应用启用状态：启用(enabled) / 停用(disabled)
+     *
+     * <p>示例值：enabled
+     */
+    private String status;
+
+    /**
+     * 应用所有者 UserID
+     *
+     * <p>示例值：7615135553960283664
+     */
+    private String ownerId;
+
+    /**
+     * 应用创建者 UserID
+     *
+     * <p>示例值：7615135553960283664
+     */
+    private String creatorId;
+
+    /**
+     * 应用管理员 UserID 列表
+     *
+     * <p>示例值：["7615135553960283664"]
+     */
+    private String[] adminIds;
+
+    /**
+     * 应用开发者 UserID 列表
+     *
+     * <p>示例值：["7615135553960283664"]
+     */
+    private String[] developerIds;
+
+    /**
+     * CCM 文档类型：apps 表示创意设计（含豆包 Web 应用，对应 CCM 113），miaoda_apps 表示应用开发（对应 CCM
+     * 114）。仅查询详情和列表返回；未绑定文档、未知类型或补充信息读取失败时省略。
+     *
+     * <p>示例值：apps
+     */
+    private String metaDocType;
+
+    /**
+     * 应用运行页品牌标识状态：open=展示妙搭品牌标识，close=隐藏。存量应用未显式存储时回显 open；免费版应用不允许关闭
+     *
+     * <p>示例值：open
+     */
+    private String badgeStatus;
 
     /**
      * 应用唯一标识，系统自动生成，用于在接口中定位具体应用。可通过应用创建接口或开发者后台获取
@@ -441,6 +647,98 @@ public class App {
      */
     public Builder metaToken(String metaToken) {
       this.metaToken = metaToken;
+      return this;
+    }
+
+    /**
+     * 应用启用状态：启用(enabled) / 停用(disabled)
+     *
+     * <p>示例值：enabled
+     *
+     * @param status
+     * @return
+     */
+    public Builder status(String status) {
+      this.status = status;
+      return this;
+    }
+
+    /**
+     * 应用所有者 UserID
+     *
+     * <p>示例值：7615135553960283664
+     *
+     * @param ownerId
+     * @return
+     */
+    public Builder ownerId(String ownerId) {
+      this.ownerId = ownerId;
+      return this;
+    }
+
+    /**
+     * 应用创建者 UserID
+     *
+     * <p>示例值：7615135553960283664
+     *
+     * @param creatorId
+     * @return
+     */
+    public Builder creatorId(String creatorId) {
+      this.creatorId = creatorId;
+      return this;
+    }
+
+    /**
+     * 应用管理员 UserID 列表
+     *
+     * <p>示例值：["7615135553960283664"]
+     *
+     * @param adminIds
+     * @return
+     */
+    public Builder adminIds(String[] adminIds) {
+      this.adminIds = adminIds;
+      return this;
+    }
+
+    /**
+     * 应用开发者 UserID 列表
+     *
+     * <p>示例值：["7615135553960283664"]
+     *
+     * @param developerIds
+     * @return
+     */
+    public Builder developerIds(String[] developerIds) {
+      this.developerIds = developerIds;
+      return this;
+    }
+
+    /**
+     * CCM 文档类型：apps 表示创意设计（含豆包 Web 应用，对应 CCM 113），miaoda_apps 表示应用开发（对应 CCM
+     * 114）。仅查询详情和列表返回；未绑定文档、未知类型或补充信息读取失败时省略。
+     *
+     * <p>示例值：apps
+     *
+     * @param metaDocType
+     * @return
+     */
+    public Builder metaDocType(String metaDocType) {
+      this.metaDocType = metaDocType;
+      return this;
+    }
+
+    /**
+     * 应用运行页品牌标识状态：open=展示妙搭品牌标识，close=隐藏。存量应用未显式存储时回显 open；免费版应用不允许关闭
+     *
+     * <p>示例值：open
+     *
+     * @param badgeStatus
+     * @return
+     */
+    public Builder badgeStatus(String badgeStatus) {
+      this.badgeStatus = badgeStatus;
       return this;
     }
 

@@ -55,6 +55,15 @@ public class ListOkrCycleObjectiveReq {
   @SerializedName("department_id_type")
   private String departmentIdType;
 
+  /**
+   * 是否优先获取草稿态数据
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("prefer_draft")
+  private Boolean preferDraft;
+
   public Integer getPageSize() {
     return this.pageSize;
   }
@@ -85,6 +94,14 @@ public class ListOkrCycleObjectiveReq {
 
   public void setDepartmentIdType(String departmentIdType) {
     this.departmentIdType = departmentIdType;
+  }
+
+  public Boolean getPreferDraft() {
+    return this.preferDraft;
+  }
+
+  public void setPreferDraft(Boolean preferDraft) {
+    this.preferDraft = preferDraft;
   }
 
   /**
@@ -133,6 +150,12 @@ public class ListOkrCycleObjectiveReq {
      */
     this.departmentIdType = builder.departmentIdType;
     /**
+     * 是否优先获取草稿态数据
+     *
+     * <p>示例值：
+     */
+    this.preferDraft = builder.preferDraft;
+    /**
      * 用户周期 ID，ID 类型需与 user_id_type 参数值保持一致。获取方式：调用「获取用户 OKR 周期列表」接口获取
      *
      * <p>示例值：7342342398472398471
@@ -147,6 +170,7 @@ public class ListOkrCycleObjectiveReq {
     // 获取查询结果
     private String userIdType; // 此次调用中使用的用户 ID 的类型
     private String departmentIdType; // 此次调用中使用的部门 ID 的类型
+    private Boolean preferDraft; // 是否优先获取草稿态数据
 
     /**
      * 分页大小，最大 100
@@ -228,6 +252,19 @@ public class ListOkrCycleObjectiveReq {
         com.lark.oapi.service.okr.v2.enums.ListOkrCycleObjectiveDepartmentIdTypeEnum
             departmentIdType) {
       this.departmentIdType = departmentIdType.getValue();
+      return this;
+    }
+
+    /**
+     * 是否优先获取草稿态数据
+     *
+     * <p>示例值：
+     *
+     * @param preferDraft
+     * @return
+     */
+    public Builder preferDraft(Boolean preferDraft) {
+      this.preferDraft = preferDraft;
       return this;
     }
 

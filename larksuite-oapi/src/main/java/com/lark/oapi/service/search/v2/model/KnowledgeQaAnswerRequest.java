@@ -34,7 +34,7 @@ public class KnowledgeQaAnswerRequest {
   private String knowledgeScope;
 
   /**
-   * 企业知识获取的范围，当==knowledge_scope==选择`enterprise`或`hybrid`时为必填项。
+   * 企业内知识的检索范围，选择企业内知识时必填
    *
    * <p>示例值：
    */
@@ -133,7 +133,7 @@ public class KnowledgeQaAnswerRequest {
     /** 示例值：enterprise */
     this.knowledgeScope = builder.knowledgeScope;
     /**
-     * 企业知识获取的范围，当==knowledge_scope==选择`enterprise`或`hybrid`时为必填项。
+     * 企业内知识的检索范围，选择企业内知识时必填
      *
      * <p>示例值：
      */
@@ -169,7 +169,7 @@ public class KnowledgeQaAnswerRequest {
     private String knowledgeScope;
 
     /**
-     * 企业知识获取的范围，当==knowledge_scope==选择`enterprise`或`hybrid`时为必填项。
+     * 企业内知识的检索范围，选择企业内知识时必填
      *
      * <p>示例值：
      */
@@ -243,7 +243,7 @@ public class KnowledgeQaAnswerRequest {
     }
 
     /**
-     * 企业知识获取的范围，当==knowledge_scope==选择`enterprise`或`hybrid`时为必填项。
+     * 企业内知识的检索范围，选择企业内知识时必填
      *
      * <p>示例值：
      *

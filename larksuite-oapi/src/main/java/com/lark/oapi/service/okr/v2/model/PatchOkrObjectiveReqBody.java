@@ -57,6 +57,14 @@ public class PatchOkrObjectiveReqBody {
   @SerializedName("category_id")
   private String categoryId;
 
+  /**
+   * 是否为修改草稿态目标
+   *
+   * <p>示例值：
+   */
+  @SerializedName("apply_to_draft")
+  private Boolean applyToDraft;
+
   public ContentBlock getContent() {
     return this.content;
   }
@@ -97,6 +105,14 @@ public class PatchOkrObjectiveReqBody {
     this.categoryId = categoryId;
   }
 
+  public Boolean getApplyToDraft() {
+    return this.applyToDraft;
+  }
+
+  public void setApplyToDraft(Boolean applyToDraft) {
+    this.applyToDraft = applyToDraft;
+  }
+
   // builder 开始
   public PatchOkrObjectiveReqBody() {}
 
@@ -131,6 +147,12 @@ public class PatchOkrObjectiveReqBody {
      * <p>示例值：7342342398472398473
      */
     this.categoryId = builder.categoryId;
+    /**
+     * 是否为修改草稿态目标
+     *
+     * <p>示例值：
+     */
+    this.applyToDraft = builder.applyToDraft;
   }
 
   public static class Builder {
@@ -168,6 +190,13 @@ public class PatchOkrObjectiveReqBody {
      * <p>示例值：7342342398472398473
      */
     private String categoryId;
+
+    /**
+     * 是否为修改草稿态目标
+     *
+     * <p>示例值：
+     */
+    private Boolean applyToDraft;
 
     /**
      * 目标的内容
@@ -231,6 +260,19 @@ public class PatchOkrObjectiveReqBody {
      */
     public Builder categoryId(String categoryId) {
       this.categoryId = categoryId;
+      return this;
+    }
+
+    /**
+     * 是否为修改草稿态目标
+     *
+     * <p>示例值：
+     *
+     * @param applyToDraft
+     * @return
+     */
+    public Builder applyToDraft(Boolean applyToDraft) {
+      this.applyToDraft = applyToDraft;
       return this;
     }
 

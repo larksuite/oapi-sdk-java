@@ -25,6 +25,10 @@ public enum UpdatePermissionPublicPasswordTypeEnum {
   MINDNOTE("mindnote"), // 思维笔记
   MINUTES("minutes"), // 妙计（暂不支持）
   SLIDES("slides"), // 幻灯片
+  WHITEBOARD("whiteboard"), // 画板
+  APPS("apps"), // 妙搭创意模式
+  MIAODA_APPS("miaoda_apps"), // 妙搭应用开发
+  HTML("html"), // HTML 网页
   ;
   private String value;
 

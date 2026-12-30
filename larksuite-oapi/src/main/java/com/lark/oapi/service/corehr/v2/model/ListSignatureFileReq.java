@@ -99,6 +99,15 @@ public class ListSignatureFileReq {
   @SerializedName("select_sign_url")
   private Boolean selectSignUrl;
 
+  /**
+   * 是否返回文件使用的字段信息
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("select_using_fields")
+  private Boolean selectUsingFields;
+
   public String getSignatureFileId() {
     return this.signatureFileId;
   }
@@ -171,6 +180,14 @@ public class ListSignatureFileReq {
     this.selectSignUrl = selectSignUrl;
   }
 
+  public Boolean getSelectUsingFields() {
+    return this.selectUsingFields;
+  }
+
+  public void setSelectUsingFields(Boolean selectUsingFields) {
+    this.selectUsingFields = selectUsingFields;
+  }
+
   // builder 开始
   public ListSignatureFileReq() {}
 
@@ -229,6 +246,12 @@ public class ListSignatureFileReq {
      * <p>示例值：
      */
     this.selectSignUrl = builder.selectSignUrl;
+    /**
+     * 是否返回文件使用的字段信息
+     *
+     * <p>示例值：
+     */
+    this.selectUsingFields = builder.selectUsingFields;
   }
 
   public static class Builder {
@@ -244,6 +267,7 @@ public class ListSignatureFileReq {
     private String userIdType; // 用户 ID 类型
     private String templateIds; // 根据电子签模板id列表筛选电子签文件,返回的电子签文件使用的模板id在该list中
     private Boolean selectSignUrl; // 获取文件签署链接
+    private Boolean selectUsingFields; // 是否返回文件使用的字段信息
 
     /**
      * 电子签文件ID
@@ -375,6 +399,19 @@ public class ListSignatureFileReq {
      */
     public Builder selectSignUrl(Boolean selectSignUrl) {
       this.selectSignUrl = selectSignUrl;
+      return this;
+    }
+
+    /**
+     * 是否返回文件使用的字段信息
+     *
+     * <p>示例值：
+     *
+     * @param selectUsingFields
+     * @return
+     */
+    public Builder selectUsingFields(Boolean selectUsingFields) {
+      this.selectUsingFields = selectUsingFields;
       return this;
     }
 

@@ -64,6 +64,14 @@ public class P2InstanceStatusChangedV4Data {
   @SerializedName("start_user")
   private UserId startUser;
 
+  /**
+   * 订阅用户id列表
+   *
+   * <p>示例值：
+   */
+  @SerializedName("subscriber_id_list")
+  private UserId[] subscriberIdList;
+
   public String getApprovalCode() {
     return this.approvalCode;
   }
@@ -110,5 +118,13 @@ public class P2InstanceStatusChangedV4Data {
 
   public void setStartUser(UserId startUser) {
     this.startUser = startUser;
+  }
+
+  public UserId[] getSubscriberIdList() {
+    return this.subscriberIdList;
+  }
+
+  public void setSubscriberIdList(UserId[] subscriberIdList) {
+    this.subscriberIdList = subscriberIdList;
   }
 }

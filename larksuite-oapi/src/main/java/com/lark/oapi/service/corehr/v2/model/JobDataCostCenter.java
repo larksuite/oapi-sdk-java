@@ -26,7 +26,7 @@ public class JobDataCostCenter {
   private String costCenterId;
 
   /**
-   * 分摊比例（%），大于0小于等于100的正整数
+   * 分摊比例(整数)
    *
    * <p>示例值：100
    */
@@ -34,7 +34,7 @@ public class JobDataCostCenter {
   private Integer rate;
 
   /**
-   * 分摊比例（%）
+   * 分摊比例
    *
    * <p>示例值：50.2
    */
@@ -76,13 +76,13 @@ public class JobDataCostCenter {
      */
     this.costCenterId = builder.costCenterId;
     /**
-     * 分摊比例（%），大于0小于等于100的正整数
+     * 分摊比例(整数)
      *
      * <p>示例值：100
      */
     this.rate = builder.rate;
     /**
-     * 分摊比例（%）
+     * 分摊比例
      *
      * <p>示例值：50.2
      */
@@ -98,14 +98,14 @@ public class JobDataCostCenter {
     private String costCenterId;
 
     /**
-     * 分摊比例（%），大于0小于等于100的正整数
+     * 分摊比例(整数)
      *
      * <p>示例值：100
      */
     private Integer rate;
 
     /**
-     * 分摊比例（%）
+     * 分摊比例
      *
      * <p>示例值：50.2
      */
@@ -125,7 +125,7 @@ public class JobDataCostCenter {
     }
 
     /**
-     * 分摊比例（%），大于0小于等于100的正整数
+     * 分摊比例(整数)
      *
      * <p>示例值：100
      *
@@ -138,7 +138,7 @@ public class JobDataCostCenter {
     }
 
     /**
-     * 分摊比例（%）
+     * 分摊比例
      *
      * <p>示例值：50.2
      *

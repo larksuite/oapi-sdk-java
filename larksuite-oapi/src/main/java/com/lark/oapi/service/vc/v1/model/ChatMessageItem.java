@@ -18,7 +18,7 @@ import com.lark.oapi.service.vc.v1.enums.*;
 
 public class ChatMessageItem {
   /**
-   * 发送者
+   * 邀请人
    *
    * <p>示例值：
    */
@@ -56,6 +56,24 @@ public class ChatMessageItem {
    */
   @SerializedName("send_time")
   private String sendTime;
+
+  /**
+   * 本条消息对应的表情次数，仅在 message_type 为 3（REACTION）时返回。例如，count 为 3 表示本条消息包含 3
+   * 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+   *
+   * <p>示例值：1
+   */
+  @SerializedName("count")
+  private Integer count;
+
+  /**
+   * 表情描述字符串，仅在 message_type 为 3（REACTION）且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如
+   * +1）；无法获取、表情已删除或非表情消息时不返回。
+   *
+   * <p>示例值：{"zh-CN":"加一","en-US":"Plus one"}
+   */
+  @SerializedName("emoji_summary")
+  private String emojiSummary;
 
   public MeetingAgentEventUser getOperator() {
     return this.operator;
@@ -97,12 +115,28 @@ public class ChatMessageItem {
     this.sendTime = sendTime;
   }
 
+  public Integer getCount() {
+    return this.count;
+  }
+
+  public void setCount(Integer count) {
+    this.count = count;
+  }
+
+  public String getEmojiSummary() {
+    return this.emojiSummary;
+  }
+
+  public void setEmojiSummary(String emojiSummary) {
+    this.emojiSummary = emojiSummary;
+  }
+
   // builder 开始
   public ChatMessageItem() {}
 
   public ChatMessageItem(Builder builder) {
     /**
-     * 发送者
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -131,11 +165,25 @@ public class ChatMessageItem {
      * <p>示例值：1712345678000
      */
     this.sendTime = builder.sendTime;
+    /**
+     * 本条消息对应的表情次数，仅在 message_type 为 3（REACTION）时返回。例如，count 为 3 表示本条消息包含 3
+     * 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+     *
+     * <p>示例值：1
+     */
+    this.count = builder.count;
+    /**
+     * 表情描述字符串，仅在 message_type 为 3（REACTION）且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如
+     * +1）；无法获取、表情已删除或非表情消息时不返回。
+     *
+     * <p>示例值：{"zh-CN":"加一","en-US":"Plus one"}
+     */
+    this.emojiSummary = builder.emojiSummary;
   }
 
   public static class Builder {
     /**
-     * 发送者
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -170,7 +218,23 @@ public class ChatMessageItem {
     private String sendTime;
 
     /**
-     * 发送者
+     * 本条消息对应的表情次数，仅在 message_type 为 3（REACTION）时返回。例如，count 为 3 表示本条消息包含 3
+     * 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+     *
+     * <p>示例值：1
+     */
+    private Integer count;
+
+    /**
+     * 表情描述字符串，仅在 message_type 为 3（REACTION）且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如
+     * +1）；无法获取、表情已删除或非表情消息时不返回。
+     *
+     * <p>示例值：{"zh-CN":"加一","en-US":"Plus one"}
+     */
+    private String emojiSummary;
+
+    /**
+     * 邀请人
      *
      * <p>示例值：
      *
@@ -231,6 +295,34 @@ public class ChatMessageItem {
      */
     public Builder sendTime(String sendTime) {
       this.sendTime = sendTime;
+      return this;
+    }
+
+    /**
+     * 本条消息对应的表情次数，仅在 message_type 为 3（REACTION）时返回。例如，count 为 3 表示本条消息包含 3
+     * 次相同表情，不代表会议累计次数。历史消息可能不包含此字段，缺失时无法确定准确次数。
+     *
+     * <p>示例值：1
+     *
+     * @param count
+     * @return
+     */
+    public Builder count(Integer count) {
+      this.count = count;
+      return this;
+    }
+
+    /**
+     * 表情描述字符串，仅在 message_type 为 3（REACTION）且可获取描述时返回。原样返回多语言 JSON 字符串或内置表情默认文本（如
+     * +1）；无法获取、表情已删除或非表情消息时不返回。
+     *
+     * <p>示例值：{"zh-CN":"加一","en-US":"Plus one"}
+     *
+     * @param emojiSummary
+     * @return
+     */
+    public Builder emojiSummary(String emojiSummary) {
+      this.emojiSummary = emojiSummary;
       return this;
     }
 

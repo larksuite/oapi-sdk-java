@@ -53,6 +53,22 @@ public class PlanCondition {
   @SerializedName("right_value")
   private String[] rightValue;
 
+  /**
+   * 薪级类型名称
+   *
+   * <p>示例值：
+   */
+  @SerializedName("left_type_name")
+  private I18n leftTypeName;
+
+  /**
+   * 适用范围右值详情
+   *
+   * <p>示例值：
+   */
+  @SerializedName("right_value_details")
+  private PlanScopeValue[] rightValueDetails;
+
   public Integer getLeftType() {
     return this.leftType;
   }
@@ -75,6 +91,22 @@ public class PlanCondition {
 
   public void setRightValue(String[] rightValue) {
     this.rightValue = rightValue;
+  }
+
+  public I18n getLeftTypeName() {
+    return this.leftTypeName;
+  }
+
+  public void setLeftTypeName(I18n leftTypeName) {
+    this.leftTypeName = leftTypeName;
+  }
+
+  public PlanScopeValue[] getRightValueDetails() {
+    return this.rightValueDetails;
+  }
+
+  public void setRightValueDetails(PlanScopeValue[] rightValueDetails) {
+    this.rightValueDetails = rightValueDetails;
   }
 
   // builder 开始
@@ -111,6 +143,18 @@ public class PlanCondition {
      * <p>示例值：21341234
      */
     this.rightValue = builder.rightValue;
+    /**
+     * 薪级类型名称
+     *
+     * <p>示例值：
+     */
+    this.leftTypeName = builder.leftTypeName;
+    /**
+     * 适用范围右值详情
+     *
+     * <p>示例值：
+     */
+    this.rightValueDetails = builder.rightValueDetails;
   }
 
   public static class Builder {
@@ -146,6 +190,20 @@ public class PlanCondition {
      * <p>示例值：21341234
      */
     private String[] rightValue;
+
+    /**
+     * 薪级类型名称
+     *
+     * <p>示例值：
+     */
+    private I18n leftTypeName;
+
+    /**
+     * 适用范围右值详情
+     *
+     * <p>示例值：
+     */
+    private PlanScopeValue[] rightValueDetails;
 
     /**
      * 适用范围左值
@@ -225,6 +283,32 @@ public class PlanCondition {
      */
     public Builder rightValue(String[] rightValue) {
       this.rightValue = rightValue;
+      return this;
+    }
+
+    /**
+     * 薪级类型名称
+     *
+     * <p>示例值：
+     *
+     * @param leftTypeName
+     * @return
+     */
+    public Builder leftTypeName(I18n leftTypeName) {
+      this.leftTypeName = leftTypeName;
+      return this;
+    }
+
+    /**
+     * 适用范围右值详情
+     *
+     * <p>示例值：
+     *
+     * @param rightValueDetails
+     * @return
+     */
+    public Builder rightValueDetails(PlanScopeValue[] rightValueDetails) {
+      this.rightValueDetails = rightValueDetails;
       return this;
     }
 

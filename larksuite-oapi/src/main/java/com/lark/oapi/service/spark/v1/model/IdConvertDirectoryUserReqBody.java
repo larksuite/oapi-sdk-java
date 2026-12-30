@@ -18,7 +18,8 @@ import com.lark.oapi.service.spark.v1.enums.*;
 
 public class IdConvertDirectoryUserReqBody {
   /**
-   * ID 转换类型，枚举;设置为10、11、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID<br>
+   * ID 转换类型，枚举;设置为10、11、30、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平
+   * UnionID;设置为31时，需要传入飞书 EmployeeID;设置为41时，需要传入飞书 LarkUserID<br>
    *
    * <p>示例值：10
    */
@@ -26,7 +27,7 @@ public class IdConvertDirectoryUserReqBody {
   private Integer idConvertType;
 
   /**
-   * 默认为空，为空时不返回
+   * 默认为空，为空时不返回，数组的元素个数不超过100，传入的 ID 类型需与 id_convert_type 保持匹配
    *
    * <p>示例值：
    */
@@ -54,13 +55,14 @@ public class IdConvertDirectoryUserReqBody {
 
   public IdConvertDirectoryUserReqBody(Builder builder) {
     /**
-     * ID 转换类型，枚举;设置为10、11、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID<br>
+     * ID 转换类型，枚举;设置为10、11、30、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平
+     * UnionID;设置为31时，需要传入飞书 EmployeeID;设置为41时，需要传入飞书 LarkUserID<br>
      *
      * <p>示例值：10
      */
     this.idConvertType = builder.idConvertType;
     /**
-     * 默认为空，为空时不返回
+     * 默认为空，为空时不返回，数组的元素个数不超过100，传入的 ID 类型需与 id_convert_type 保持匹配
      *
      * <p>示例值：
      */
@@ -69,21 +71,23 @@ public class IdConvertDirectoryUserReqBody {
 
   public static class Builder {
     /**
-     * ID 转换类型，枚举;设置为10、11、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID<br>
+     * ID 转换类型，枚举;设置为10、11、30、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平
+     * UnionID;设置为31时，需要传入飞书 EmployeeID;设置为41时，需要传入飞书 LarkUserID<br>
      *
      * <p>示例值：10
      */
     private Integer idConvertType;
 
     /**
-     * 默认为空，为空时不返回
+     * 默认为空，为空时不返回，数组的元素个数不超过100，传入的 ID 类型需与 id_convert_type 保持匹配
      *
      * <p>示例值：
      */
     private String[] ids;
 
     /**
-     * ID 转换类型，枚举;设置为10、11、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID<br>
+     * ID 转换类型，枚举;设置为10、11、30、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平
+     * UnionID;设置为31时，需要传入飞书 EmployeeID;设置为41时，需要传入飞书 LarkUserID<br>
      *
      * <p>示例值：10
      *
@@ -96,7 +100,8 @@ public class IdConvertDirectoryUserReqBody {
     }
 
     /**
-     * ID 转换类型，枚举;设置为10、11、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID<br>
+     * ID 转换类型，枚举;设置为10、11、30、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平
+     * UnionID;设置为31时，需要传入飞书 EmployeeID;设置为41时，需要传入飞书 LarkUserID<br>
      *
      * <p>示例值：10
      *
@@ -112,7 +117,7 @@ public class IdConvertDirectoryUserReqBody {
     }
 
     /**
-     * 默认为空，为空时不返回
+     * 默认为空，为空时不返回，数组的元素个数不超过100，传入的 ID 类型需与 id_convert_type 保持匹配
      *
      * <p>示例值：
      *

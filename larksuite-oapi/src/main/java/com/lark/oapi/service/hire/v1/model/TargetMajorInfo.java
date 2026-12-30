@@ -17,8 +17,7 @@ import com.google.gson.annotations.SerializedName;
 
 public class TargetMajorInfo {
   /**
-   * 目标专业
-   * ID，详情请查看：[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)
+   * 目标专业 ID
    *
    * <p>示例值：MDMJ00000067
    */
@@ -70,8 +69,7 @@ public class TargetMajorInfo {
 
   public TargetMajorInfo(Builder builder) {
     /**
-     * 目标专业
-     * ID，详情请查看：[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)
+     * 目标专业 ID
      *
      * <p>示例值：MDMJ00000067
      */
@@ -92,8 +90,7 @@ public class TargetMajorInfo {
 
   public static class Builder {
     /**
-     * 目标专业
-     * ID，详情请查看：[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)
+     * 目标专业 ID
      *
      * <p>示例值：MDMJ00000067
      */
@@ -114,8 +111,7 @@ public class TargetMajorInfo {
     private String enName;
 
     /**
-     * 目标专业
-     * ID，详情请查看：[「根据主数据编码批量获取专业」](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/mdm-v3/batch_major/get)
+     * 目标专业 ID
      *
      * <p>示例值：MDMJ00000067
      *

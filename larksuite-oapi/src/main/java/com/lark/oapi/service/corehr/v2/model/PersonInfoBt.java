@@ -410,6 +410,14 @@ public class PersonInfoBt {
   private Boolean isOldAlone;
 
   /**
+   * 马来算税信息
+   *
+   * <p>示例值：6863326262618752123
+   */
+  @SerializedName("tax_info_mys")
+  private TaxInfoMys taxInfoMys;
+
+  /**
    * 居民身份信息
    *
    * <p>示例值：6863326262618752123
@@ -514,6 +522,14 @@ public class PersonInfoBt {
    */
   @SerializedName("region_of_birth")
   private String regionOfBirth;
+
+  /**
+   * 出生城市文本
+   *
+   * <p>示例值：example
+   */
+  @SerializedName("city_of_birth_text")
+  private String cityOfBirthText;
 
   public String getPersonId() {
     return this.personId;
@@ -891,6 +907,14 @@ public class PersonInfoBt {
     this.isOldAlone = isOldAlone;
   }
 
+  public TaxInfoMys getTaxInfoMys() {
+    return this.taxInfoMys;
+  }
+
+  public void setTaxInfoMys(TaxInfoMys taxInfoMys) {
+    this.taxInfoMys = taxInfoMys;
+  }
+
   public ResidentTax[] getResidentTaxes() {
     return this.residentTaxes;
   }
@@ -993,6 +1017,14 @@ public class PersonInfoBt {
 
   public void setRegionOfBirth(String regionOfBirth) {
     this.regionOfBirth = regionOfBirth;
+  }
+
+  public String getCityOfBirthText() {
+    return this.cityOfBirthText;
+  }
+
+  public void setCityOfBirthText(String cityOfBirthText) {
+    this.cityOfBirthText = cityOfBirthText;
   }
 
   // builder 开始
@@ -1298,6 +1330,12 @@ public class PersonInfoBt {
      */
     this.isOldAlone = builder.isOldAlone;
     /**
+     * 马来算税信息
+     *
+     * <p>示例值：6863326262618752123
+     */
+    this.taxInfoMys = builder.taxInfoMys;
+    /**
      * 居民身份信息
      *
      * <p>示例值：6863326262618752123
@@ -1377,6 +1415,12 @@ public class PersonInfoBt {
      * <p>示例值：6863326262618752123
      */
     this.regionOfBirth = builder.regionOfBirth;
+    /**
+     * 出生城市文本
+     *
+     * <p>示例值：example
+     */
+    this.cityOfBirthText = builder.cityOfBirthText;
   }
 
   public static class Builder {
@@ -1726,6 +1770,13 @@ public class PersonInfoBt {
     private Boolean isOldAlone;
 
     /**
+     * 马来算税信息
+     *
+     * <p>示例值：6863326262618752123
+     */
+    private TaxInfoMys taxInfoMys;
+
+    /**
      * 居民身份信息
      *
      * <p>示例值：6863326262618752123
@@ -1817,6 +1868,13 @@ public class PersonInfoBt {
      * <p>示例值：6863326262618752123
      */
     private String regionOfBirth;
+
+    /**
+     * 出生城市文本
+     *
+     * <p>示例值：example
+     */
+    private String cityOfBirthText;
 
     /**
      * 个人信息 ID
@@ -2446,6 +2504,19 @@ public class PersonInfoBt {
     }
 
     /**
+     * 马来算税信息
+     *
+     * <p>示例值：6863326262618752123
+     *
+     * @param taxInfoMys
+     * @return
+     */
+    public Builder taxInfoMys(TaxInfoMys taxInfoMys) {
+      this.taxInfoMys = taxInfoMys;
+      return this;
+    }
+
+    /**
      * 居民身份信息
      *
      * <p>示例值：6863326262618752123
@@ -2613,6 +2684,19 @@ public class PersonInfoBt {
      */
     public Builder regionOfBirth(String regionOfBirth) {
       this.regionOfBirth = regionOfBirth;
+      return this;
+    }
+
+    /**
+     * 出生城市文本
+     *
+     * <p>示例值：example
+     *
+     * @param cityOfBirthText
+     * @return
+     */
+    public Builder cityOfBirthText(String cityOfBirthText) {
+      this.cityOfBirthText = cityOfBirthText;
       return this;
     }
 

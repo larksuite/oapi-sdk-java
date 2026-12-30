@@ -50,6 +50,14 @@ public class ListMember {
   @SerializedName("tenant_key")
   private String tenantKey;
 
+  /**
+   * 是否为数字员工（Agent Employee）
+   *
+   * <p>示例值：true
+   */
+  @SerializedName("is_agent")
+  private Boolean isAgent;
+
   public String getMemberIdType() {
     return this.memberIdType;
   }
@@ -82,6 +90,14 @@ public class ListMember {
     this.tenantKey = tenantKey;
   }
 
+  public Boolean getIsAgent() {
+    return this.isAgent;
+  }
+
+  public void setIsAgent(Boolean isAgent) {
+    this.isAgent = isAgent;
+  }
+
   // builder 开始
   public ListMember() {}
 
@@ -111,6 +127,12 @@ public class ListMember {
      * <p>示例值：736588c9260f175d
      */
     this.tenantKey = builder.tenantKey;
+    /**
+     * 是否为数字员工（Agent Employee）
+     *
+     * <p>示例值：true
+     */
+    this.isAgent = builder.isAgent;
   }
 
   public static class Builder {
@@ -142,6 +164,13 @@ public class ListMember {
      * <p>示例值：736588c9260f175d
      */
     private String tenantKey;
+
+    /**
+     * 是否为数字员工（Agent Employee）
+     *
+     * <p>示例值：true
+     */
+    private Boolean isAgent;
 
     /**
      * 成员的用户 ID 类型，与查询参数中的 member_id_type 相同。取值为：`open_id`、`user_id`、`union_id`其中之一。
@@ -193,6 +222,19 @@ public class ListMember {
      */
     public Builder tenantKey(String tenantKey) {
       this.tenantKey = tenantKey;
+      return this;
+    }
+
+    /**
+     * 是否为数字员工（Agent Employee）
+     *
+     * <p>示例值：true
+     *
+     * @param isAgent
+     * @return
+     */
+    public Builder isAgent(Boolean isAgent) {
+      this.isAgent = isAgent;
       return this;
     }
 

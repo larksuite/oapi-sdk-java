@@ -24,11 +24,27 @@ public class CreateCalendarEventAttendeeRespBody {
   @SerializedName("attendees")
   private CalendarEventAttendee[] attendees;
 
+  /**
+   * 未成功加入日程的用户列表。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("filtered_users")
+  private CalendarEventFilteredUser[] filteredUsers;
+
   public CalendarEventAttendee[] getAttendees() {
     return this.attendees;
   }
 
   public void setAttendees(CalendarEventAttendee[] attendees) {
     this.attendees = attendees;
+  }
+
+  public CalendarEventFilteredUser[] getFilteredUsers() {
+    return this.filteredUsers;
+  }
+
+  public void setFilteredUsers(CalendarEventFilteredUser[] filteredUsers) {
+    this.filteredUsers = filteredUsers;
   }
 }

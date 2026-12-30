@@ -213,6 +213,70 @@ public class OfferBasicInfo {
   @SerializedName("pathway_id")
   private String pathwayId;
 
+  /**
+   * 公司主体 ID，使用当前租户 Offer 申请表对应的候选值。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("company_main_body_id")
+  private String companyMainBodyId;
+
+  /**
+   * 人员子类型 ID，需与人员类型及工作地点匹配。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("employee_subtype_id")
+  private String employeeSubtypeId;
+
+  /**
+   * 合同类型 ID，使用 Offer 申请表对应的候选值。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("contract_type_id")
+  private String contractTypeId;
+
+  /**
+   * 合同期限类型 ID，期限长度由 contract_period 单独填写。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("contract_term_type_id")
+  private String contractTermTypeId;
+
+  /**
+   * 社保城市 ID，使用 Offer 申请表的社保城市候选值。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("social_security_city_id")
+  private String socialSecurityCityId;
+
+  /**
+   * 公积金城市 ID，使用 Offer 申请表的公积金城市候选值。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("provident_fund_city_id")
+  private String providentFundCityId;
+
+  /**
+   * 成本中心分摊。更新时传空数组清空分摊。启用成本中心校验时，优先按 new_rate 计算，各项合计须为 100%。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("cost_centers")
+  private OfferCostCenterAllocationInput[] costCenters;
+
+  /**
+   * 国籍代码，使用人才国籍字典返回的代码。Offer 保存后，符合条件时异步同步关联人才档案。
+   *
+   * <p>示例值：CN_183
+   */
+  @SerializedName("nationality_code")
+  private String nationalityCode;
+
   public String getDepartmentId() {
     return this.departmentId;
   }
@@ -405,6 +469,70 @@ public class OfferBasicInfo {
     this.pathwayId = pathwayId;
   }
 
+  public String getCompanyMainBodyId() {
+    return this.companyMainBodyId;
+  }
+
+  public void setCompanyMainBodyId(String companyMainBodyId) {
+    this.companyMainBodyId = companyMainBodyId;
+  }
+
+  public String getEmployeeSubtypeId() {
+    return this.employeeSubtypeId;
+  }
+
+  public void setEmployeeSubtypeId(String employeeSubtypeId) {
+    this.employeeSubtypeId = employeeSubtypeId;
+  }
+
+  public String getContractTypeId() {
+    return this.contractTypeId;
+  }
+
+  public void setContractTypeId(String contractTypeId) {
+    this.contractTypeId = contractTypeId;
+  }
+
+  public String getContractTermTypeId() {
+    return this.contractTermTypeId;
+  }
+
+  public void setContractTermTypeId(String contractTermTypeId) {
+    this.contractTermTypeId = contractTermTypeId;
+  }
+
+  public String getSocialSecurityCityId() {
+    return this.socialSecurityCityId;
+  }
+
+  public void setSocialSecurityCityId(String socialSecurityCityId) {
+    this.socialSecurityCityId = socialSecurityCityId;
+  }
+
+  public String getProvidentFundCityId() {
+    return this.providentFundCityId;
+  }
+
+  public void setProvidentFundCityId(String providentFundCityId) {
+    this.providentFundCityId = providentFundCityId;
+  }
+
+  public OfferCostCenterAllocationInput[] getCostCenters() {
+    return this.costCenters;
+  }
+
+  public void setCostCenters(OfferCostCenterAllocationInput[] costCenters) {
+    this.costCenters = costCenters;
+  }
+
+  public String getNationalityCode() {
+    return this.nationalityCode;
+  }
+
+  public void setNationalityCode(String nationalityCode) {
+    this.nationalityCode = nationalityCode;
+  }
+
   // builder 开始
   public OfferBasicInfo() {}
 
@@ -558,6 +686,54 @@ public class OfferBasicInfo {
      * <p>示例值：6897079709306259719
      */
     this.pathwayId = builder.pathwayId;
+    /**
+     * 公司主体 ID，使用当前租户 Offer 申请表对应的候选值。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.companyMainBodyId = builder.companyMainBodyId;
+    /**
+     * 人员子类型 ID，需与人员类型及工作地点匹配。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.employeeSubtypeId = builder.employeeSubtypeId;
+    /**
+     * 合同类型 ID，使用 Offer 申请表对应的候选值。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.contractTypeId = builder.contractTypeId;
+    /**
+     * 合同期限类型 ID，期限长度由 contract_period 单独填写。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.contractTermTypeId = builder.contractTermTypeId;
+    /**
+     * 社保城市 ID，使用 Offer 申请表的社保城市候选值。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.socialSecurityCityId = builder.socialSecurityCityId;
+    /**
+     * 公积金城市 ID，使用 Offer 申请表的公积金城市候选值。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.providentFundCityId = builder.providentFundCityId;
+    /**
+     * 成本中心分摊。更新时传空数组清空分摊。启用成本中心校验时，优先按 new_rate 计算，各项合计须为 100%。
+     *
+     * <p>示例值：
+     */
+    this.costCenters = builder.costCenters;
+    /**
+     * 国籍代码，使用人才国籍字典返回的代码。Offer 保存后，符合条件时异步同步关联人才档案。
+     *
+     * <p>示例值：CN_183
+     */
+    this.nationalityCode = builder.nationalityCode;
   }
 
   public static class Builder {
@@ -733,6 +909,62 @@ public class OfferBasicInfo {
      * <p>示例值：6897079709306259719
      */
     private String pathwayId;
+
+    /**
+     * 公司主体 ID，使用当前租户 Offer 申请表对应的候选值。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String companyMainBodyId;
+
+    /**
+     * 人员子类型 ID，需与人员类型及工作地点匹配。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String employeeSubtypeId;
+
+    /**
+     * 合同类型 ID，使用 Offer 申请表对应的候选值。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String contractTypeId;
+
+    /**
+     * 合同期限类型 ID，期限长度由 contract_period 单独填写。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String contractTermTypeId;
+
+    /**
+     * 社保城市 ID，使用 Offer 申请表的社保城市候选值。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String socialSecurityCityId;
+
+    /**
+     * 公积金城市 ID，使用 Offer 申请表的公积金城市候选值。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String providentFundCityId;
+
+    /**
+     * 成本中心分摊。更新时传空数组清空分摊。启用成本中心校验时，优先按 new_rate 计算，各项合计须为 100%。
+     *
+     * <p>示例值：
+     */
+    private OfferCostCenterAllocationInput[] costCenters;
+
+    /**
+     * 国籍代码，使用人才国籍字典返回的代码。Offer 保存后，符合条件时异步同步关联人才档案。
+     *
+     * <p>示例值：CN_183
+     */
+    private String nationalityCode;
 
     /**
      * 部门 ID
@@ -1048,6 +1280,110 @@ public class OfferBasicInfo {
      */
     public Builder pathwayId(String pathwayId) {
       this.pathwayId = pathwayId;
+      return this;
+    }
+
+    /**
+     * 公司主体 ID，使用当前租户 Offer 申请表对应的候选值。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param companyMainBodyId
+     * @return
+     */
+    public Builder companyMainBodyId(String companyMainBodyId) {
+      this.companyMainBodyId = companyMainBodyId;
+      return this;
+    }
+
+    /**
+     * 人员子类型 ID，需与人员类型及工作地点匹配。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param employeeSubtypeId
+     * @return
+     */
+    public Builder employeeSubtypeId(String employeeSubtypeId) {
+      this.employeeSubtypeId = employeeSubtypeId;
+      return this;
+    }
+
+    /**
+     * 合同类型 ID，使用 Offer 申请表对应的候选值。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param contractTypeId
+     * @return
+     */
+    public Builder contractTypeId(String contractTypeId) {
+      this.contractTypeId = contractTypeId;
+      return this;
+    }
+
+    /**
+     * 合同期限类型 ID，期限长度由 contract_period 单独填写。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param contractTermTypeId
+     * @return
+     */
+    public Builder contractTermTypeId(String contractTermTypeId) {
+      this.contractTermTypeId = contractTermTypeId;
+      return this;
+    }
+
+    /**
+     * 社保城市 ID，使用 Offer 申请表的社保城市候选值。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param socialSecurityCityId
+     * @return
+     */
+    public Builder socialSecurityCityId(String socialSecurityCityId) {
+      this.socialSecurityCityId = socialSecurityCityId;
+      return this;
+    }
+
+    /**
+     * 公积金城市 ID，使用 Offer 申请表的公积金城市候选值。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param providentFundCityId
+     * @return
+     */
+    public Builder providentFundCityId(String providentFundCityId) {
+      this.providentFundCityId = providentFundCityId;
+      return this;
+    }
+
+    /**
+     * 成本中心分摊。更新时传空数组清空分摊。启用成本中心校验时，优先按 new_rate 计算，各项合计须为 100%。
+     *
+     * <p>示例值：
+     *
+     * @param costCenters
+     * @return
+     */
+    public Builder costCenters(OfferCostCenterAllocationInput[] costCenters) {
+      this.costCenters = costCenters;
+      return this;
+    }
+
+    /**
+     * 国籍代码，使用人才国籍字典返回的代码。Offer 保存后，符合条件时异步同步关联人才档案。
+     *
+     * <p>示例值：CN_183
+     *
+     * @param nationalityCode
+     * @return
+     */
+    public Builder nationalityCode(String nationalityCode) {
+      this.nationalityCode = nationalityCode;
       return this;
     }
 

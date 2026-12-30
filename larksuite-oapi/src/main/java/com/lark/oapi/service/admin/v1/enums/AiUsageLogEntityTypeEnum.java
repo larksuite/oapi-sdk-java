@@ -28,6 +28,7 @@ public enum AiUsageLogEntityTypeEnum {
   APPLICATION_MEEGO(10), // Meego应用
   DOUBAO_C(11), // 豆包C *
   DOUBAO_B(12), // 豆包B *
+  CODEM(13), // CodeM
   ;
   private Integer value;
 

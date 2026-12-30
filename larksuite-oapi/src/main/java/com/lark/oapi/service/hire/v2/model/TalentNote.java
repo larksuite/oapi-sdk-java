@@ -80,6 +80,14 @@ public class TalentNote {
   @SerializedName("privacy")
   private Integer privacy;
 
+  /**
+   * 备注创建人标识及姓名；仅在本条备注的 creator_id 可见且姓名可解析时返回。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("creator")
+  private IdNameObject creator;
+
   public String getId() {
     return this.id;
   }
@@ -144,6 +152,14 @@ public class TalentNote {
     this.privacy = privacy;
   }
 
+  public IdNameObject getCreator() {
+    return this.creator;
+  }
+
+  public void setCreator(IdNameObject creator) {
+    this.creator = creator;
+  }
+
   // builder 开始
   public TalentNote() {}
 
@@ -196,6 +212,12 @@ public class TalentNote {
      * <p>示例值：1
      */
     this.privacy = builder.privacy;
+    /**
+     * 备注创建人标识及姓名；仅在本条备注的 creator_id 可见且姓名可解析时返回。
+     *
+     * <p>示例值：
+     */
+    this.creator = builder.creator;
   }
 
   public static class Builder {
@@ -254,6 +276,13 @@ public class TalentNote {
      * <p>示例值：1
      */
     private Integer privacy;
+
+    /**
+     * 备注创建人标识及姓名；仅在本条备注的 creator_id 可见且姓名可解析时返回。
+     *
+     * <p>示例值：
+     */
+    private IdNameObject creator;
 
     /**
      * 备注 ID
@@ -356,6 +385,19 @@ public class TalentNote {
      */
     public Builder privacy(Integer privacy) {
       this.privacy = privacy;
+      return this;
+    }
+
+    /**
+     * 备注创建人标识及姓名；仅在本条备注的 creator_id 可见且姓名可解析时返回。
+     *
+     * <p>示例值：
+     *
+     * @param creator
+     * @return
+     */
+    public Builder creator(IdNameObject creator) {
+      this.creator = creator;
       return this;
     }
 

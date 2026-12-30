@@ -56,6 +56,14 @@ public class ArtifactsMinuteRespBody {
   @SerializedName("transcript")
   private String transcript;
 
+  /**
+   * 产物状态。仅当请求参数 need_artifact_status=true 时返回
+   *
+   * <p>示例值：
+   */
+  @SerializedName("artifact_status")
+  private MinuteArtifactStatuses artifactStatus;
+
   public String getSummary() {
     return this.summary;
   }
@@ -94,5 +102,13 @@ public class ArtifactsMinuteRespBody {
 
   public void setTranscript(String transcript) {
     this.transcript = transcript;
+  }
+
+  public MinuteArtifactStatuses getArtifactStatus() {
+    return this.artifactStatus;
+  }
+
+  public void setArtifactStatus(MinuteArtifactStatuses artifactStatus) {
+    this.artifactStatus = artifactStatus;
   }
 }

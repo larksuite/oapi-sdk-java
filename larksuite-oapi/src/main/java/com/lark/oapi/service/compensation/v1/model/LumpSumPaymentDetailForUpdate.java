@@ -103,8 +103,8 @@ public class LumpSumPaymentDetailForUpdate {
    *
    * <p>示例值：0
    */
-  @SerializedName("is_not_issued_due_to_offboardings")
-  private Integer isNotIssuedDueToOffboardings;
+  @SerializedName("is_not_issued_due_to_offboarding")
+  private Integer isNotIssuedDueToOffboarding;
 
   public String getId() {
     return this.id;
@@ -186,12 +186,12 @@ public class LumpSumPaymentDetailForUpdate {
     this.detailReferencePeriodEndDate = detailReferencePeriodEndDate;
   }
 
-  public Integer getIsNotIssuedDueToOffboardings() {
-    return this.isNotIssuedDueToOffboardings;
+  public Integer getIsNotIssuedDueToOffboarding() {
+    return this.isNotIssuedDueToOffboarding;
   }
 
-  public void setIsNotIssuedDueToOffboardings(Integer isNotIssuedDueToOffboardings) {
-    this.isNotIssuedDueToOffboardings = isNotIssuedDueToOffboardings;
+  public void setIsNotIssuedDueToOffboarding(Integer isNotIssuedDueToOffboarding) {
+    this.isNotIssuedDueToOffboarding = isNotIssuedDueToOffboarding;
   }
 
   // builder 开始
@@ -264,7 +264,7 @@ public class LumpSumPaymentDetailForUpdate {
      *
      * <p>示例值：0
      */
-    this.isNotIssuedDueToOffboardings = builder.isNotIssuedDueToOffboardings;
+    this.isNotIssuedDueToOffboarding = builder.isNotIssuedDueToOffboarding;
   }
 
   public static class Builder {
@@ -344,7 +344,7 @@ public class LumpSumPaymentDetailForUpdate {
      *
      * <p>示例值：0
      */
-    private Integer isNotIssuedDueToOffboardings;
+    private Integer isNotIssuedDueToOffboarding;
 
     /**
      * 一次性支付记录明细id，若需要基于已有记录进行更正，请传入（通过[【查询一次性支付记录】](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/compensation-v1/lump_sum_payment/query)
@@ -514,11 +514,11 @@ public class LumpSumPaymentDetailForUpdate {
      *
      * <p>示例值：0
      *
-     * @param isNotIssuedDueToOffboardings
+     * @param isNotIssuedDueToOffboarding
      * @return
      */
-    public Builder isNotIssuedDueToOffboardings(Integer isNotIssuedDueToOffboardings) {
-      this.isNotIssuedDueToOffboardings = isNotIssuedDueToOffboardings;
+    public Builder isNotIssuedDueToOffboarding(Integer isNotIssuedDueToOffboarding) {
+      this.isNotIssuedDueToOffboarding = isNotIssuedDueToOffboarding;
       return this;
     }
 

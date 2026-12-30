@@ -19,7 +19,8 @@ import java.util.Map;
 
 public class AppTableRecord {
   /**
-   * 记录字段
+   * 记录字段 Union candidates: string, int, int64, float, boolean, url, location, list, list, list,
+   * list. Caller supplies business discriminator fields.
    *
    * <p>示例值：
    */

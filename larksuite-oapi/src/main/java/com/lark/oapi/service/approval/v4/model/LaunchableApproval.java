@@ -44,7 +44,7 @@ public class LaunchableApproval {
   /**
    * 是否三方定义。false 表示原生审批定义，true 表示三方审批定义。
    *
-   * <p>示例值：
+   * <p>示例值：false
    */
   @SerializedName("is_external")
   private Boolean isExternal;
@@ -122,7 +122,7 @@ public class LaunchableApproval {
     /**
      * 是否三方定义。false 表示原生审批定义，true 表示三方审批定义。
      *
-     * <p>示例值：
+     * <p>示例值：false
      */
     this.isExternal = builder.isExternal;
     /**
@@ -158,7 +158,7 @@ public class LaunchableApproval {
     /**
      * 是否三方定义。false 表示原生审批定义，true 表示三方审批定义。
      *
-     * <p>示例值：
+     * <p>示例值：false
      */
     private Boolean isExternal;
 
@@ -211,7 +211,7 @@ public class LaunchableApproval {
     /**
      * 是否三方定义。false 表示原生审批定义，true 表示三方审批定义。
      *
-     * <p>示例值：
+     * <p>示例值：false
      *
      * @param isExternal
      * @return

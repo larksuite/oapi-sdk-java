@@ -38,7 +38,9 @@ public class JobData {
   /**
    * 创建任职信息，在系统中第一次创建员工任职数据，通常在员工入职或者做数据批量导入的时候使用，【任职原因】只支持填写“onboarding”。
    *
-   * <p>- 非必填字段，不传时默认为空 ;
+   * <p>-
+   * 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;-
+   * 非必填字段，不传时默认为空 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=corehr&resource=job_data&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=corehr&resource=job_data&version=v1</a>
@@ -88,7 +90,9 @@ public class JobData {
   /**
    * 创建任职信息，在系统中第一次创建员工任职数据，通常在员工入职或者做数据批量导入的时候使用，【任职原因】只支持填写“onboarding”。
    *
-   * <p>- 非必填字段，不传时默认为空 ;
+   * <p>-
+   * 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;-
+   * 非必填字段，不传时默认为空 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=corehr&resource=job_data&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=corehr&resource=job_data&version=v1</a>

@@ -230,7 +230,7 @@ public class JobRequirement {
   }
 
   /**
-   * 获取招聘需求列表，获取招聘需求列表。若需要获取审批中的招聘需求，以及获取招聘需求的审批实时的状态，请使用「[获取招聘需求列表（新版）](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_v2)」
+   * 获取招聘需求列表，获取招聘需求列表。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=job_requirement&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=job_requirement&version=v1</a>
@@ -279,7 +279,7 @@ public class JobRequirement {
   }
 
   /**
-   * 获取招聘需求列表，获取招聘需求列表。若需要获取审批中的招聘需求，以及获取招聘需求的审批实时的状态，请使用「[获取招聘需求列表（新版）](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_v2)」
+   * 获取招聘需求列表，获取招聘需求列表。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=job_requirement&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=job_requirement&version=v1</a>

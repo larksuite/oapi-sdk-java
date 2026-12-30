@@ -18,17 +18,17 @@ import com.lark.oapi.service.minutes.v1.enums.*;
 
 public class TimeRange {
   /**
-   * 起始时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+   * 起始时间（毫秒）
    *
-   * <p>示例值：2026-03-21T16:15:30+08:00
+   * <p>示例值：1000
    */
   @SerializedName("start_time")
   private String startTime;
 
   /**
-   * 结束时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+   * 截止时间（毫秒）
    *
-   * <p>示例值：2026-03-21T16:15:30+08:00
+   * <p>示例值：20000
    */
   @SerializedName("end_time")
   private String endTime;
@@ -54,38 +54,38 @@ public class TimeRange {
 
   public TimeRange(Builder builder) {
     /**
-     * 起始时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+     * 起始时间（毫秒）
      *
-     * <p>示例值：2026-03-21T16:15:30+08:00
+     * <p>示例值：1000
      */
     this.startTime = builder.startTime;
     /**
-     * 结束时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+     * 截止时间（毫秒）
      *
-     * <p>示例值：2026-03-21T16:15:30+08:00
+     * <p>示例值：20000
      */
     this.endTime = builder.endTime;
   }
 
   public static class Builder {
     /**
-     * 起始时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+     * 起始时间（毫秒）
      *
-     * <p>示例值：2026-03-21T16:15:30+08:00
+     * <p>示例值：1000
      */
     private String startTime;
 
     /**
-     * 结束时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+     * 截止时间（毫秒）
      *
-     * <p>示例值：2026-03-21T16:15:30+08:00
+     * <p>示例值：20000
      */
     private String endTime;
 
     /**
-     * 起始时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+     * 起始时间（毫秒）
      *
-     * <p>示例值：2026-03-21T16:15:30+08:00
+     * <p>示例值：1000
      *
      * @param startTime
      * @return
@@ -96,9 +96,9 @@ public class TimeRange {
     }
 
     /**
-     * 结束时间，需符合 ISO 8601 标准并携带时区信息（create_time 的子参数
+     * 截止时间（毫秒）
      *
-     * <p>示例值：2026-03-21T16:15:30+08:00
+     * <p>示例值：20000
      *
      * @param endTime
      * @return
