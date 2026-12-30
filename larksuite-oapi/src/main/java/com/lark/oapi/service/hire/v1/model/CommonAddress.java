@@ -17,8 +17,7 @@ import com.google.gson.annotations.SerializedName;
 
 public class CommonAddress {
   /**
-   * 地址
-   * ID，详情请查看：[获取地址列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/list)
+   * ID
    *
    * <p>示例值：6583482347283472832
    */
@@ -118,8 +117,7 @@ public class CommonAddress {
 
   public CommonAddress(Builder builder) {
     /**
-     * 地址
-     * ID，详情请查看：[获取地址列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/list)
+     * ID
      *
      * <p>示例值：6583482347283472832
      */
@@ -158,8 +156,7 @@ public class CommonAddress {
 
   public static class Builder {
     /**
-     * 地址
-     * ID，详情请查看：[获取地址列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/list)
+     * ID
      *
      * <p>示例值：6583482347283472832
      */
@@ -201,8 +198,7 @@ public class CommonAddress {
     private CodeNameObject country;
 
     /**
-     * 地址
-     * ID，详情请查看：[获取地址列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/list)
+     * ID
      *
      * <p>示例值：6583482347283472832
      *

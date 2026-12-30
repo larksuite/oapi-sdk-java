@@ -19,27 +19,27 @@ import com.lark.oapi.service.helpdesk.v1.enums.*;
 
 public class ListCategoryReq {
   /**
-   * language
+   * 知识库分类语言
    *
-   * <p>示例值：
+   * <p>示例值：zh_cn
    */
   @Query
   @SerializedName("lang")
   private String lang;
 
   /**
-   * order key
+   * 排序键。1: 根据知识库分类更新时间排序
    *
-   * <p>示例值：
+   * <p>示例值：1
    */
   @Query
   @SerializedName("order_by")
   private Integer orderBy;
 
   /**
-   * order
+   * 顺序。true: 正序；false：反序
    *
-   * <p>示例值：
+   * <p>示例值：true
    */
   @Query
   @SerializedName("asc")
@@ -74,34 +74,34 @@ public class ListCategoryReq {
 
   public ListCategoryReq(Builder builder) {
     /**
-     * language
+     * 知识库分类语言
      *
-     * <p>示例值：
+     * <p>示例值：zh_cn
      */
     this.lang = builder.lang;
     /**
-     * order key
+     * 排序键。1: 根据知识库分类更新时间排序
      *
-     * <p>示例值：
+     * <p>示例值：1
      */
     this.orderBy = builder.orderBy;
     /**
-     * order
+     * 顺序。true: 正序；false：反序
      *
-     * <p>示例值：
+     * <p>示例值：true
      */
     this.asc = builder.asc;
   }
 
   public static class Builder {
-    private String lang; // language
-    private Integer orderBy; // order key
-    private Boolean asc; // order
+    private String lang; // 知识库分类语言
+    private Integer orderBy; // 排序键。1: 根据知识库分类更新时间排序
+    private Boolean asc; // 顺序。true: 正序；false：反序
 
     /**
-     * language
+     * 知识库分类语言
      *
-     * <p>示例值：
+     * <p>示例值：zh_cn
      *
      * @param lang
      * @return
@@ -112,9 +112,9 @@ public class ListCategoryReq {
     }
 
     /**
-     * order key
+     * 排序键。1: 根据知识库分类更新时间排序
      *
-     * <p>示例值：
+     * <p>示例值：1
      *
      * @param orderBy
      * @return
@@ -125,9 +125,9 @@ public class ListCategoryReq {
     }
 
     /**
-     * order
+     * 顺序。true: 正序；false：反序
      *
-     * <p>示例值：
+     * <p>示例值：true
      *
      * @param asc
      * @return

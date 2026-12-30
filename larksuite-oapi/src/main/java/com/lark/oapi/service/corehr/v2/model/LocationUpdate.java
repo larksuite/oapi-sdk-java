@@ -106,6 +106,14 @@ public class LocationUpdate {
   private String displayLanguageId;
 
   /**
+   * 自定义字段
+   *
+   * <p>示例值：
+   */
+  @SerializedName("custom_fields")
+  private ObjectFieldData[] customFields;
+
+  /**
    * 是否优先使用手动编码。设置为 true 时，即使开启了自动编码功能，系统也会优先采用请求中传入的手动编码值；仅当未传入手动编码时，才回退至自动编码。设置为 false
    * 或未传入时，遵循系统默认的编码策略。
    *
@@ -202,6 +210,14 @@ public class LocationUpdate {
     this.displayLanguageId = displayLanguageId;
   }
 
+  public ObjectFieldData[] getCustomFields() {
+    return this.customFields;
+  }
+
+  public void setCustomFields(ObjectFieldData[] customFields) {
+    this.customFields = customFields;
+  }
+
   public Boolean getIsPreferManualEncoding() {
     return this.isPreferManualEncoding;
   }
@@ -280,6 +296,12 @@ public class LocationUpdate {
      * <p>示例值：123456789
      */
     this.displayLanguageId = builder.displayLanguageId;
+    /**
+     * 自定义字段
+     *
+     * <p>示例值：
+     */
+    this.customFields = builder.customFields;
     /**
      * 是否优先使用手动编码。设置为 true 时，即使开启了自动编码功能，系统也会优先采用请求中传入的手动编码值；仅当未传入手动编码时，才回退至自动编码。设置为 false
      * 或未传入时，遵循系统默认的编码策略。
@@ -366,6 +388,13 @@ public class LocationUpdate {
      * <p>示例值：123456789
      */
     private String displayLanguageId;
+
+    /**
+     * 自定义字段
+     *
+     * <p>示例值：
+     */
+    private ObjectFieldData[] customFields;
 
     /**
      * 是否优先使用手动编码。设置为 true 时，即使开启了自动编码功能，系统也会优先采用请求中传入的手动编码值；仅当未传入手动编码时，才回退至自动编码。设置为 false
@@ -515,6 +544,19 @@ public class LocationUpdate {
      */
     public Builder displayLanguageId(String displayLanguageId) {
       this.displayLanguageId = displayLanguageId;
+      return this;
+    }
+
+    /**
+     * 自定义字段
+     *
+     * <p>示例值：
+     *
+     * @param customFields
+     * @return
+     */
+    public Builder customFields(ObjectFieldData[] customFields) {
+      this.customFields = customFields;
       return this;
     }
 

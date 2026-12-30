@@ -27,7 +27,7 @@ public enum ForwardMessageForwardMessageV1ReceiveIDTypeEnum {
   CHAT_ID("chat_id"), // 以群 ID 来标识群聊。[了解更多：如何获取群 ID
   // ](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/chat-id-description)
   THREAD_ID("thread_id"), // 以话题 ID
-// 来标识话题。了解更多：[话题介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/thread-introduction);</md-enum-item>;;**当值为 `user_id`，字段权限要求**：;;<md-perm name="contact:user.employee_id:readonly" desc="获取用户 user ID" support_app_types="custom" tags="">获取用户 user ID</md-perm>
+// 来标识话题。了解更多：[话题介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message/thread-introduction);
 ;
   private String value;
 

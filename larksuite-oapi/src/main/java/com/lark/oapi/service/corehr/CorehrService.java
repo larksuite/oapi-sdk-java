@@ -791,6 +791,14 @@ public class CorehrService {
     }
   }
 
+  public abstract static class P2PreHireUpdatedV2Handler
+      implements IEventHandler<P2PreHireUpdatedV2> {
+    @Override
+    public P2PreHireUpdatedV2 getEvent() {
+      return new P2PreHireUpdatedV2();
+    }
+  }
+
   public abstract static class P2ProbationUpdatedV2Handler
       implements IEventHandler<P2ProbationUpdatedV2> {
     @Override
@@ -844,6 +852,22 @@ public class CorehrService {
     @Override
     public P2ProcessCommentInfoUpdatedV2 getEvent() {
       return new P2ProcessCommentInfoUpdatedV2();
+    }
+  }
+
+  public abstract static class P2SeverancePayCalculateStatusUpdateV2Handler
+      implements IEventHandler<P2SeverancePayCalculateStatusUpdateV2> {
+    @Override
+    public P2SeverancePayCalculateStatusUpdateV2 getEvent() {
+      return new P2SeverancePayCalculateStatusUpdateV2();
+    }
+  }
+
+  public abstract static class P2SeverancePayStatusUpdateV2Handler
+      implements IEventHandler<P2SeverancePayStatusUpdateV2> {
+    @Override
+    public P2SeverancePayStatusUpdateV2 getEvent() {
+      return new P2SeverancePayStatusUpdateV2();
     }
   }
 

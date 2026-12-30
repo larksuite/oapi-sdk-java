@@ -18,8 +18,8 @@ import com.lark.oapi.service.im.v1.enums.*;
 
 public class MessageCot {
   /**
-   * agent AG2UI事件类型，eg. TOOL_CALL_START
-   * ，event_type的取值直接参考[COT消息概述](https://lark-oapi-tools-console.bytedance.net/document-mod/index?fullPath=%2FuAjLw4CM%2FukTMukTMukTM%2Freference%2Fim-v1%2Fmessage_cot%2Fcot-message-brief)
+   * agent AG2UI事件类型，eg. TOOL_CALL_START，event_type 的取值直接参考
+   * [COT消息概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message_cot/cot-message-brief)
    *
    * <p>示例值：TOOL_CALL_START
    */
@@ -72,8 +72,8 @@ public class MessageCot {
 
   public MessageCot(Builder builder) {
     /**
-     * agent AG2UI事件类型，eg. TOOL_CALL_START
-     * ，event_type的取值直接参考[COT消息概述](https://lark-oapi-tools-console.bytedance.net/document-mod/index?fullPath=%2FuAjLw4CM%2FukTMukTMukTM%2Freference%2Fim-v1%2Fmessage_cot%2Fcot-message-brief)
+     * agent AG2UI事件类型，eg. TOOL_CALL_START，event_type 的取值直接参考
+     * [COT消息概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message_cot/cot-message-brief)
      *
      * <p>示例值：TOOL_CALL_START
      */
@@ -95,8 +95,8 @@ public class MessageCot {
 
   public static class Builder {
     /**
-     * agent AG2UI事件类型，eg. TOOL_CALL_START
-     * ，event_type的取值直接参考[COT消息概述](https://lark-oapi-tools-console.bytedance.net/document-mod/index?fullPath=%2FuAjLw4CM%2FukTMukTMukTM%2Freference%2Fim-v1%2Fmessage_cot%2Fcot-message-brief)
+     * agent AG2UI事件类型，eg. TOOL_CALL_START，event_type 的取值直接参考
+     * [COT消息概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message_cot/cot-message-brief)
      *
      * <p>示例值：TOOL_CALL_START
      */
@@ -118,8 +118,8 @@ public class MessageCot {
     private String timestamp;
 
     /**
-     * agent AG2UI事件类型，eg. TOOL_CALL_START
-     * ，event_type的取值直接参考[COT消息概述](https://lark-oapi-tools-console.bytedance.net/document-mod/index?fullPath=%2FuAjLw4CM%2FukTMukTMukTM%2Freference%2Fim-v1%2Fmessage_cot%2Fcot-message-brief)
+     * agent AG2UI事件类型，eg. TOOL_CALL_START，event_type 的取值直接参考
+     * [COT消息概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1/message_cot/cot-message-brief)
      *
      * <p>示例值：TOOL_CALL_START
      *

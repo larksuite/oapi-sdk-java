@@ -27,13 +27,13 @@ public class ListJobProcessRespBody {
   /**
    * 分页标记，当 has_more 为 true 时，会同时返回新的 page_token，否则不返回 page_token
    *
-   * <p>示例值：1
+   * <p>示例值：7342029494511126794
    */
   @SerializedName("page_token")
   private String pageToken;
 
   /**
-   * 列表
+   * 流程列表
    *
    * <p>示例值：
    */

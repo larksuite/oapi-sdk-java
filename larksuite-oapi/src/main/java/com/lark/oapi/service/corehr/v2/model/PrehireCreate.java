@@ -50,8 +50,7 @@ public class PrehireCreate {
   private WorkExperience[] workExperience;
 
   /**
-   * 招聘应用 ID，仅支持飞书招聘
-   * ID，可以通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
+   * 招聘应用ID
    *
    * <p>示例值：7140946969586010376
    */
@@ -67,8 +66,7 @@ public class PrehireCreate {
   private String application;
 
   /**
-   * 外部业务唯一编码，用于支持幂等创建;- 外部接入方需要保证id的唯一，相同id最多唯一对应一个待入职数据;-
-   * 如果id对应的待入职数据已经存在，执行创建操作则直接返回待入职id，且不会更新本次传入的数据到待入职
+   * 外部业务唯一编码
    *
    * <p>示例值：7140946969586010376
    */
@@ -160,8 +158,7 @@ public class PrehireCreate {
      */
     this.workExperience = builder.workExperience;
     /**
-     * 招聘应用 ID，仅支持飞书招聘
-     * ID，可以通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
+     * 招聘应用ID
      *
      * <p>示例值：7140946969586010376
      */
@@ -173,8 +170,7 @@ public class PrehireCreate {
      */
     this.application = builder.application;
     /**
-     * 外部业务唯一编码，用于支持幂等创建;- 外部接入方需要保证id的唯一，相同id最多唯一对应一个待入职数据;-
-     * 如果id对应的待入职数据已经存在，执行创建操作则直接返回待入职id，且不会更新本次传入的数据到待入职
+     * 外部业务唯一编码
      *
      * <p>示例值：7140946969586010376
      */
@@ -211,8 +207,7 @@ public class PrehireCreate {
     private WorkExperience[] workExperience;
 
     /**
-     * 招聘应用 ID，仅支持飞书招聘
-     * ID，可以通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
+     * 招聘应用ID
      *
      * <p>示例值：7140946969586010376
      */
@@ -226,8 +221,7 @@ public class PrehireCreate {
     private String application;
 
     /**
-     * 外部业务唯一编码，用于支持幂等创建;- 外部接入方需要保证id的唯一，相同id最多唯一对应一个待入职数据;-
-     * 如果id对应的待入职数据已经存在，执行创建操作则直接返回待入职id，且不会更新本次传入的数据到待入职
+     * 外部业务唯一编码
      *
      * <p>示例值：7140946969586010376
      */
@@ -286,8 +280,7 @@ public class PrehireCreate {
     }
 
     /**
-     * 招聘应用 ID，仅支持飞书招聘
-     * ID，可以通过[获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)接口获取
+     * 招聘应用ID
      *
      * <p>示例值：7140946969586010376
      *
@@ -313,8 +306,7 @@ public class PrehireCreate {
     }
 
     /**
-     * 外部业务唯一编码，用于支持幂等创建;- 外部接入方需要保证id的唯一，相同id最多唯一对应一个待入职数据;-
-     * 如果id对应的待入职数据已经存在，执行创建操作则直接返回待入职id，且不会更新本次传入的数据到待入职
+     * 外部业务唯一编码
      *
      * <p>示例值：7140946969586010376
      *

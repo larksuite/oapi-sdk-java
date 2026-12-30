@@ -37,6 +37,14 @@ public class InputAttachment {
   @SerializedName("file")
   private java.io.File file;
 
+  /**
+   * 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+   *
+   * <p>示例值：run_123
+   */
+  @SerializedName("execution_id")
+  private String executionId;
+
   public String getResourceType() {
     return this.resourceType;
   }
@@ -61,6 +69,14 @@ public class InputAttachment {
     this.file = file;
   }
 
+  public String getExecutionId() {
+    return this.executionId;
+  }
+
+  public void setExecutionId(String executionId) {
+    this.executionId = executionId;
+  }
+
   // builder 开始
   public InputAttachment() {}
 
@@ -79,6 +95,12 @@ public class InputAttachment {
      * <p>示例值：
      */
     this.file = builder.file;
+    /**
+     * 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+     *
+     * <p>示例值：run_123
+     */
+    this.executionId = builder.executionId;
   }
 
   public static class Builder {
@@ -98,6 +120,13 @@ public class InputAttachment {
      * <p>示例值：
      */
     private java.io.File file;
+
+    /**
+     * 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+     *
+     * <p>示例值：run_123
+     */
+    private String executionId;
 
     /**
      * 示例值：
@@ -133,6 +162,19 @@ public class InputAttachment {
      */
     public Builder file(java.io.File file) {
       this.file = file;
+      return this;
+    }
+
+    /**
+     * 受控 Agent 当前执行轮次 ID；普通用户和旧任务可不传
+     *
+     * <p>示例值：run_123
+     *
+     * @param executionId
+     * @return
+     */
+    public Builder executionId(String executionId) {
+      this.executionId = executionId;
       return this;
     }
 

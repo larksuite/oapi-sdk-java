@@ -407,6 +407,14 @@ public class EmployeeBaseEntity {
   @SerializedName("is_forbidden_delete_employee")
   private Boolean isForbiddenDeleteEmployee;
 
+  /**
+   * 是否智能体员工
+   *
+   * <p>示例值：false
+   */
+  @SerializedName("is_agent")
+  private Boolean isAgent;
+
   public String getEmployeeId() {
     return this.employeeId;
   }
@@ -792,6 +800,14 @@ public class EmployeeBaseEntity {
     this.isForbiddenDeleteEmployee = isForbiddenDeleteEmployee;
   }
 
+  public Boolean getIsAgent() {
+    return this.isAgent;
+  }
+
+  public void setIsAgent(Boolean isAgent) {
+    this.isAgent = isAgent;
+  }
+
   // builder 开始
   public EmployeeBaseEntity() {}
 
@@ -1089,6 +1105,12 @@ public class EmployeeBaseEntity {
      * <p>示例值：
      */
     this.isForbiddenDeleteEmployee = builder.isForbiddenDeleteEmployee;
+    /**
+     * 是否智能体员工
+     *
+     * <p>示例值：false
+     */
+    this.isAgent = builder.isAgent;
   }
 
   public static class Builder {
@@ -1432,6 +1454,13 @@ public class EmployeeBaseEntity {
      * <p>示例值：
      */
     private Boolean isForbiddenDeleteEmployee;
+
+    /**
+     * 是否智能体员工
+     *
+     * <p>示例值：false
+     */
+    private Boolean isAgent;
 
     /**
      * 用户的open_id,ID类型参见[用户身份概述](https://open.feishu.cn/document/home/user-identity-introduction/introduction)
@@ -2104,6 +2133,19 @@ public class EmployeeBaseEntity {
      */
     public Builder isForbiddenDeleteEmployee(Boolean isForbiddenDeleteEmployee) {
       this.isForbiddenDeleteEmployee = isForbiddenDeleteEmployee;
+      return this;
+    }
+
+    /**
+     * 是否智能体员工
+     *
+     * <p>示例值：false
+     *
+     * @param isAgent
+     * @return
+     */
+    public Builder isAgent(Boolean isAgent) {
+      this.isAgent = isAgent;
       return this;
     }
 

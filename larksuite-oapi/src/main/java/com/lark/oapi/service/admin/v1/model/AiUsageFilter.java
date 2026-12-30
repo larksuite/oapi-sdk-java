@@ -28,7 +28,7 @@ public class AiUsageFilter {
   /**
    * 用量类型筛选；1 -> [Business_Paid]，2 -> [Platform_Trial, Platform_Unlimited]
    *
-   * <p>示例值：
+   * <p>示例值：1
    */
   @SerializedName("usage_type")
   private Integer usageType;
@@ -78,7 +78,7 @@ public class AiUsageFilter {
     /**
      * 用量类型筛选；1 -> [Business_Paid]，2 -> [Platform_Trial, Platform_Unlimited]
      *
-     * <p>示例值：
+     * <p>示例值：1
      */
     this.usageType = builder.usageType;
     /**
@@ -100,7 +100,7 @@ public class AiUsageFilter {
     /**
      * 用量类型筛选；1 -> [Business_Paid]，2 -> [Platform_Trial, Platform_Unlimited]
      *
-     * <p>示例值：
+     * <p>示例值：1
      */
     private Integer usageType;
 
@@ -127,7 +127,7 @@ public class AiUsageFilter {
     /**
      * 用量类型筛选；1 -> [Business_Paid]，2 -> [Platform_Trial, Platform_Unlimited]
      *
-     * <p>示例值：
+     * <p>示例值：1
      *
      * @param usageType
      * @return
@@ -140,7 +140,7 @@ public class AiUsageFilter {
     /**
      * 用量类型筛选；1 -> [Business_Paid]，2 -> [Platform_Trial, Platform_Unlimited]
      *
-     * <p>示例值：
+     * <p>示例值：1
      *
      * @param usageType {@link
      *     com.lark.oapi.service.admin.v1.enums.AiUsageFilterAiUsageUsageTypeEnum}

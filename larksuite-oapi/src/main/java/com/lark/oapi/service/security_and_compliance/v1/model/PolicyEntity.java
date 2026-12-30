@@ -33,6 +33,14 @@ public class PolicyEntity {
   @SerializedName("policy_name")
   private String policyName;
 
+  /**
+   * 策略主键ID
+   *
+   * <p>示例值：123456
+   */
+  @SerializedName("policy_main_id")
+  private String policyMainId;
+
   public String getPolicyId() {
     return this.policyId;
   }
@@ -47,6 +55,14 @@ public class PolicyEntity {
 
   public void setPolicyName(String policyName) {
     this.policyName = policyName;
+  }
+
+  public String getPolicyMainId() {
+    return this.policyMainId;
+  }
+
+  public void setPolicyMainId(String policyMainId) {
+    this.policyMainId = policyMainId;
   }
 
   // builder 开始
@@ -65,6 +81,12 @@ public class PolicyEntity {
      * <p>示例值：策略名称Demo
      */
     this.policyName = builder.policyName;
+    /**
+     * 策略主键ID
+     *
+     * <p>示例值：123456
+     */
+    this.policyMainId = builder.policyMainId;
   }
 
   public static class Builder {
@@ -81,6 +103,13 @@ public class PolicyEntity {
      * <p>示例值：策略名称Demo
      */
     private String policyName;
+
+    /**
+     * 策略主键ID
+     *
+     * <p>示例值：123456
+     */
+    private String policyMainId;
 
     /**
      * 策略快照ID
@@ -105,6 +134,19 @@ public class PolicyEntity {
      */
     public Builder policyName(String policyName) {
       this.policyName = policyName;
+      return this;
+    }
+
+    /**
+     * 策略主键ID
+     *
+     * <p>示例值：123456
+     *
+     * @param policyMainId
+     * @return
+     */
+    public Builder policyMainId(String policyMainId) {
+      this.policyMainId = policyMainId;
       return this;
     }
 

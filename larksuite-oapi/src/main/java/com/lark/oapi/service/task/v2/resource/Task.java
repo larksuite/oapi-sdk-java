@@ -62,7 +62,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/add_dependencies",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -110,7 +110,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/add_dependencies",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -165,7 +165,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/add_members",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -217,7 +217,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/add_members",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -269,7 +269,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/add_reminders",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -318,7 +318,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/add_reminders",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -370,7 +370,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/add_tasklist",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -419,7 +419,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/add_tasklist",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -476,7 +476,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -530,7 +530,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -580,7 +580,7 @@ public class Task {
             reqOptions,
             "DELETE",
             "/open-apis/task/v2/tasks/:task_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -628,7 +628,7 @@ public class Task {
             reqOptions,
             "DELETE",
             "/open-apis/task/v2/tasks/:task_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -678,7 +678,7 @@ public class Task {
             reqOptions,
             "GET",
             "/open-apis/task/v2/tasks/:task_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -726,7 +726,7 @@ public class Task {
             reqOptions,
             "GET",
             "/open-apis/task/v2/tasks/:task_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -873,7 +873,7 @@ public class Task {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/tasks/:task_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -926,7 +926,7 @@ public class Task {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/tasks/:task_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -976,7 +976,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/remove_dependencies",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1025,7 +1025,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/remove_dependencies",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1077,7 +1077,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/remove_members",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1126,7 +1126,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/remove_members",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1178,7 +1178,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/remove_reminders",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1227,7 +1227,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/remove_reminders",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1279,7 +1279,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/remove_tasklist",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1328,7 +1328,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/remove_tasklist",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1376,7 +1376,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/search",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1421,7 +1421,7 @@ public class Task {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/search",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1567,7 +1567,7 @@ public class Task {
             reqOptions,
             "GET",
             "/open-apis/task/v2/tasks/:task_guid/tasklists",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1615,7 +1615,7 @@ public class Task {
             reqOptions,
             "GET",
             "/open-apis/task/v2/tasks/:task_guid/tasklists",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

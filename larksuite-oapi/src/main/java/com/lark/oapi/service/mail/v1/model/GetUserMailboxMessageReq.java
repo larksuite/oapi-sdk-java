@@ -28,12 +28,29 @@ public class GetUserMailboxMessageReq {
   @SerializedName("format")
   private String format;
 
+  /**
+   * 是否返回邮件 applink
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("include_applink")
+  private Boolean includeApplink;
+
   public String getFormat() {
     return this.format;
   }
 
   public void setFormat(String format) {
     this.format = format;
+  }
+
+  public Boolean getIncludeApplink() {
+    return this.includeApplink;
+  }
+
+  public void setIncludeApplink(Boolean includeApplink) {
+    this.includeApplink = includeApplink;
   }
 
   /**
@@ -82,6 +99,12 @@ public class GetUserMailboxMessageReq {
      */
     this.format = builder.format;
     /**
+     * 是否返回邮件 applink
+     *
+     * <p>示例值：
+     */
+    this.includeApplink = builder.includeApplink;
+    /**
      * 用户邮箱地址，作为用户邮箱身份标识。可通过获取用户邮箱信息接口获取用户主邮箱地址；使用 user_access_token 调用时，也可使用占位符 me 表示当前授权用户的主邮箱。
      *
      * <p>示例值：user@xxx.xx 或 me
@@ -98,6 +121,7 @@ public class GetUserMailboxMessageReq {
 
   public static class Builder {
     private String format; // 需要获取的邮件内容。支持选择full/plain_text_full/metadata
+    private Boolean includeApplink; // 是否返回邮件 applink
 
     /**
      * 需要获取的邮件内容。支持选择full/plain_text_full/metadata
@@ -124,6 +148,19 @@ public class GetUserMailboxMessageReq {
     public Builder format(
         com.lark.oapi.service.mail.v1.enums.GetUserMailboxMessageMailMessageFormatTypeEnum format) {
       this.format = format.getValue();
+      return this;
+    }
+
+    /**
+     * 是否返回邮件 applink
+     *
+     * <p>示例值：
+     *
+     * @param includeApplink
+     * @return
+     */
+    public Builder includeApplink(Boolean includeApplink) {
+      this.includeApplink = includeApplink;
       return this;
     }
 

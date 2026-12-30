@@ -22,6 +22,8 @@ public enum ListFileViewRecordFileTypeEnum {
   MINDNOTE("mindnote"), // 思维笔记
   WIKI("wiki"), // 知识库文档
   FILE("file"), // 文件
+  HTML("html"), // HTML 网页
+  WHITEBOARD("whiteboard"), // 画板
   ;
   private String value;
 

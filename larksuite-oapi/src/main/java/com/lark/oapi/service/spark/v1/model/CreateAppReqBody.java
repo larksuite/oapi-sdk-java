@@ -57,6 +57,22 @@ public class CreateAppReqBody {
   @SerializedName("source_agent")
   private String sourceAgent;
 
+  /**
+   * 应用创建幂等键
+   *
+   * <p>示例值：a/b/c/index.html
+   */
+  @SerializedName("idempotent_key")
+  private String idempotentKey;
+
+  /**
+   * 应用可见范围
+   *
+   * <p>示例值：self
+   */
+  @SerializedName("access_scope")
+  private String accessScope;
+
   public String getName() {
     return this.name;
   }
@@ -97,6 +113,22 @@ public class CreateAppReqBody {
     this.sourceAgent = sourceAgent;
   }
 
+  public String getIdempotentKey() {
+    return this.idempotentKey;
+  }
+
+  public void setIdempotentKey(String idempotentKey) {
+    this.idempotentKey = idempotentKey;
+  }
+
+  public String getAccessScope() {
+    return this.accessScope;
+  }
+
+  public void setAccessScope(String accessScope) {
+    this.accessScope = accessScope;
+  }
+
   // builder 开始
   public CreateAppReqBody() {}
 
@@ -131,6 +163,18 @@ public class CreateAppReqBody {
      * <p>示例值：HTML
      */
     this.sourceAgent = builder.sourceAgent;
+    /**
+     * 应用创建幂等键
+     *
+     * <p>示例值：a/b/c/index.html
+     */
+    this.idempotentKey = builder.idempotentKey;
+    /**
+     * 应用可见范围
+     *
+     * <p>示例值：self
+     */
+    this.accessScope = builder.accessScope;
   }
 
   public static class Builder {
@@ -168,6 +212,20 @@ public class CreateAppReqBody {
      * <p>示例值：HTML
      */
     private String sourceAgent;
+
+    /**
+     * 应用创建幂等键
+     *
+     * <p>示例值：a/b/c/index.html
+     */
+    private String idempotentKey;
+
+    /**
+     * 应用可见范围
+     *
+     * <p>示例值：self
+     */
+    private String accessScope;
 
     /**
      * 应用名称
@@ -231,6 +289,32 @@ public class CreateAppReqBody {
      */
     public Builder sourceAgent(String sourceAgent) {
       this.sourceAgent = sourceAgent;
+      return this;
+    }
+
+    /**
+     * 应用创建幂等键
+     *
+     * <p>示例值：a/b/c/index.html
+     *
+     * @param idempotentKey
+     * @return
+     */
+    public Builder idempotentKey(String idempotentKey) {
+      this.idempotentKey = idempotentKey;
+      return this;
+    }
+
+    /**
+     * 应用可见范围
+     *
+     * <p>示例值：self
+     *
+     * @param accessScope
+     * @return
+     */
+    public Builder accessScope(String accessScope) {
+      this.accessScope = accessScope;
       return this;
     }
 

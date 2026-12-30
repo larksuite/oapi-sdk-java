@@ -219,6 +219,14 @@ public class ProbationInfo {
   @SerializedName("probation_outcome")
   private Enum probationOutcome;
 
+  /**
+   * 试用期审批截止日期，业务日期格式 yyyy-MM-dd；无值时该字段不返回。
+   *
+   * <p>示例值：2026-01-01
+   */
+  @SerializedName("feedback_due_date")
+  private String feedbackDueDate;
+
   public String getEmploymentId() {
     return this.employmentId;
   }
@@ -419,6 +427,14 @@ public class ProbationInfo {
     this.probationOutcome = probationOutcome;
   }
 
+  public String getFeedbackDueDate() {
+    return this.feedbackDueDate;
+  }
+
+  public void setFeedbackDueDate(String feedbackDueDate) {
+    this.feedbackDueDate = feedbackDueDate;
+  }
+
   // builder 开始
   public ProbationInfo() {}
 
@@ -575,6 +591,12 @@ public class ProbationInfo {
      * <p>示例值：passed
      */
     this.probationOutcome = builder.probationOutcome;
+    /**
+     * 试用期审批截止日期，业务日期格式 yyyy-MM-dd；无值时该字段不返回。
+     *
+     * <p>示例值：2026-01-01
+     */
+    this.feedbackDueDate = builder.feedbackDueDate;
   }
 
   public static class Builder {
@@ -754,6 +776,13 @@ public class ProbationInfo {
      * <p>示例值：passed
      */
     private Enum probationOutcome;
+
+    /**
+     * 试用期审批截止日期，业务日期格式 yyyy-MM-dd；无值时该字段不返回。
+     *
+     * <p>示例值：2026-01-01
+     */
+    private String feedbackDueDate;
 
     /**
      * 雇佣
@@ -1079,6 +1108,19 @@ public class ProbationInfo {
      */
     public Builder probationOutcome(Enum probationOutcome) {
       this.probationOutcome = probationOutcome;
+      return this;
+    }
+
+    /**
+     * 试用期审批截止日期，业务日期格式 yyyy-MM-dd；无值时该字段不返回。
+     *
+     * <p>示例值：2026-01-01
+     *
+     * @param feedbackDueDate
+     * @return
+     */
+    public Builder feedbackDueDate(String feedbackDueDate) {
+      this.feedbackDueDate = feedbackDueDate;
       return this;
     }
 

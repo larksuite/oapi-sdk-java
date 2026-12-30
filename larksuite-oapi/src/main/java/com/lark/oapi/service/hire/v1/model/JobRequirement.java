@@ -249,6 +249,14 @@ public class JobRequirement {
   @SerializedName("update_option")
   private JobRequirementUpdateOption updateOption;
 
+  /**
+   * 人员子类型 ID，CoreHR WKID；未传不提交，空串按表单必填规则校验
+   *
+   * <p>示例值：7703482335863064108
+   */
+  @SerializedName("employee_subtype_id")
+  private String employeeSubtypeId;
+
   public String getShortCode() {
     return this.shortCode;
   }
@@ -481,6 +489,14 @@ public class JobRequirement {
     this.updateOption = updateOption;
   }
 
+  public String getEmployeeSubtypeId() {
+    return this.employeeSubtypeId;
+  }
+
+  public void setEmployeeSubtypeId(String employeeSubtypeId) {
+    this.employeeSubtypeId = employeeSubtypeId;
+  }
+
   // builder 开始
   public JobRequirement() {}
 
@@ -660,6 +676,12 @@ public class JobRequirement {
      * <p>示例值：
      */
     this.updateOption = builder.updateOption;
+    /**
+     * 人员子类型 ID，CoreHR WKID；未传不提交，空串按表单必填规则校验
+     *
+     * <p>示例值：7703482335863064108
+     */
+    this.employeeSubtypeId = builder.employeeSubtypeId;
   }
 
   public static class Builder {
@@ -866,6 +888,13 @@ public class JobRequirement {
      * <p>示例值：
      */
     private JobRequirementUpdateOption updateOption;
+
+    /**
+     * 人员子类型 ID，CoreHR WKID；未传不提交，空串按表单必填规则校验
+     *
+     * <p>示例值：7703482335863064108
+     */
+    private String employeeSubtypeId;
 
     /**
      * 招聘需求编号，需传入唯一的编号
@@ -1244,6 +1273,19 @@ public class JobRequirement {
      */
     public Builder updateOption(JobRequirementUpdateOption updateOption) {
       this.updateOption = updateOption;
+      return this;
+    }
+
+    /**
+     * 人员子类型 ID，CoreHR WKID；未传不提交，空串按表单必填规则校验
+     *
+     * <p>示例值：7703482335863064108
+     *
+     * @param employeeSubtypeId
+     * @return
+     */
+    public Builder employeeSubtypeId(String employeeSubtypeId) {
+      this.employeeSubtypeId = employeeSubtypeId;
       return this;
     }
 

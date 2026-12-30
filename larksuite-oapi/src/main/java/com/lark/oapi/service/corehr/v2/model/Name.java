@@ -20,7 +20,7 @@ public class Name {
   /**
    * 全名
    *
-   * <p>示例值：
+   * <p>示例值：李一一
    */
   @SerializedName("full_name")
   private String fullName;
@@ -28,7 +28,7 @@ public class Name {
   /**
    * 名
    *
-   * <p>示例值：
+   * <p>示例值：一
    */
   @SerializedName("first_name")
   private String firstName;
@@ -36,7 +36,7 @@ public class Name {
   /**
    * 中间名
    *
-   * <p>示例值：
+   * <p>示例值：一
    */
   @SerializedName("middle_name")
   private String middleName;
@@ -44,7 +44,7 @@ public class Name {
   /**
    * 姓
    *
-   * <p>示例值：
+   * <p>示例值：李
    */
   @SerializedName("name_primary")
   private String namePrimary;
@@ -52,7 +52,7 @@ public class Name {
   /**
    * 名 - 本地文字
    *
-   * <p>示例值：
+   * <p>示例值：一
    */
   @SerializedName("local_first_name")
   private String localFirstName;
@@ -60,7 +60,7 @@ public class Name {
   /**
    * 本地中间名
    *
-   * <p>示例值：
+   * <p>示例值：一
    */
   @SerializedName("local_middle_name")
   private String localMiddleName;
@@ -68,29 +68,40 @@ public class Name {
   /**
    * 姓 - 本地文字
    *
-   * <p>示例值：
+   * <p>示例值：李
    */
   @SerializedName("local_primary")
   private String localPrimary;
 
   /**
-   * 国家 /
-   * 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+   * 国家 / 地区
    *
-   * <p>示例值：
+   * <p>示例值：6862995757234914824
    */
   @SerializedName("country_region_id")
   private String countryRegionId;
 
-  /** 示例值： */
+  /**
+   * 本地文字的自定义姓名
+   *
+   * <p>示例值：李一一
+   */
   @SerializedName("custom_local_name")
   private String customLocalName;
 
-  /** 示例值： */
+  /**
+   * 西方文字的自定义姓名
+   *
+   * <p>示例值：YiyiLi
+   */
   @SerializedName("custom_western_name")
   private String customWesternName;
 
-  /** 示例值：别名 */
+  /**
+   * 别名
+   *
+   * <p>示例值：别名
+   */
   @SerializedName("additional_name")
   private String additionalName;
 
@@ -189,57 +200,68 @@ public class Name {
     /**
      * 全名
      *
-     * <p>示例值：
+     * <p>示例值：李一一
      */
     this.fullName = builder.fullName;
     /**
      * 名
      *
-     * <p>示例值：
+     * <p>示例值：一
      */
     this.firstName = builder.firstName;
     /**
      * 中间名
      *
-     * <p>示例值：
+     * <p>示例值：一
      */
     this.middleName = builder.middleName;
     /**
      * 姓
      *
-     * <p>示例值：
+     * <p>示例值：李
      */
     this.namePrimary = builder.namePrimary;
     /**
      * 名 - 本地文字
      *
-     * <p>示例值：
+     * <p>示例值：一
      */
     this.localFirstName = builder.localFirstName;
     /**
      * 本地中间名
      *
-     * <p>示例值：
+     * <p>示例值：一
      */
     this.localMiddleName = builder.localMiddleName;
     /**
      * 姓 - 本地文字
      *
-     * <p>示例值：
+     * <p>示例值：李
      */
     this.localPrimary = builder.localPrimary;
     /**
-     * 国家 /
-     * 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+     * 国家 / 地区
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      */
     this.countryRegionId = builder.countryRegionId;
-    /** 示例值： */
+    /**
+     * 本地文字的自定义姓名
+     *
+     * <p>示例值：李一一
+     */
     this.customLocalName = builder.customLocalName;
-    /** 示例值： */
+    /**
+     * 西方文字的自定义姓名
+     *
+     * <p>示例值：YiyiLi
+     */
     this.customWesternName = builder.customWesternName;
-    /** 示例值：别名 */
+    /**
+     * 别名
+     *
+     * <p>示例值：别名
+     */
     this.additionalName = builder.additionalName;
   }
 
@@ -247,73 +269,84 @@ public class Name {
     /**
      * 全名
      *
-     * <p>示例值：
+     * <p>示例值：李一一
      */
     private String fullName;
 
     /**
      * 名
      *
-     * <p>示例值：
+     * <p>示例值：一
      */
     private String firstName;
 
     /**
      * 中间名
      *
-     * <p>示例值：
+     * <p>示例值：一
      */
     private String middleName;
 
     /**
      * 姓
      *
-     * <p>示例值：
+     * <p>示例值：李
      */
     private String namePrimary;
 
     /**
      * 名 - 本地文字
      *
-     * <p>示例值：
+     * <p>示例值：一
      */
     private String localFirstName;
 
     /**
      * 本地中间名
      *
-     * <p>示例值：
+     * <p>示例值：一
      */
     private String localMiddleName;
 
     /**
      * 姓 - 本地文字
      *
-     * <p>示例值：
+     * <p>示例值：李
      */
     private String localPrimary;
 
     /**
-     * 国家 /
-     * 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+     * 国家 / 地区
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      */
     private String countryRegionId;
 
-    /** 示例值： */
+    /**
+     * 本地文字的自定义姓名
+     *
+     * <p>示例值：李一一
+     */
     private String customLocalName;
 
-    /** 示例值： */
+    /**
+     * 西方文字的自定义姓名
+     *
+     * <p>示例值：YiyiLi
+     */
     private String customWesternName;
 
-    /** 示例值：别名 */
+    /**
+     * 别名
+     *
+     * <p>示例值：别名
+     */
     private String additionalName;
 
     /**
      * 全名
      *
-     * <p>示例值：
+     * <p>示例值：李一一
      *
      * @param fullName
      * @return
@@ -326,7 +359,7 @@ public class Name {
     /**
      * 名
      *
-     * <p>示例值：
+     * <p>示例值：一
      *
      * @param firstName
      * @return
@@ -339,7 +372,7 @@ public class Name {
     /**
      * 中间名
      *
-     * <p>示例值：
+     * <p>示例值：一
      *
      * @param middleName
      * @return
@@ -352,7 +385,7 @@ public class Name {
     /**
      * 姓
      *
-     * <p>示例值：
+     * <p>示例值：李
      *
      * @param namePrimary
      * @return
@@ -365,7 +398,7 @@ public class Name {
     /**
      * 名 - 本地文字
      *
-     * <p>示例值：
+     * <p>示例值：一
      *
      * @param localFirstName
      * @return
@@ -378,7 +411,7 @@ public class Name {
     /**
      * 本地中间名
      *
-     * <p>示例值：
+     * <p>示例值：一
      *
      * @param localMiddleName
      * @return
@@ -391,7 +424,7 @@ public class Name {
     /**
      * 姓 - 本地文字
      *
-     * <p>示例值：
+     * <p>示例值：李
      *
      * @param localPrimary
      * @return
@@ -402,10 +435,9 @@ public class Name {
     }
 
     /**
-     * 国家 /
-     * 地区，可以通过接口[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)获得
+     * 国家 / 地区
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      *
      * @param countryRegionId
      * @return
@@ -416,7 +448,9 @@ public class Name {
     }
 
     /**
-     * 示例值：
+     * 本地文字的自定义姓名
+     *
+     * <p>示例值：李一一
      *
      * @param customLocalName
      * @return
@@ -427,7 +461,9 @@ public class Name {
     }
 
     /**
-     * 示例值：
+     * 西方文字的自定义姓名
+     *
+     * <p>示例值：YiyiLi
      *
      * @param customWesternName
      * @return
@@ -438,7 +474,9 @@ public class Name {
     }
 
     /**
-     * 示例值：别名
+     * 别名
+     *
+     * <p>示例值：别名
      *
      * @param additionalName
      * @return

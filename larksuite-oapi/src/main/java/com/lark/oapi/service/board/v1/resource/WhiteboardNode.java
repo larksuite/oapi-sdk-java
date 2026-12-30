@@ -60,7 +60,7 @@ public class WhiteboardNode {
             reqOptions,
             "DELETE",
             "/open-apis/board/v1/whiteboards/:whiteboard_id/nodes/batch_delete",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -107,7 +107,7 @@ public class WhiteboardNode {
             reqOptions,
             "DELETE",
             "/open-apis/board/v1/whiteboards/:whiteboard_id/nodes/batch_delete",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -156,7 +156,7 @@ public class WhiteboardNode {
             reqOptions,
             "POST",
             "/open-apis/board/v1/whiteboards/:whiteboard_id/nodes",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -202,7 +202,7 @@ public class WhiteboardNode {
             reqOptions,
             "POST",
             "/open-apis/board/v1/whiteboards/:whiteboard_id/nodes",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -347,7 +347,7 @@ public class WhiteboardNode {
             reqOptions,
             "GET",
             "/open-apis/board/v1/whiteboards/:whiteboard_id/nodes",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -393,7 +393,7 @@ public class WhiteboardNode {
             reqOptions,
             "GET",
             "/open-apis/board/v1/whiteboards/:whiteboard_id/nodes",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

@@ -342,6 +342,14 @@ public class User {
   @SerializedName("dotted_line_leader_user_ids")
   private String[] dottedLineLeaderUserIds;
 
+  /**
+   * 是否智能体员工
+   *
+   * <p>示例值：false
+   */
+  @SerializedName("is_agent")
+  private Boolean isAgent;
+
   public String getUnionId() {
     return this.unionId;
   }
@@ -662,6 +670,14 @@ public class User {
     this.dottedLineLeaderUserIds = dottedLineLeaderUserIds;
   }
 
+  public Boolean getIsAgent() {
+    return this.isAgent;
+  }
+
+  public void setIsAgent(Boolean isAgent) {
+    this.isAgent = isAgent;
+  }
+
   // builder 开始
   public User() {}
 
@@ -912,6 +928,12 @@ public class User {
      * <p>示例值：
      */
     this.dottedLineLeaderUserIds = builder.dottedLineLeaderUserIds;
+    /**
+     * 是否智能体员工
+     *
+     * <p>示例值：false
+     */
+    this.isAgent = builder.isAgent;
   }
 
   public static class Builder {
@@ -1200,6 +1222,13 @@ public class User {
      * <p>示例值：
      */
     private String[] dottedLineLeaderUserIds;
+
+    /**
+     * 是否智能体员工
+     *
+     * <p>示例值：false
+     */
+    private Boolean isAgent;
 
     /**
      * 用户的 union_id，应用开发商发布的不同应用中同一用户的标识。关于用户 ID 的说明可参见 [用户相关的 ID
@@ -1739,6 +1768,19 @@ public class User {
      */
     public Builder dottedLineLeaderUserIds(String[] dottedLineLeaderUserIds) {
       this.dottedLineLeaderUserIds = dottedLineLeaderUserIds;
+      return this;
+    }
+
+    /**
+     * 是否智能体员工
+     *
+     * <p>示例值：false
+     *
+     * @param isAgent
+     * @return
+     */
+    public Builder isAgent(Boolean isAgent) {
+      this.isAgent = isAgent;
       return this;
     }
 

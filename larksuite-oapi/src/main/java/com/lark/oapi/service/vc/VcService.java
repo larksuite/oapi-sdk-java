@@ -169,6 +169,14 @@ public class VcService {
     return scopeConfig;
   }
 
+  public abstract static class P2BotMeetingStartedV1Handler
+      implements IEventHandler<P2BotMeetingStartedV1> {
+    @Override
+    public P2BotMeetingStartedV1 getEvent() {
+      return new P2BotMeetingStartedV1();
+    }
+  }
+
   public abstract static class P2MeetingAllMeetingEndedV1Handler
       implements IEventHandler<P2MeetingAllMeetingEndedV1> {
     @Override

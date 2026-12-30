@@ -13,13 +13,19 @@
 
 package com.lark.oapi.service.spark.v1.enums;
 
-/** ID 转换类型，枚举;设置为10、11、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平 UnionID<br> */
+/**
+ * ID 转换类型，枚举;设置为10、11、30、40时，ids需要传入妙搭用户 ID;设置为20时，需要传入飞书开平 OpenID;设置为21时，需要传入飞书开平
+ * UnionID;设置为31时，需要传入飞书 EmployeeID;设置为41时，需要传入飞书 LarkUserID<br>
+ */
 public enum IdConvertDirectoryUserIdConvertTypeEnum {
   FORCEUSERID2FEISHUOPENID(10), // 妙搭用户 ID 转飞书开放平台 Open ID
   FORCEUSERID2FEISHUUNIONID(11), // 妙搭用户 ID 转飞书开放平台 Union ID
   FEISHUOPENID2FORCEUSERID(20), // 飞书开放平台 Open ID 转妙搭用户 ID
   FEISHUUNIONID2FORCEUSERID(21), // 飞书开放平台 Union ID 转妙搭用户 ID
+  FORCEUSERID2LARKEXTERNALID(30), // 妙搭用户 ID 转飞书 Employee ID
+  LARKEXTERNALID2FORCEUSERID(31), // 飞书 Employee ID 转妙搭用户ID
   FORCEUSERID2LARKUSERID(40), // 妙搭用户 ID 转飞书用户 ID
+  LARKUSERID2FORCEUSERID(41), // 飞书用户 ID 转妙搭用户 ID
   ;
   private Integer value;
 

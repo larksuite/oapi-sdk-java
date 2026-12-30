@@ -296,6 +296,54 @@ public class JobRequirementDto {
   @SerializedName("count_data")
   private JrCountDataInfo countData;
 
+  /**
+   * 人员子类型 ID，CoreHR WKID，不受 employee_type_id_type 影响
+   *
+   * <p>示例值：7703482335863064108
+   */
+  @SerializedName("employee_subtype_id")
+  private String employeeSubtypeId;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("employment_job")
+  private IdNameObject employmentJob;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("position")
+  private IdNameObject position;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("employee_subtype")
+  private IdNameObject employeeSubtype;
+
+  /**
+   * 创建人信息，包含标识及当前用户有权查看的名称。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("creator")
+  private JobUserInfo creator;
+
+  /**
+   * 关联招聘职位信息，包含标识及当前用户有权查看的名称。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("jobs")
+  private ObjectIdName[] jobs;
+
   public String getId() {
     return this.id;
   }
@@ -576,6 +624,54 @@ public class JobRequirementDto {
     this.countData = countData;
   }
 
+  public String getEmployeeSubtypeId() {
+    return this.employeeSubtypeId;
+  }
+
+  public void setEmployeeSubtypeId(String employeeSubtypeId) {
+    this.employeeSubtypeId = employeeSubtypeId;
+  }
+
+  public IdNameObject getEmploymentJob() {
+    return this.employmentJob;
+  }
+
+  public void setEmploymentJob(IdNameObject employmentJob) {
+    this.employmentJob = employmentJob;
+  }
+
+  public IdNameObject getPosition() {
+    return this.position;
+  }
+
+  public void setPosition(IdNameObject position) {
+    this.position = position;
+  }
+
+  public IdNameObject getEmployeeSubtype() {
+    return this.employeeSubtype;
+  }
+
+  public void setEmployeeSubtype(IdNameObject employeeSubtype) {
+    this.employeeSubtype = employeeSubtype;
+  }
+
+  public JobUserInfo getCreator() {
+    return this.creator;
+  }
+
+  public void setCreator(JobUserInfo creator) {
+    this.creator = creator;
+  }
+
+  public ObjectIdName[] getJobs() {
+    return this.jobs;
+  }
+
+  public void setJobs(ObjectIdName[] jobs) {
+    this.jobs = jobs;
+  }
+
   // builder 开始
   public JobRequirementDto() {}
 
@@ -790,6 +886,42 @@ public class JobRequirementDto {
      * <p>示例值：
      */
     this.countData = builder.countData;
+    /**
+     * 人员子类型 ID，CoreHR WKID，不受 employee_type_id_type 影响
+     *
+     * <p>示例值：7703482335863064108
+     */
+    this.employeeSubtypeId = builder.employeeSubtypeId;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.employmentJob = builder.employmentJob;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.position = builder.position;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.employeeSubtype = builder.employeeSubtype;
+    /**
+     * 创建人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    this.creator = builder.creator;
+    /**
+     * 关联招聘职位信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    this.jobs = builder.jobs;
   }
 
   public static class Builder {
@@ -1037,6 +1169,48 @@ public class JobRequirementDto {
      * <p>示例值：
      */
     private JrCountDataInfo countData;
+
+    /**
+     * 人员子类型 ID，CoreHR WKID，不受 employee_type_id_type 影响
+     *
+     * <p>示例值：7703482335863064108
+     */
+    private String employeeSubtypeId;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject employmentJob;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject position;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject employeeSubtype;
+
+    /**
+     * 创建人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    private JobUserInfo creator;
+
+    /**
+     * 关联招聘职位信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    private ObjectIdName[] jobs;
 
     /**
      * 招聘需求 ID
@@ -1490,6 +1664,84 @@ public class JobRequirementDto {
      */
     public Builder countData(JrCountDataInfo countData) {
       this.countData = countData;
+      return this;
+    }
+
+    /**
+     * 人员子类型 ID，CoreHR WKID，不受 employee_type_id_type 影响
+     *
+     * <p>示例值：7703482335863064108
+     *
+     * @param employeeSubtypeId
+     * @return
+     */
+    public Builder employeeSubtypeId(String employeeSubtypeId) {
+      this.employeeSubtypeId = employeeSubtypeId;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param employmentJob
+     * @return
+     */
+    public Builder employmentJob(IdNameObject employmentJob) {
+      this.employmentJob = employmentJob;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param position
+     * @return
+     */
+    public Builder position(IdNameObject position) {
+      this.position = position;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param employeeSubtype
+     * @return
+     */
+    public Builder employeeSubtype(IdNameObject employeeSubtype) {
+      this.employeeSubtype = employeeSubtype;
+      return this;
+    }
+
+    /**
+     * 创建人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     *
+     * @param creator
+     * @return
+     */
+    public Builder creator(JobUserInfo creator) {
+      this.creator = creator;
+      return this;
+    }
+
+    /**
+     * 关联招聘职位信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     *
+     * @param jobs
+     * @return
+     */
+    public Builder jobs(ObjectIdName[] jobs) {
+      this.jobs = jobs;
       return this;
     }
 

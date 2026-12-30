@@ -376,7 +376,7 @@ public class OfferInfoUpdate {
   private NoticePeriodDetail noticePeriodProbationVoluntary;
 
   /**
-   * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+   * 试用期内通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
    *
    * <p>示例值：xxx
    */
@@ -384,7 +384,7 @@ public class OfferInfoUpdate {
   private NoticePeriodDetail noticePeriodProbationInvoluntary;
 
   /**
-   * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+   * 转正后通知期（主动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
    *
    * <p>示例值：xxx
    */
@@ -392,7 +392,7 @@ public class OfferInfoUpdate {
   private NoticePeriodDetail noticePeriodPositiveVoluntary;
 
   /**
-   * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+   * 转正后通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
    *
    * <p>示例值：xxx
    */
@@ -477,6 +477,14 @@ public class OfferInfoUpdate {
    */
   @SerializedName("reused_feishu_account_id")
   private String reusedFeishuAccountId;
+
+  /**
+   * 试用期时长单位
+   *
+   * <p>示例值：day
+   */
+  @SerializedName("probation_unit")
+  private String probationUnit;
 
   public String getOnboardingDate() {
     return this.onboardingDate;
@@ -961,6 +969,14 @@ public class OfferInfoUpdate {
     this.reusedFeishuAccountId = reusedFeishuAccountId;
   }
 
+  public String getProbationUnit() {
+    return this.probationUnit;
+  }
+
+  public void setProbationUnit(String probationUnit) {
+    this.probationUnit = probationUnit;
+  }
+
   // builder 开始
   public OfferInfoUpdate() {}
 
@@ -1234,19 +1250,19 @@ public class OfferInfoUpdate {
      */
     this.noticePeriodProbationVoluntary = builder.noticePeriodProbationVoluntary;
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 试用期内通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
      *
      * <p>示例值：xxx
      */
     this.noticePeriodProbationInvoluntary = builder.noticePeriodProbationInvoluntary;
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（主动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
      *
      * <p>示例值：xxx
      */
     this.noticePeriodPositiveVoluntary = builder.noticePeriodPositiveVoluntary;
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
      *
      * <p>示例值：xxx
      */
@@ -1306,6 +1322,12 @@ public class OfferInfoUpdate {
      * <p>示例值：on_773dd2c4d14c5c980a4d89a2da5c86d3
      */
     this.reusedFeishuAccountId = builder.reusedFeishuAccountId;
+    /**
+     * 试用期时长单位
+     *
+     * <p>示例值：day
+     */
+    this.probationUnit = builder.probationUnit;
   }
 
   public static class Builder {
@@ -1623,21 +1645,21 @@ public class OfferInfoUpdate {
     private NoticePeriodDetail noticePeriodProbationVoluntary;
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 试用期内通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
      *
      * <p>示例值：xxx
      */
     private NoticePeriodDetail noticePeriodProbationInvoluntary;
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（主动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
      *
      * <p>示例值：xxx
      */
     private NoticePeriodDetail noticePeriodPositiveVoluntary;
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
      *
      * <p>示例值：xxx
      */
@@ -1709,6 +1731,13 @@ public class OfferInfoUpdate {
      * <p>示例值：on_773dd2c4d14c5c980a4d89a2da5c86d3
      */
     private String reusedFeishuAccountId;
+
+    /**
+     * 试用期时长单位
+     *
+     * <p>示例值：day
+     */
+    private String probationUnit;
 
     /**
      * 示例值：2022-10-08
@@ -2306,7 +2335,7 @@ public class OfferInfoUpdate {
     }
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 试用期内通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
      *
      * <p>示例值：xxx
      *
@@ -2320,7 +2349,7 @@ public class OfferInfoUpdate {
     }
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（主动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
      *
      * <p>示例值：xxx
      *
@@ -2333,7 +2362,7 @@ public class OfferInfoUpdate {
     }
 
     /**
-     * 试用期内通知期（主动离职);- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 转正后通知期（被动离职）;- 功能灰度中，如有需求请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
      *
      * <p>示例值：xxx
      *
@@ -2492,6 +2521,19 @@ public class OfferInfoUpdate {
      */
     public Builder reusedFeishuAccountId(String reusedFeishuAccountId) {
       this.reusedFeishuAccountId = reusedFeishuAccountId;
+      return this;
+    }
+
+    /**
+     * 试用期时长单位
+     *
+     * <p>示例值：day
+     *
+     * @param probationUnit
+     * @return
+     */
+    public Builder probationUnit(String probationUnit) {
+      this.probationUnit = probationUnit;
       return this;
     }
 

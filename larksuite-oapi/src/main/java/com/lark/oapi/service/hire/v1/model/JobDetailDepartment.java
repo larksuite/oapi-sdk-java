@@ -17,10 +17,9 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobDetailDepartment {
   /**
-   * 部门
-   * ID，与入参中的`department_id_type`类型一致，详情请查看：[获取单个部门信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/get)
+   * 部门 ID
    *
-   * <p>示例值：7395082456917805339
+   * <p>示例值：od-xxxx
    */
   @SerializedName("id")
   private String id;
@@ -54,10 +53,9 @@ public class JobDetailDepartment {
 
   public JobDetailDepartment(Builder builder) {
     /**
-     * 部门
-     * ID，与入参中的`department_id_type`类型一致，详情请查看：[获取单个部门信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/get)
+     * 部门 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：od-xxxx
      */
     this.id = builder.id;
     /**
@@ -70,10 +68,9 @@ public class JobDetailDepartment {
 
   public static class Builder {
     /**
-     * 部门
-     * ID，与入参中的`department_id_type`类型一致，详情请查看：[获取单个部门信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/get)
+     * 部门 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：od-xxxx
      */
     private String id;
 
@@ -85,10 +82,9 @@ public class JobDetailDepartment {
     private I18n name;
 
     /**
-     * 部门
-     * ID，与入参中的`department_id_type`类型一致，详情请查看：[获取单个部门信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/get)
+     * 部门 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：od-xxxx
      *
      * @param id
      * @return

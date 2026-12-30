@@ -19,7 +19,7 @@ public class CodeNameObject {
   /**
    * 编码
    *
-   * <p>示例值：UTC+08:00
+   * <p>示例值：1111
    */
   @SerializedName("code")
   private String code;
@@ -55,7 +55,7 @@ public class CodeNameObject {
     /**
      * 编码
      *
-     * <p>示例值：UTC+08:00
+     * <p>示例值：1111
      */
     this.code = builder.code;
     /**
@@ -70,7 +70,7 @@ public class CodeNameObject {
     /**
      * 编码
      *
-     * <p>示例值：UTC+08:00
+     * <p>示例值：1111
      */
     private String code;
 
@@ -84,7 +84,7 @@ public class CodeNameObject {
     /**
      * 编码
      *
-     * <p>示例值：UTC+08:00
+     * <p>示例值：1111
      *
      * @param code
      * @return

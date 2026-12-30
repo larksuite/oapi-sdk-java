@@ -40,6 +40,14 @@ public class PatchTaskReqBody {
   @SerializedName("update_fields")
   private String[] updateFields;
 
+  /**
+   * 受控 Agent 当前执行轮次 ID；普通用户编辑和旧任务可不传
+   *
+   * <p>示例值：run_123
+   */
+  @SerializedName("execution_id")
+  private String executionId;
+
   public InputTask getTask() {
     return this.task;
   }
@@ -54,6 +62,14 @@ public class PatchTaskReqBody {
 
   public void setUpdateFields(String[] updateFields) {
     this.updateFields = updateFields;
+  }
+
+  public String getExecutionId() {
+    return this.executionId;
+  }
+
+  public void setExecutionId(String executionId) {
+    this.executionId = executionId;
   }
 
   // builder 开始
@@ -80,6 +96,12 @@ public class PatchTaskReqBody {
      * <p>示例值：
      */
     this.updateFields = builder.updateFields;
+    /**
+     * 受控 Agent 当前执行轮次 ID；普通用户编辑和旧任务可不传
+     *
+     * <p>示例值：run_123
+     */
+    this.executionId = builder.executionId;
   }
 
   public static class Builder {
@@ -104,6 +126,13 @@ public class PatchTaskReqBody {
      * <p>示例值：
      */
     private String[] updateFields;
+
+    /**
+     * 受控 Agent 当前执行轮次 ID；普通用户编辑和旧任务可不传
+     *
+     * <p>示例值：run_123
+     */
+    private String executionId;
 
     /**
      * 要更新的任务数据，只需要设置出现在`update_fields`中的字段即可。如果`update_fields`设置了要变更一个字段名，但是`task`里没设置新的值，则表示将该字段清空。
@@ -136,6 +165,19 @@ public class PatchTaskReqBody {
      */
     public Builder updateFields(String[] updateFields) {
       this.updateFields = updateFields;
+      return this;
+    }
+
+    /**
+     * 受控 Agent 当前执行轮次 ID；普通用户编辑和旧任务可不传
+     *
+     * <p>示例值：run_123
+     *
+     * @param executionId
+     * @return
+     */
+    public Builder executionId(String executionId) {
+      this.executionId = executionId;
       return this;
     }
 

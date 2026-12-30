@@ -28,7 +28,7 @@ public class ObjectFieldData {
   /**
    * 字段值，是json转义后的字符串，根据元数据定义不同，字段格式不同(123, 123.23, true, [\"id1\",\"id2\], 2006-01-02 15:04:05])
    *
-   * <p>示例值：Sandy
+   * <p>示例值：\"Sandy\"
    */
   @SerializedName("value")
   private String value;
@@ -62,7 +62,7 @@ public class ObjectFieldData {
     /**
      * 字段值，是json转义后的字符串，根据元数据定义不同，字段格式不同(123, 123.23, true, [\"id1\",\"id2\], 2006-01-02 15:04:05])
      *
-     * <p>示例值：Sandy
+     * <p>示例值：\"Sandy\"
      */
     this.value = builder.value;
   }
@@ -78,7 +78,7 @@ public class ObjectFieldData {
     /**
      * 字段值，是json转义后的字符串，根据元数据定义不同，字段格式不同(123, 123.23, true, [\"id1\",\"id2\], 2006-01-02 15:04:05])
      *
-     * <p>示例值：Sandy
+     * <p>示例值：\"Sandy\"
      */
     private String value;
 
@@ -98,7 +98,7 @@ public class ObjectFieldData {
     /**
      * 字段值，是json转义后的字符串，根据元数据定义不同，字段格式不同(123, 123.23, true, [\"id1\",\"id2\], 2006-01-02 15:04:05])
      *
-     * <p>示例值：Sandy
+     * <p>示例值：\"Sandy\"
      *
      * @param value
      * @return

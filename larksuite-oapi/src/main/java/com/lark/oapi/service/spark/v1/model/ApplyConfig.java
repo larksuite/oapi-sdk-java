@@ -18,7 +18,7 @@ import com.lark.oapi.service.spark.v1.enums.*;
 
 public class ApplyConfig {
   /**
-   * 控制审批流程是否启用。设为true时，提交申请后将触发配置的审批流程；设为false时，申请将直接通过无需审批。
+   * 是否允许范围外用户申请访问；true 允许申请，false 禁止申请。未提供时保留现有开关，不表示免审批通过。
    *
    * <p>示例值：true
    */
@@ -26,7 +26,7 @@ public class ApplyConfig {
   private Boolean enabled;
 
   /**
-   * 仅支持配置一个用户 open_id
+   * 仅支持一个内部管理员；未提供时保留已有审批人。有效开启申请时必须有审批人。
    *
    * <p>示例值：
    */
@@ -54,13 +54,13 @@ public class ApplyConfig {
 
   public ApplyConfig(Builder builder) {
     /**
-     * 控制审批流程是否启用。设为true时，提交申请后将触发配置的审批流程；设为false时，申请将直接通过无需审批。
+     * 是否允许范围外用户申请访问；true 允许申请，false 禁止申请。未提供时保留现有开关，不表示免审批通过。
      *
      * <p>示例值：true
      */
     this.enabled = builder.enabled;
     /**
-     * 仅支持配置一个用户 open_id
+     * 仅支持一个内部管理员；未提供时保留已有审批人。有效开启申请时必须有审批人。
      *
      * <p>示例值：
      */
@@ -69,21 +69,21 @@ public class ApplyConfig {
 
   public static class Builder {
     /**
-     * 控制审批流程是否启用。设为true时，提交申请后将触发配置的审批流程；设为false时，申请将直接通过无需审批。
+     * 是否允许范围外用户申请访问；true 允许申请，false 禁止申请。未提供时保留现有开关，不表示免审批通过。
      *
      * <p>示例值：true
      */
     private Boolean enabled;
 
     /**
-     * 仅支持配置一个用户 open_id
+     * 仅支持一个内部管理员；未提供时保留已有审批人。有效开启申请时必须有审批人。
      *
      * <p>示例值：
      */
     private String[] approvers;
 
     /**
-     * 控制审批流程是否启用。设为true时，提交申请后将触发配置的审批流程；设为false时，申请将直接通过无需审批。
+     * 是否允许范围外用户申请访问；true 允许申请，false 禁止申请。未提供时保留现有开关，不表示免审批通过。
      *
      * <p>示例值：true
      *
@@ -96,7 +96,7 @@ public class ApplyConfig {
     }
 
     /**
-     * 仅支持配置一个用户 open_id
+     * 仅支持一个内部管理员；未提供时保留已有审批人。有效开启申请时必须有审批人。
      *
      * <p>示例值：
      *

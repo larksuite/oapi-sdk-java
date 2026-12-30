@@ -48,6 +48,14 @@ public class CompositeTalentWorksInfo {
   @SerializedName("customized_data_list")
   private TalentCustomizedDataChild[] customizedDataList;
 
+  /**
+   * 当前作品的附件列表，包含文件标识、名称、类型、大小和创建时间。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("attachments")
+  private Attachment[] attachments;
+
   public String getId() {
     return this.id;
   }
@@ -80,6 +88,14 @@ public class CompositeTalentWorksInfo {
     this.customizedDataList = customizedDataList;
   }
 
+  public Attachment[] getAttachments() {
+    return this.attachments;
+  }
+
+  public void setAttachments(Attachment[] attachments) {
+    this.attachments = attachments;
+  }
+
   // builder 开始
   public CompositeTalentWorksInfo() {}
 
@@ -108,6 +124,12 @@ public class CompositeTalentWorksInfo {
      * <p>示例值：
      */
     this.customizedDataList = builder.customizedDataList;
+    /**
+     * 当前作品的附件列表，包含文件标识、名称、类型、大小和创建时间。
+     *
+     * <p>示例值：
+     */
+    this.attachments = builder.attachments;
   }
 
   public static class Builder {
@@ -138,6 +160,13 @@ public class CompositeTalentWorksInfo {
      * <p>示例值：
      */
     private TalentCustomizedDataChild[] customizedDataList;
+
+    /**
+     * 当前作品的附件列表，包含文件标识、名称、类型、大小和创建时间。
+     *
+     * <p>示例值：
+     */
+    private Attachment[] attachments;
 
     /**
      * ID
@@ -188,6 +217,19 @@ public class CompositeTalentWorksInfo {
      */
     public Builder customizedDataList(TalentCustomizedDataChild[] customizedDataList) {
       this.customizedDataList = customizedDataList;
+      return this;
+    }
+
+    /**
+     * 当前作品的附件列表，包含文件标识、名称、类型、大小和创建时间。
+     *
+     * <p>示例值：
+     *
+     * @param attachments
+     * @return
+     */
+    public Builder attachments(Attachment[] attachments) {
+      this.attachments = attachments;
       return this;
     }
 

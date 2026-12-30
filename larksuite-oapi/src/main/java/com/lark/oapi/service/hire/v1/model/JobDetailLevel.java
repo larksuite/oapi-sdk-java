@@ -17,9 +17,9 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobDetailLevel {
   /**
-   * 职级 ID，与入参`job_level_id_type` 类型一致
+   * 职级 ID
    *
-   * <p>示例值：6890840777044265230
+   * <p>示例值：6301
    */
   @SerializedName("id")
   private String id;
@@ -69,9 +69,9 @@ public class JobDetailLevel {
 
   public JobDetailLevel(Builder builder) {
     /**
-     * 职级 ID，与入参`job_level_id_type` 类型一致
+     * 职级 ID
      *
-     * <p>示例值：6890840777044265230
+     * <p>示例值：6301
      */
     this.id = builder.id;
     /**
@@ -90,9 +90,9 @@ public class JobDetailLevel {
 
   public static class Builder {
     /**
-     * 职级 ID，与入参`job_level_id_type` 类型一致
+     * 职级 ID
      *
-     * <p>示例值：6890840777044265230
+     * <p>示例值：6301
      */
     private String id;
 
@@ -111,9 +111,9 @@ public class JobDetailLevel {
     private Integer activeStatus;
 
     /**
-     * 职级 ID，与入参`job_level_id_type` 类型一致
+     * 职级 ID
      *
-     * <p>示例值：6890840777044265230
+     * <p>示例值：6301
      *
      * @param id
      * @return

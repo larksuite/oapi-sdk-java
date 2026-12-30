@@ -280,6 +280,14 @@ public class CombinedJob {
   @SerializedName("portal_website_apply_form_schema_id")
   private String portalWebsiteApplyFormSchemaId;
 
+  /**
+   * 职位品牌 ID
+   *
+   * <p>示例值：7316896731624212780
+   */
+  @SerializedName("brand_id")
+  private String brandId;
+
   public String getId() {
     return this.id;
   }
@@ -544,6 +552,14 @@ public class CombinedJob {
     this.portalWebsiteApplyFormSchemaId = portalWebsiteApplyFormSchemaId;
   }
 
+  public String getBrandId() {
+    return this.brandId;
+  }
+
+  public void setBrandId(String brandId) {
+    this.brandId = brandId;
+  }
+
   // builder 开始
   public CombinedJob() {}
 
@@ -746,6 +762,12 @@ public class CombinedJob {
      * <p>示例值：7397638158859323692
      */
     this.portalWebsiteApplyFormSchemaId = builder.portalWebsiteApplyFormSchemaId;
+    /**
+     * 职位品牌 ID
+     *
+     * <p>示例值：7316896731624212780
+     */
+    this.brandId = builder.brandId;
   }
 
   public static class Builder {
@@ -979,6 +1001,13 @@ public class CombinedJob {
      * <p>示例值：7397638158859323692
      */
     private String portalWebsiteApplyFormSchemaId;
+
+    /**
+     * 职位品牌 ID
+     *
+     * <p>示例值：7316896731624212780
+     */
+    private String brandId;
 
     /**
      * 职位 ID（此字段无需填充，请忽略）
@@ -1406,6 +1435,19 @@ public class CombinedJob {
      */
     public Builder portalWebsiteApplyFormSchemaId(String portalWebsiteApplyFormSchemaId) {
       this.portalWebsiteApplyFormSchemaId = portalWebsiteApplyFormSchemaId;
+      return this;
+    }
+
+    /**
+     * 职位品牌 ID
+     *
+     * <p>示例值：7316896731624212780
+     *
+     * @param brandId
+     * @return
+     */
+    public Builder brandId(String brandId) {
+      this.brandId = brandId;
       return this;
     }
 

@@ -50,12 +50,36 @@ public class Notice {
   private UserId toUserId;
 
   /**
+   * 发送者类型
+   *
+   * <p>示例值：user
+   */
+  @SerializedName("from_user_type")
+  private String fromUserType;
+
+  /**
    * 评论操作类型，枚举值：add_comment、add_reply
    *
    * <p>示例值：add_comment
    */
   @SerializedName("notice_type")
   private String noticeType;
+
+  /**
+   * 评论人是否为 Agent 用户
+   *
+   * <p>示例值：
+   */
+  @SerializedName("is_from_agent")
+  private Boolean isFromAgent;
+
+  /**
+   * 评论人所属租户的 tenant key
+   *
+   * <p>示例值：tenant_key
+   */
+  @SerializedName("from_user_tenant_key")
+  private String fromUserTenantKey;
 
   public String getFileType() {
     return this.fileType;
@@ -89,12 +113,36 @@ public class Notice {
     this.toUserId = toUserId;
   }
 
+  public String getFromUserType() {
+    return this.fromUserType;
+  }
+
+  public void setFromUserType(String fromUserType) {
+    this.fromUserType = fromUserType;
+  }
+
   public String getNoticeType() {
     return this.noticeType;
   }
 
   public void setNoticeType(String noticeType) {
     this.noticeType = noticeType;
+  }
+
+  public Boolean getIsFromAgent() {
+    return this.isFromAgent;
+  }
+
+  public void setIsFromAgent(Boolean isFromAgent) {
+    this.isFromAgent = isFromAgent;
+  }
+
+  public String getFromUserTenantKey() {
+    return this.fromUserTenantKey;
+  }
+
+  public void setFromUserTenantKey(String fromUserTenantKey) {
+    this.fromUserTenantKey = fromUserTenantKey;
   }
 
   // builder 开始
@@ -126,11 +174,29 @@ public class Notice {
      */
     this.toUserId = builder.toUserId;
     /**
+     * 发送者类型
+     *
+     * <p>示例值：user
+     */
+    this.fromUserType = builder.fromUserType;
+    /**
      * 评论操作类型，枚举值：add_comment、add_reply
      *
      * <p>示例值：add_comment
      */
     this.noticeType = builder.noticeType;
+    /**
+     * 评论人是否为 Agent 用户
+     *
+     * <p>示例值：
+     */
+    this.isFromAgent = builder.isFromAgent;
+    /**
+     * 评论人所属租户的 tenant key
+     *
+     * <p>示例值：tenant_key
+     */
+    this.fromUserTenantKey = builder.fromUserTenantKey;
   }
 
   public static class Builder {
@@ -163,11 +229,32 @@ public class Notice {
     private UserId toUserId;
 
     /**
+     * 发送者类型
+     *
+     * <p>示例值：user
+     */
+    private String fromUserType;
+
+    /**
      * 评论操作类型，枚举值：add_comment、add_reply
      *
      * <p>示例值：add_comment
      */
     private String noticeType;
+
+    /**
+     * 评论人是否为 Agent 用户
+     *
+     * <p>示例值：
+     */
+    private Boolean isFromAgent;
+
+    /**
+     * 评论人所属租户的 tenant key
+     *
+     * <p>示例值：tenant_key
+     */
+    private String fromUserTenantKey;
 
     /**
      * 文档类型
@@ -235,6 +322,33 @@ public class Notice {
     }
 
     /**
+     * 发送者类型
+     *
+     * <p>示例值：user
+     *
+     * @param fromUserType
+     * @return
+     */
+    public Builder fromUserType(String fromUserType) {
+      this.fromUserType = fromUserType;
+      return this;
+    }
+
+    /**
+     * 发送者类型
+     *
+     * <p>示例值：user
+     *
+     * @param fromUserType {@link com.lark.oapi.service.drive.v1.enums.NoticeFromUserTypeEnum}
+     * @return
+     */
+    public Builder fromUserType(
+        com.lark.oapi.service.drive.v1.enums.NoticeFromUserTypeEnum fromUserType) {
+      this.fromUserType = fromUserType.getValue();
+      return this;
+    }
+
+    /**
      * 评论操作类型，枚举值：add_comment、add_reply
      *
      * <p>示例值：add_comment
@@ -258,6 +372,32 @@ public class Notice {
     public Builder noticeType(
         com.lark.oapi.service.drive.v1.enums.NoticeNoticeTypeEnum noticeType) {
       this.noticeType = noticeType.getValue();
+      return this;
+    }
+
+    /**
+     * 评论人是否为 Agent 用户
+     *
+     * <p>示例值：
+     *
+     * @param isFromAgent
+     * @return
+     */
+    public Builder isFromAgent(Boolean isFromAgent) {
+      this.isFromAgent = isFromAgent;
+      return this;
+    }
+
+    /**
+     * 评论人所属租户的 tenant key
+     *
+     * <p>示例值：tenant_key
+     *
+     * @param fromUserTenantKey
+     * @return
+     */
+    public Builder fromUserTenantKey(String fromUserTenantKey) {
+      this.fromUserTenantKey = fromUserTenantKey;
       return this;
     }
 

@@ -61,7 +61,7 @@ public class Note {
             reqOptions,
             "GET",
             "/open-apis/vc/v1/notes/:note_id",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -108,7 +108,7 @@ public class Note {
             reqOptions,
             "GET",
             "/open-apis/vc/v1/notes/:note_id",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

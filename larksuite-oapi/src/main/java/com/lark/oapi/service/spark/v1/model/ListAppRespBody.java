@@ -35,7 +35,7 @@ public class ListAppRespBody {
   /**
    * 是否存在更多数据。true表示还有未返回的数据，false表示已返回全部数据
    *
-   * <p>示例值：true
+   * <p>示例值：
    */
   @SerializedName("has_more")
   private Boolean hasMore;

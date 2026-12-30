@@ -18,34 +18,38 @@ import com.lark.oapi.core.annotation.Query;
 
 public class ListApplicationReq {
   /**
-   * 按流程过滤
+   * 招聘流程
+   * ID，可通过[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)接口中的「流程
+   * ID」获取
    *
-   * <p>示例值：212121
+   * <p>示例值：6960663240925956554
    */
   @Query
   @SerializedName("process_id")
   private String processId;
 
   /**
-   * 按阶段过滤
+   * 招聘阶段
+   * ID，可通过[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)接口每个流程下的「阶段列表」获取;
    *
-   * <p>示例值：212121
+   * <p>示例值：614218419274131
    */
   @Query
   @SerializedName("stage_id")
   private String stageId;
 
   /**
-   * 按人才过滤
+   * 人才
+   * ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)接口获取
    *
-   * <p>示例值：123321
+   * <p>示例值：6891560630172518670
    */
   @Query
   @SerializedName("talent_id")
   private String talentId;
 
   /**
-   * 按活跃状态筛选 1=活跃投递, 2=非活跃投递, 3=全部,
+   * 投递活跃状态，不传该参数则默认为“全部”;;;**可选值有**：;- `1`：活跃投递;- `2`：非活跃投递;- `3`：全部
    *
    * <p>示例值：1
    */
@@ -54,7 +58,8 @@ public class ListApplicationReq {
   private String activeStatus;
 
   /**
-   * 职位 ID
+   * 职位
+   * ID，可通过[获取职位列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/list)接口获取
    *
    * <p>示例值：7334134355464633
    */
@@ -63,7 +68,7 @@ public class ListApplicationReq {
   private String jobId;
 
   /**
-   * 锁定状态
+   * 锁定状态，无默认值，不传该参数则不对锁定状态进行筛选
    *
    * <p>示例值：
    */
@@ -72,16 +77,16 @@ public class ListApplicationReq {
   private Integer[] lockStatus;
 
   /**
-   * 查询游标, 由上一页结果返回, 第一页不传
+   * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
    *
-   * <p>示例值：1
+   * <p>示例值：eVQrYzJBNDNONlk4VFZBZVlSdzlKdFJ4bVVHVExENDNKVHoxaVdiVnViQT0
    */
   @Query
   @SerializedName("page_token")
   private String pageToken;
 
   /**
-   * 每页限制, 每页最大不超过100
+   * 分页大小;;;**最大值**：200
    *
    * <p>示例值：100
    */
@@ -90,7 +95,7 @@ public class ListApplicationReq {
   private Integer pageSize;
 
   /**
-   * 最早更新时间，毫秒级时间戳
+   * 最早更新时间，毫秒时间戳
    *
    * <p>示例值：1618500278663
    */
@@ -99,7 +104,7 @@ public class ListApplicationReq {
   private String updateStartTime;
 
   /**
-   * 最晚更新时间，毫秒级时间戳
+   * 最晚更新时间，毫秒时间戳
    *
    * <p>示例值：1618500278663
    */
@@ -209,61 +214,66 @@ public class ListApplicationReq {
 
   public ListApplicationReq(Builder builder) {
     /**
-     * 按流程过滤
+     * 招聘流程
+     * ID，可通过[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)接口中的「流程
+     * ID」获取
      *
-     * <p>示例值：212121
+     * <p>示例值：6960663240925956554
      */
     this.processId = builder.processId;
     /**
-     * 按阶段过滤
+     * 招聘阶段
+     * ID，可通过[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)接口每个流程下的「阶段列表」获取;
      *
-     * <p>示例值：212121
+     * <p>示例值：614218419274131
      */
     this.stageId = builder.stageId;
     /**
-     * 按人才过滤
+     * 人才
+     * ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)接口获取
      *
-     * <p>示例值：123321
+     * <p>示例值：6891560630172518670
      */
     this.talentId = builder.talentId;
     /**
-     * 按活跃状态筛选 1=活跃投递, 2=非活跃投递, 3=全部,
+     * 投递活跃状态，不传该参数则默认为“全部”;;;**可选值有**：;- `1`：活跃投递;- `2`：非活跃投递;- `3`：全部
      *
      * <p>示例值：1
      */
     this.activeStatus = builder.activeStatus;
     /**
-     * 职位 ID
+     * 职位
+     * ID，可通过[获取职位列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/list)接口获取
      *
      * <p>示例值：7334134355464633
      */
     this.jobId = builder.jobId;
     /**
-     * 锁定状态
+     * 锁定状态，无默认值，不传该参数则不对锁定状态进行筛选
      *
      * <p>示例值：
      */
     this.lockStatus = builder.lockStatus;
     /**
-     * 查询游标, 由上一页结果返回, 第一页不传
+     * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
      *
-     * <p>示例值：1
+     * <p>示例值：eVQrYzJBNDNONlk4VFZBZVlSdzlKdFJ4bVVHVExENDNKVHoxaVdiVnViQT0
      */
     this.pageToken = builder.pageToken;
     /**
-     * 每页限制, 每页最大不超过100
+     * 分页大小;;;**最大值**：200
      *
      * <p>示例值：100
      */
     this.pageSize = builder.pageSize;
     /**
-     * 最早更新时间，毫秒级时间戳
+     * 最早更新时间，毫秒时间戳
      *
      * <p>示例值：1618500278663
      */
     this.updateStartTime = builder.updateStartTime;
     /**
-     * 最晚更新时间，毫秒级时间戳
+     * 最晚更新时间，毫秒时间戳
      *
      * <p>示例值：1618500278663
      */
@@ -277,22 +287,30 @@ public class ListApplicationReq {
   }
 
   public static class Builder {
-    private String processId; // 按流程过滤
-    private String stageId; // 按阶段过滤
-    private String talentId; // 按人才过滤
-    private String activeStatus; // 按活跃状态筛选 1=活跃投递, 2=非活跃投递, 3=全部,
-    private String jobId; // 职位 ID
-    private Integer[] lockStatus; // 锁定状态
-    private String pageToken; // 查询游标, 由上一页结果返回, 第一页不传
-    private Integer pageSize; // 每页限制, 每页最大不超过100
-    private String updateStartTime; // 最早更新时间，毫秒级时间戳
-    private String updateEndTime; // 最晚更新时间，毫秒级时间戳
+    private String processId; // 招聘流程
+    // ID，可通过[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)接口中的「流程 ID」获取
+    private String stageId; // 招聘阶段
+    // ID，可通过[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)接口每个流程下的「阶段列表」获取;
+    private String talentId; // 人才
+    // ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)接口获取
+    private String activeStatus; // 投递活跃状态，不传该参数则默认为“全部”;;;**可选值有**：;- `1`：活跃投递;- `2`：非活跃投递;- `3`：全部
+    private String jobId; // 职位
+    // ID，可通过[获取职位列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/list)接口获取
+    private Integer[] lockStatus; // 锁定状态，无默认值，不传该参数则不对锁定状态进行筛选
+    private String
+        pageToken; // 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token
+    // 获取查询结果
+    private Integer pageSize; // 分页大小;;;**最大值**：200
+    private String updateStartTime; // 最早更新时间，毫秒时间戳
+    private String updateEndTime; // 最晚更新时间，毫秒时间戳
     private String keyword; // 搜索关键词
 
     /**
-     * 按流程过滤
+     * 招聘流程
+     * ID，可通过[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)接口中的「流程
+     * ID」获取
      *
-     * <p>示例值：212121
+     * <p>示例值：6960663240925956554
      *
      * @param processId
      * @return
@@ -303,9 +321,10 @@ public class ListApplicationReq {
     }
 
     /**
-     * 按阶段过滤
+     * 招聘阶段
+     * ID，可通过[获取招聘流程信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_process/list)接口每个流程下的「阶段列表」获取;
      *
-     * <p>示例值：212121
+     * <p>示例值：614218419274131
      *
      * @param stageId
      * @return
@@ -316,9 +335,10 @@ public class ListApplicationReq {
     }
 
     /**
-     * 按人才过滤
+     * 人才
+     * ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)接口获取
      *
-     * <p>示例值：123321
+     * <p>示例值：6891560630172518670
      *
      * @param talentId
      * @return
@@ -329,7 +349,7 @@ public class ListApplicationReq {
     }
 
     /**
-     * 按活跃状态筛选 1=活跃投递, 2=非活跃投递, 3=全部,
+     * 投递活跃状态，不传该参数则默认为“全部”;;;**可选值有**：;- `1`：活跃投递;- `2`：非活跃投递;- `3`：全部
      *
      * <p>示例值：1
      *
@@ -342,7 +362,8 @@ public class ListApplicationReq {
     }
 
     /**
-     * 职位 ID
+     * 职位
+     * ID，可通过[获取职位列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/list)接口获取
      *
      * <p>示例值：7334134355464633
      *
@@ -355,7 +376,7 @@ public class ListApplicationReq {
     }
 
     /**
-     * 锁定状态
+     * 锁定状态，无默认值，不传该参数则不对锁定状态进行筛选
      *
      * <p>示例值：
      *
@@ -368,9 +389,9 @@ public class ListApplicationReq {
     }
 
     /**
-     * 查询游标, 由上一页结果返回, 第一页不传
+     * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
      *
-     * <p>示例值：1
+     * <p>示例值：eVQrYzJBNDNONlk4VFZBZVlSdzlKdFJ4bVVHVExENDNKVHoxaVdiVnViQT0
      *
      * @param pageToken
      * @return
@@ -381,7 +402,7 @@ public class ListApplicationReq {
     }
 
     /**
-     * 每页限制, 每页最大不超过100
+     * 分页大小;;;**最大值**：200
      *
      * <p>示例值：100
      *
@@ -394,7 +415,7 @@ public class ListApplicationReq {
     }
 
     /**
-     * 最早更新时间，毫秒级时间戳
+     * 最早更新时间，毫秒时间戳
      *
      * <p>示例值：1618500278663
      *
@@ -407,7 +428,7 @@ public class ListApplicationReq {
     }
 
     /**
-     * 最晚更新时间，毫秒级时间戳
+     * 最晚更新时间，毫秒时间戳
      *
      * <p>示例值：1618500278663
      *

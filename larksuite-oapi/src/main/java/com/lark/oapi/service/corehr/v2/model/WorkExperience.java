@@ -26,7 +26,7 @@ public class WorkExperience {
   private String companyName;
 
   /**
-   * 开始时间，格式："YYYY-MM-DD"
+   * 开始时间
    *
    * <p>示例值：2015-02-01
    */
@@ -34,7 +34,7 @@ public class WorkExperience {
   private String startTime;
 
   /**
-   * 结束时间，格式："YYYY-MM-DD"
+   * 结束时间
    *
    * <p>示例值：2017-02-01
    */
@@ -52,16 +52,24 @@ public class WorkExperience {
   /**
    * 工作描述
    *
-   * <p>示例值：负责岗位日常工作，遵守公司制度，确保工作按时保质完成
+   * <p>示例值：app
    */
   @SerializedName("description")
   private String description;
 
-  /** 示例值： */
+  /**
+   * 部门
+   *
+   * <p>示例值：部门名称
+   */
   @SerializedName("department")
   private String department;
 
-  /** 示例值： */
+  /**
+   * 自定义字段
+   *
+   * <p>示例值：
+   */
   @SerializedName("custom_fields")
   private ObjectFieldData[] customFields;
 
@@ -132,13 +140,13 @@ public class WorkExperience {
      */
     this.companyName = builder.companyName;
     /**
-     * 开始时间，格式："YYYY-MM-DD"
+     * 开始时间
      *
      * <p>示例值：2015-02-01
      */
     this.startTime = builder.startTime;
     /**
-     * 结束时间，格式："YYYY-MM-DD"
+     * 结束时间
      *
      * <p>示例值：2017-02-01
      */
@@ -152,12 +160,20 @@ public class WorkExperience {
     /**
      * 工作描述
      *
-     * <p>示例值：负责岗位日常工作，遵守公司制度，确保工作按时保质完成
+     * <p>示例值：app
      */
     this.description = builder.description;
-    /** 示例值： */
+    /**
+     * 部门
+     *
+     * <p>示例值：部门名称
+     */
     this.department = builder.department;
-    /** 示例值： */
+    /**
+     * 自定义字段
+     *
+     * <p>示例值：
+     */
     this.customFields = builder.customFields;
   }
 
@@ -170,14 +186,14 @@ public class WorkExperience {
     private String companyName;
 
     /**
-     * 开始时间，格式："YYYY-MM-DD"
+     * 开始时间
      *
      * <p>示例值：2015-02-01
      */
     private String startTime;
 
     /**
-     * 结束时间，格式："YYYY-MM-DD"
+     * 结束时间
      *
      * <p>示例值：2017-02-01
      */
@@ -193,14 +209,22 @@ public class WorkExperience {
     /**
      * 工作描述
      *
-     * <p>示例值：负责岗位日常工作，遵守公司制度，确保工作按时保质完成
+     * <p>示例值：app
      */
     private String description;
 
-    /** 示例值： */
+    /**
+     * 部门
+     *
+     * <p>示例值：部门名称
+     */
     private String department;
 
-    /** 示例值： */
+    /**
+     * 自定义字段
+     *
+     * <p>示例值：
+     */
     private ObjectFieldData[] customFields;
 
     /**
@@ -217,7 +241,7 @@ public class WorkExperience {
     }
 
     /**
-     * 开始时间，格式："YYYY-MM-DD"
+     * 开始时间
      *
      * <p>示例值：2015-02-01
      *
@@ -230,7 +254,7 @@ public class WorkExperience {
     }
 
     /**
-     * 结束时间，格式："YYYY-MM-DD"
+     * 结束时间
      *
      * <p>示例值：2017-02-01
      *
@@ -258,7 +282,7 @@ public class WorkExperience {
     /**
      * 工作描述
      *
-     * <p>示例值：负责岗位日常工作，遵守公司制度，确保工作按时保质完成
+     * <p>示例值：app
      *
      * @param description
      * @return
@@ -269,7 +293,9 @@ public class WorkExperience {
     }
 
     /**
-     * 示例值：
+     * 部门
+     *
+     * <p>示例值：部门名称
      *
      * @param department
      * @return
@@ -280,7 +306,9 @@ public class WorkExperience {
     }
 
     /**
-     * 示例值：
+     * 自定义字段
+     *
+     * <p>示例值：
      *
      * @param customFields
      * @return

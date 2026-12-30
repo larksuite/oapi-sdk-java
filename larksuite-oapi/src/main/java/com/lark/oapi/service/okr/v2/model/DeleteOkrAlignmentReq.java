@@ -15,9 +15,27 @@ package com.lark.oapi.service.okr.v2.model;
 
 import com.google.gson.annotations.SerializedName;
 import com.lark.oapi.core.annotation.Path;
+import com.lark.oapi.core.annotation.Query;
 import com.lark.oapi.service.okr.v2.enums.*;
 
 public class DeleteOkrAlignmentReq {
+  /**
+   * 是否删除草稿目标上的对齐
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("apply_to_draft")
+  private Boolean applyToDraft;
+
+  public Boolean getApplyToDraft() {
+    return this.applyToDraft;
+  }
+
+  public void setApplyToDraft(Boolean applyToDraft) {
+    this.applyToDraft = applyToDraft;
+  }
+
   /**
    * 对齐 ID。获取方式：调用「获取目标的对齐信息」接口获取。
    *
@@ -40,6 +58,12 @@ public class DeleteOkrAlignmentReq {
 
   public DeleteOkrAlignmentReq(Builder builder) {
     /**
+     * 是否删除草稿目标上的对齐
+     *
+     * <p>示例值：
+     */
+    this.applyToDraft = builder.applyToDraft;
+    /**
      * 对齐 ID。获取方式：调用「获取目标的对齐信息」接口获取。
      *
      * <p>示例值：7342342398472398473
@@ -48,6 +72,20 @@ public class DeleteOkrAlignmentReq {
   }
 
   public static class Builder {
+    private Boolean applyToDraft; // 是否删除草稿目标上的对齐
+
+    /**
+     * 是否删除草稿目标上的对齐
+     *
+     * <p>示例值：
+     *
+     * @param applyToDraft
+     * @return
+     */
+    public Builder applyToDraft(Boolean applyToDraft) {
+      this.applyToDraft = applyToDraft;
+      return this;
+    }
 
     private String alignmentId; // 对齐 ID。获取方式：调用「获取目标的对齐信息」接口获取。
 

@@ -89,6 +89,14 @@ public class CalendarEventSearchMeta {
   @SerializedName("summary")
   private String summary;
 
+  /**
+   * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+   *
+   * <p>示例值：false
+   */
+  @SerializedName("is_webinar")
+  private Boolean isWebinar;
+
   public String getAppLink() {
     return this.appLink;
   }
@@ -161,6 +169,14 @@ public class CalendarEventSearchMeta {
     this.summary = summary;
   }
 
+  public Boolean getIsWebinar() {
+    return this.isWebinar;
+  }
+
+  public void setIsWebinar(Boolean isWebinar) {
+    this.isWebinar = isWebinar;
+  }
+
   // builder 开始
   public CalendarEventSearchMeta() {}
 
@@ -219,6 +235,12 @@ public class CalendarEventSearchMeta {
      * <p>示例值：日程标题
      */
     this.summary = builder.summary;
+    /**
+     * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+     *
+     * <p>示例值：false
+     */
+    this.isWebinar = builder.isWebinar;
   }
 
   public static class Builder {
@@ -284,6 +306,13 @@ public class CalendarEventSearchMeta {
      * <p>示例值：日程标题
      */
     private String summary;
+
+    /**
+     * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+     *
+     * <p>示例值：false
+     */
+    private Boolean isWebinar;
 
     /**
      * 日程的 app_link，跳转到具体的某个日程。
@@ -399,6 +428,19 @@ public class CalendarEventSearchMeta {
      */
     public Builder summary(String summary) {
       this.summary = summary;
+      return this;
+    }
+
+    /**
+     * 是否为网络研讨会（webinar）日程；true 为网络研讨会，false 为普通日程。
+     *
+     * <p>示例值：false
+     *
+     * @param isWebinar
+     * @return
+     */
+    public Builder isWebinar(Boolean isWebinar) {
+      this.isWebinar = isWebinar;
       return this;
     }
 

@@ -35,7 +35,7 @@ public class GetWebsiteDeliveryTaskRespBody {
   /**
    * 状态信息，仅在任务状态（status）为失败（3）时返回
    *
-   * <p>示例值：
+   * <p>示例值：same application exist
    */
   @SerializedName("status_msg")
   private String statusMsg;
@@ -43,7 +43,7 @@ public class GetWebsiteDeliveryTaskRespBody {
   /**
    * 附加信息，在任务状态（status）为失败（3）时、且状态信息（status_msg）标识为重复投递时，返回重复投递的 ID
    *
-   * <p>示例值：
+   * <p>示例值：7100825663201052972
    */
   @SerializedName("extra_info")
   private String extraInfo;

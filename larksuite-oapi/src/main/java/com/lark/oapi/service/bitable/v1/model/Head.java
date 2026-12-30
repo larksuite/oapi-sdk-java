@@ -33,6 +33,14 @@ public class Head {
   @SerializedName("app_id")
   private String appId;
 
+  /**
+   * appid 对应的 AuthType，UAT/TAT
+   *
+   * <p>示例值：
+   */
+  @SerializedName("auth_type")
+  private String authType;
+
   public String getTenantId() {
     return this.tenantId;
   }
@@ -47,6 +55,14 @@ public class Head {
 
   public void setAppId(String appId) {
     this.appId = appId;
+  }
+
+  public String getAuthType() {
+    return this.authType;
+  }
+
+  public void setAuthType(String authType) {
+    this.authType = authType;
   }
 
   // builder 开始
@@ -65,6 +81,12 @@ public class Head {
      * <p>示例值：
      */
     this.appId = builder.appId;
+    /**
+     * appid 对应的 AuthType，UAT/TAT
+     *
+     * <p>示例值：
+     */
+    this.authType = builder.authType;
   }
 
   public static class Builder {
@@ -81,6 +103,13 @@ public class Head {
      * <p>示例值：
      */
     private String appId;
+
+    /**
+     * appid 对应的 AuthType，UAT/TAT
+     *
+     * <p>示例值：
+     */
+    private String authType;
 
     /**
      * 请求方的组织，在多租户业务中使用
@@ -105,6 +134,19 @@ public class Head {
      */
     public Builder appId(String appId) {
       this.appId = appId;
+      return this;
+    }
+
+    /**
+     * appid 对应的 AuthType，UAT/TAT
+     *
+     * <p>示例值：
+     *
+     * @param authType
+     * @return
+     */
+    public Builder authType(String authType) {
+      this.authType = authType;
       return this;
     }
 

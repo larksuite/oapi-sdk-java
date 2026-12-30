@@ -57,7 +57,7 @@ public class TalentEducationInfo {
   private String startTime;
 
   /**
-   * 结束时间（历史字段） ,如果是至今传值 -1，传输「至今」投递进入系统后可正常查看字段，但进入编辑态后需要修改为一个具体时间
+   * 结束时间
    *
    * <p>示例值：1994-01
    */
@@ -227,7 +227,7 @@ public class TalentEducationInfo {
      */
     this.startTime = builder.startTime;
     /**
-     * 结束时间（历史字段） ,如果是至今传值 -1，传输「至今」投递进入系统后可正常查看字段，但进入编辑态后需要修改为一个具体时间
+     * 结束时间
      *
      * <p>示例值：1994-01
      */
@@ -301,7 +301,7 @@ public class TalentEducationInfo {
     private String startTime;
 
     /**
-     * 结束时间（历史字段） ,如果是至今传值 -1，传输「至今」投递进入系统后可正常查看字段，但进入编辑态后需要修改为一个具体时间
+     * 结束时间
      *
      * <p>示例值：1994-01
      */
@@ -408,7 +408,7 @@ public class TalentEducationInfo {
     }
 
     /**
-     * 结束时间（历史字段） ,如果是至今传值 -1，传输「至今」投递进入系统后可正常查看字段，但进入编辑态后需要修改为一个具体时间
+     * 结束时间
      *
      * <p>示例值：1994-01
      *

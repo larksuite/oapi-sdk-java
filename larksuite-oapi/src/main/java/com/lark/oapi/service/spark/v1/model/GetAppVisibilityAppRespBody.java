@@ -56,9 +56,21 @@ public class GetAppVisibilityAppRespBody {
   @SerializedName("apply_config")
   private ApplyConfig applyConfig;
 
-  /** 示例值：true */
+  /**
+   * 控制访问应用是否需要用户登录
+   *
+   * <p>示例值：true
+   */
   @SerializedName("require_login")
   private Boolean requireLogin;
+
+  /**
+   * 谁可以添加、移除可访问用户；0 为可访问用户，1 为可开发用户，2 为可管理用户。
+   *
+   * <p>示例值：0
+   */
+  @SerializedName("share_scope_type")
+  private Integer shareScopeType;
 
   public String getScope() {
     return this.scope;
@@ -106,5 +118,13 @@ public class GetAppVisibilityAppRespBody {
 
   public void setRequireLogin(Boolean requireLogin) {
     this.requireLogin = requireLogin;
+  }
+
+  public Integer getShareScopeType() {
+    return this.shareScopeType;
+  }
+
+  public void setShareScopeType(Integer shareScopeType) {
+    this.shareScopeType = shareScopeType;
   }
 }

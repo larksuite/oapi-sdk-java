@@ -61,7 +61,7 @@ public class Section {
             reqOptions,
             "POST",
             "/open-apis/task/v2/sections",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -107,7 +107,7 @@ public class Section {
             reqOptions,
             "POST",
             "/open-apis/task/v2/sections",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -157,7 +157,7 @@ public class Section {
             reqOptions,
             "DELETE",
             "/open-apis/task/v2/sections/:section_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -204,7 +204,7 @@ public class Section {
             reqOptions,
             "DELETE",
             "/open-apis/task/v2/sections/:section_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -253,7 +253,7 @@ public class Section {
             reqOptions,
             "GET",
             "/open-apis/task/v2/sections/:section_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -300,7 +300,7 @@ public class Section {
             reqOptions,
             "GET",
             "/open-apis/task/v2/sections/:section_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -349,7 +349,7 @@ public class Section {
             reqOptions,
             "GET",
             "/open-apis/task/v2/sections",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -396,7 +396,7 @@ public class Section {
             reqOptions,
             "GET",
             "/open-apis/task/v2/sections",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -448,7 +448,7 @@ public class Section {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/sections/:section_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -498,7 +498,7 @@ public class Section {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/sections/:section_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -547,7 +547,7 @@ public class Section {
             reqOptions,
             "GET",
             "/open-apis/task/v2/sections/:section_guid/tasks",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -594,7 +594,7 @@ public class Section {
             reqOptions,
             "GET",
             "/open-apis/task/v2/sections/:section_guid/tasks",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

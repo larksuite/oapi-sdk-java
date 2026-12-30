@@ -42,7 +42,8 @@ public class AppTableFieldForList {
   private AppTableFieldProperty property;
 
   /**
-   * 字段的描述。可能是数组或字符串类型。由请求参数 `text_field_as_array` 决定。
+   * 字段的描述。可能是数组或字符串类型。由请求参数 `text_field_as_array` 决定。 Union candidates: string. Caller supplies
+   * business discriminator fields.
    *
    * <p>示例值：
    */

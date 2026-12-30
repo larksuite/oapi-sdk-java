@@ -57,6 +57,14 @@ public class UpdateResultEcoBackgroundCheckReqBody {
   @SerializedName("report_file_list")
   private EcoBackgroundCheckReportFile[] reportFileList;
 
+  /**
+   * 信息披露文本列表，数组顺序为展示顺序
+   *
+   * <p>示例值：
+   */
+  @SerializedName("information_disclosure")
+  private String[] informationDisclosure;
+
   public String getBackgroundCheckId() {
     return this.backgroundCheckId;
   }
@@ -97,6 +105,14 @@ public class UpdateResultEcoBackgroundCheckReqBody {
     this.reportFileList = reportFileList;
   }
 
+  public String[] getInformationDisclosure() {
+    return this.informationDisclosure;
+  }
+
+  public void setInformationDisclosure(String[] informationDisclosure) {
+    this.informationDisclosure = informationDisclosure;
+  }
+
   // builder 开始
   public UpdateResultEcoBackgroundCheckReqBody() {}
 
@@ -132,6 +148,12 @@ public class UpdateResultEcoBackgroundCheckReqBody {
      * <p>示例值：
      */
     this.reportFileList = builder.reportFileList;
+    /**
+     * 信息披露文本列表，数组顺序为展示顺序
+     *
+     * <p>示例值：
+     */
+    this.informationDisclosure = builder.informationDisclosure;
   }
 
   public static class Builder {
@@ -170,6 +192,13 @@ public class UpdateResultEcoBackgroundCheckReqBody {
      * <p>示例值：
      */
     private EcoBackgroundCheckReportFile[] reportFileList;
+
+    /**
+     * 信息披露文本列表，数组顺序为展示顺序
+     *
+     * <p>示例值：
+     */
+    private String[] informationDisclosure;
 
     /**
      * 背调
@@ -234,6 +263,19 @@ public class UpdateResultEcoBackgroundCheckReqBody {
      */
     public Builder reportFileList(EcoBackgroundCheckReportFile[] reportFileList) {
       this.reportFileList = reportFileList;
+      return this;
+    }
+
+    /**
+     * 信息披露文本列表，数组顺序为展示顺序
+     *
+     * <p>示例值：
+     *
+     * @param informationDisclosure
+     * @return
+     */
+    public Builder informationDisclosure(String[] informationDisclosure) {
+      this.informationDisclosure = informationDisclosure;
       return this;
     }
 

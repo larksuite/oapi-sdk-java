@@ -85,7 +85,6 @@ public enum CompositeShapeCompositeShapeTypeEnum {
   CONTROL("control"), // 控制
   ENTITY("entity"), // 实体
   DATABASE("data_base"), // 数据库
-  BOUNDARY1("boundary"), // 边界
   QUEUE("queue"), // 队列
   COLLECTION("collection"), // 集合
   ACTORLIFELINE("actor_lifeline"), // 角色生命线

@@ -20,7 +20,7 @@ public class OpenApiAnalyticsDataSeries {
   /**
    * 指标类型
    *
-   * <p>示例值：
+   * <p>示例值：TOTAL_USER , ACTIVE_USER, NEW_USER, PAGE_VIEW
    */
   @SerializedName("metric_type")
   private String metricType;
@@ -56,7 +56,7 @@ public class OpenApiAnalyticsDataSeries {
     /**
      * 指标类型
      *
-     * <p>示例值：
+     * <p>示例值：TOTAL_USER , ACTIVE_USER, NEW_USER, PAGE_VIEW
      */
     this.metricType = builder.metricType;
     /**
@@ -71,7 +71,7 @@ public class OpenApiAnalyticsDataSeries {
     /**
      * 指标类型
      *
-     * <p>示例值：
+     * <p>示例值：TOTAL_USER , ACTIVE_USER, NEW_USER, PAGE_VIEW
      */
     private String metricType;
 
@@ -85,7 +85,7 @@ public class OpenApiAnalyticsDataSeries {
     /**
      * 指标类型
      *
-     * <p>示例值：
+     * <p>示例值：TOTAL_USER , ACTIVE_USER, NEW_USER, PAGE_VIEW
      *
      * @param metricType
      * @return
@@ -98,7 +98,7 @@ public class OpenApiAnalyticsDataSeries {
     /**
      * 指标类型
      *
-     * <p>示例值：
+     * <p>示例值：TOTAL_USER , ACTIVE_USER, NEW_USER, PAGE_VIEW
      *
      * @param metricType {@link
      *     com.lark.oapi.service.spark.v1.enums.OpenApiAnalyticsDataSeriesMetricTypeEnum}

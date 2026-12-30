@@ -215,6 +215,14 @@ public class GetChatRespBody {
   private String botCount;
 
   /**
+   * 群内数字员工（Agent Employee）数量，计入 user_count；人数不可见时为 "-1"，仅返回最小信息时为 "0"
+   *
+   * <p>示例值：2
+   */
+  @SerializedName("agent_count")
+  private String agentCount;
+
+  /**
    * 群标签
    *
    * <p>示例值：
@@ -468,6 +476,14 @@ public class GetChatRespBody {
 
   public void setBotCount(String botCount) {
     this.botCount = botCount;
+  }
+
+  public String getAgentCount() {
+    return this.agentCount;
+  }
+
+  public void setAgentCount(String agentCount) {
+    this.agentCount = agentCount;
   }
 
   public String[] getLabels() {

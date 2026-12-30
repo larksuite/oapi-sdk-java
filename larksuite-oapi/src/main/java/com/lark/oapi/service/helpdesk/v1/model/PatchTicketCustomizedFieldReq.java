@@ -20,9 +20,9 @@ import com.lark.oapi.service.helpdesk.v1.enums.*;
 
 public class PatchTicketCustomizedFieldReq {
   /**
-   * ticket customized field id
+   * 工单自定义字段ID
    *
-   * <p>示例值：6834320707288072194
+   * <p>示例值：6948728206392295444
    */
   @Path
   @SerializedName("ticket_customized_field_id")
@@ -51,9 +51,9 @@ public class PatchTicketCustomizedFieldReq {
 
   public PatchTicketCustomizedFieldReq(Builder builder) {
     /**
-     * ticket customized field id
+     * 工单自定义字段ID
      *
-     * <p>示例值：6834320707288072194
+     * <p>示例值：6948728206392295444
      */
     this.ticketCustomizedFieldId = builder.ticketCustomizedFieldId;
     this.body = builder.body;
@@ -61,12 +61,12 @@ public class PatchTicketCustomizedFieldReq {
 
   public static class Builder {
 
-    private String ticketCustomizedFieldId; // ticket customized field id
+    private String ticketCustomizedFieldId; // 工单自定义字段ID
 
     /**
-     * ticket customized field id
+     * 工单自定义字段ID
      *
-     * <p>示例值：6834320707288072194
+     * <p>示例值：6948728206392295444
      *
      * @param ticketCustomizedFieldId
      * @return

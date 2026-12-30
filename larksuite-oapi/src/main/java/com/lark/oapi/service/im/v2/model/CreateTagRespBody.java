@@ -24,27 +24,11 @@ public class CreateTagRespBody {
   @SerializedName("id")
   private String id;
 
-  /**
-   * 创建失败原因
-   *
-   * <p>示例值：
-   */
-  @SerializedName("create_tag_fail_reason")
-  private CreateTagFailReason createTagFailReason;
-
   public String getId() {
     return this.id;
   }
 
   public void setId(String id) {
     this.id = id;
-  }
-
-  public CreateTagFailReason getCreateTagFailReason() {
-    return this.createTagFailReason;
-  }
-
-  public void setCreateTagFailReason(CreateTagFailReason createTagFailReason) {
-    this.createTagFailReason = createTagFailReason;
   }
 }

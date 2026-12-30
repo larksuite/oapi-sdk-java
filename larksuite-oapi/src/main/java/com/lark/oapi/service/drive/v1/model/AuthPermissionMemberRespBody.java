@@ -24,11 +24,27 @@ public class AuthPermissionMemberRespBody {
   @SerializedName("auth_result")
   private Boolean authResult;
 
+  /**
+   * 文档所有者的用户 ID，类型由 user_id_type 指定；仅在无权限场景且满足安全校验条件下返回
+   *
+   * <p>示例值：ou_00000000000000000000000000000000
+   */
+  @SerializedName("owner_id")
+  private String ownerId;
+
   public Boolean getAuthResult() {
     return this.authResult;
   }
 
   public void setAuthResult(Boolean authResult) {
     this.authResult = authResult;
+  }
+
+  public String getOwnerId() {
+    return this.ownerId;
+  }
+
+  public void setOwnerId(String ownerId) {
+    this.ownerId = ownerId;
   }
 }

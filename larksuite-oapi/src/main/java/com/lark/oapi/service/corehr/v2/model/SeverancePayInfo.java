@@ -265,6 +265,38 @@ public class SeverancePayInfo {
   @SerializedName("severance_pay_calculate_explanation")
   private String severancePayCalculateExplanation;
 
+  /**
+   * 经济补偿系数单位
+   *
+   * <p>示例值：
+   */
+  @SerializedName("standard_compensation_unit")
+  private Enum standardCompensationUnit;
+
+  /**
+   * 代通知金系数单位
+   *
+   * <p>示例值：
+   */
+  @SerializedName("other_compensation_unit")
+  private Enum otherCompensationUnit;
+
+  /**
+   * 超额补偿系数单位
+   *
+   * <p>示例值：
+   */
+  @SerializedName("exceeding_compensation_unit")
+  private Enum exceedingCompensationUnit;
+
+  /**
+   * 其他浮动系数单位
+   *
+   * <p>示例值：
+   */
+  @SerializedName("other_floating_unit")
+  private Enum otherFloatingUnit;
+
   public Enum getSeverancePayType() {
     return this.severancePayType;
   }
@@ -513,6 +545,38 @@ public class SeverancePayInfo {
     this.severancePayCalculateExplanation = severancePayCalculateExplanation;
   }
 
+  public Enum getStandardCompensationUnit() {
+    return this.standardCompensationUnit;
+  }
+
+  public void setStandardCompensationUnit(Enum standardCompensationUnit) {
+    this.standardCompensationUnit = standardCompensationUnit;
+  }
+
+  public Enum getOtherCompensationUnit() {
+    return this.otherCompensationUnit;
+  }
+
+  public void setOtherCompensationUnit(Enum otherCompensationUnit) {
+    this.otherCompensationUnit = otherCompensationUnit;
+  }
+
+  public Enum getExceedingCompensationUnit() {
+    return this.exceedingCompensationUnit;
+  }
+
+  public void setExceedingCompensationUnit(Enum exceedingCompensationUnit) {
+    this.exceedingCompensationUnit = exceedingCompensationUnit;
+  }
+
+  public Enum getOtherFloatingUnit() {
+    return this.otherFloatingUnit;
+  }
+
+  public void setOtherFloatingUnit(Enum otherFloatingUnit) {
+    this.otherFloatingUnit = otherFloatingUnit;
+  }
+
   // builder 开始
   public SeverancePayInfo() {}
 
@@ -703,6 +767,30 @@ public class SeverancePayInfo {
      * <p>示例值：补偿金信息说明
      */
     this.severancePayCalculateExplanation = builder.severancePayCalculateExplanation;
+    /**
+     * 经济补偿系数单位
+     *
+     * <p>示例值：
+     */
+    this.standardCompensationUnit = builder.standardCompensationUnit;
+    /**
+     * 代通知金系数单位
+     *
+     * <p>示例值：
+     */
+    this.otherCompensationUnit = builder.otherCompensationUnit;
+    /**
+     * 超额补偿系数单位
+     *
+     * <p>示例值：
+     */
+    this.exceedingCompensationUnit = builder.exceedingCompensationUnit;
+    /**
+     * 其他浮动系数单位
+     *
+     * <p>示例值：
+     */
+    this.otherFloatingUnit = builder.otherFloatingUnit;
   }
 
   public static class Builder {
@@ -922,6 +1010,34 @@ public class SeverancePayInfo {
      * <p>示例值：补偿金信息说明
      */
     private String severancePayCalculateExplanation;
+
+    /**
+     * 经济补偿系数单位
+     *
+     * <p>示例值：
+     */
+    private Enum standardCompensationUnit;
+
+    /**
+     * 代通知金系数单位
+     *
+     * <p>示例值：
+     */
+    private Enum otherCompensationUnit;
+
+    /**
+     * 超额补偿系数单位
+     *
+     * <p>示例值：
+     */
+    private Enum exceedingCompensationUnit;
+
+    /**
+     * 其他浮动系数单位
+     *
+     * <p>示例值：
+     */
+    private Enum otherFloatingUnit;
 
     /**
      * 补偿类型
@@ -1323,6 +1439,58 @@ public class SeverancePayInfo {
      */
     public Builder severancePayCalculateExplanation(String severancePayCalculateExplanation) {
       this.severancePayCalculateExplanation = severancePayCalculateExplanation;
+      return this;
+    }
+
+    /**
+     * 经济补偿系数单位
+     *
+     * <p>示例值：
+     *
+     * @param standardCompensationUnit
+     * @return
+     */
+    public Builder standardCompensationUnit(Enum standardCompensationUnit) {
+      this.standardCompensationUnit = standardCompensationUnit;
+      return this;
+    }
+
+    /**
+     * 代通知金系数单位
+     *
+     * <p>示例值：
+     *
+     * @param otherCompensationUnit
+     * @return
+     */
+    public Builder otherCompensationUnit(Enum otherCompensationUnit) {
+      this.otherCompensationUnit = otherCompensationUnit;
+      return this;
+    }
+
+    /**
+     * 超额补偿系数单位
+     *
+     * <p>示例值：
+     *
+     * @param exceedingCompensationUnit
+     * @return
+     */
+    public Builder exceedingCompensationUnit(Enum exceedingCompensationUnit) {
+      this.exceedingCompensationUnit = exceedingCompensationUnit;
+      return this;
+    }
+
+    /**
+     * 其他浮动系数单位
+     *
+     * <p>示例值：
+     *
+     * @param otherFloatingUnit
+     * @return
+     */
+    public Builder otherFloatingUnit(Enum otherFloatingUnit) {
+      this.otherFloatingUnit = otherFloatingUnit;
       return this;
     }
 

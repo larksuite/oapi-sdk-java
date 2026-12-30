@@ -17,23 +17,26 @@ import com.google.gson.annotations.SerializedName;
 
 public class CreateApplicationReqBody {
   /**
-   * 人才ID
+   * 人才
+   * ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)获取
    *
-   * <p>示例值：12312312312
+   * <p>示例值：6889020179456689671
    */
   @SerializedName("talent_id")
   private String talentId;
 
   /**
-   * 职位ID
+   * 职位
+   * ID，可通过[获取职位列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/list)获取
    *
-   * <p>示例值：12312312312
+   * <p>示例值：6889330484657424647
    */
   @SerializedName("job_id")
   private String jobId;
 
   /**
-   * 人员ID
+   * 人员 ID，与入参 `user_id_type`
+   * 类型一致。;;**注意**：;若投递来源为属于「员工转岗」或「实习生转正」时必填，创建投递成功后会将该员工和对应人才进行绑定；创建其他来源投递时，不会进行人员与人才绑定。
    *
    * <p>示例值：6930815272790114324
    */
@@ -41,7 +44,8 @@ public class CreateApplicationReqBody {
   private String userId;
 
   /**
-   * 简历来源 ID，可通过获取简历来源列表接口查询。若简历来源类型属于「员工转岗」或「实习生转正」，人才需处于已入职状态。
+   * 简历来源
+   * ID，可通过[获取简历来源列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/resume_source/list)获取;
    *
    * <p>示例值：7115289562569591070
    */
@@ -49,7 +53,7 @@ public class CreateApplicationReqBody {
   private String resumeSourceId;
 
   /**
-   * 意向投递城市列表，可从「获取职位信息」返回的工作地点列表获取
+   * 意向投递城市列表，可通过[查询地点列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/query);获取到对应的城市编码
    *
    * <p>示例值：
    */
@@ -117,31 +121,35 @@ public class CreateApplicationReqBody {
 
   public CreateApplicationReqBody(Builder builder) {
     /**
-     * 人才ID
+     * 人才
+     * ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)获取
      *
-     * <p>示例值：12312312312
+     * <p>示例值：6889020179456689671
      */
     this.talentId = builder.talentId;
     /**
-     * 职位ID
+     * 职位
+     * ID，可通过[获取职位列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/list)获取
      *
-     * <p>示例值：12312312312
+     * <p>示例值：6889330484657424647
      */
     this.jobId = builder.jobId;
     /**
-     * 人员ID
+     * 人员 ID，与入参 `user_id_type`
+     * 类型一致。;;**注意**：;若投递来源为属于「员工转岗」或「实习生转正」时必填，创建投递成功后会将该员工和对应人才进行绑定；创建其他来源投递时，不会进行人员与人才绑定。
      *
      * <p>示例值：6930815272790114324
      */
     this.userId = builder.userId;
     /**
-     * 简历来源 ID，可通过获取简历来源列表接口查询。若简历来源类型属于「员工转岗」或「实习生转正」，人才需处于已入职状态。
+     * 简历来源
+     * ID，可通过[获取简历来源列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/resume_source/list)获取;
      *
      * <p>示例值：7115289562569591070
      */
     this.resumeSourceId = builder.resumeSourceId;
     /**
-     * 意向投递城市列表，可从「获取职位信息」返回的工作地点列表获取
+     * 意向投递城市列表，可通过[查询地点列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/query);获取到对应的城市编码
      *
      * <p>示例值：
      */
@@ -156,35 +164,39 @@ public class CreateApplicationReqBody {
 
   public static class Builder {
     /**
-     * 人才ID
+     * 人才
+     * ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)获取
      *
-     * <p>示例值：12312312312
+     * <p>示例值：6889020179456689671
      */
     private String talentId;
 
     /**
-     * 职位ID
+     * 职位
+     * ID，可通过[获取职位列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/list)获取
      *
-     * <p>示例值：12312312312
+     * <p>示例值：6889330484657424647
      */
     private String jobId;
 
     /**
-     * 人员ID
+     * 人员 ID，与入参 `user_id_type`
+     * 类型一致。;;**注意**：;若投递来源为属于「员工转岗」或「实习生转正」时必填，创建投递成功后会将该员工和对应人才进行绑定；创建其他来源投递时，不会进行人员与人才绑定。
      *
      * <p>示例值：6930815272790114324
      */
     private String userId;
 
     /**
-     * 简历来源 ID，可通过获取简历来源列表接口查询。若简历来源类型属于「员工转岗」或「实习生转正」，人才需处于已入职状态。
+     * 简历来源
+     * ID，可通过[获取简历来源列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/resume_source/list)获取;
      *
      * <p>示例值：7115289562569591070
      */
     private String resumeSourceId;
 
     /**
-     * 意向投递城市列表，可从「获取职位信息」返回的工作地点列表获取
+     * 意向投递城市列表，可通过[查询地点列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/query);获取到对应的城市编码
      *
      * <p>示例值：
      */
@@ -198,9 +210,10 @@ public class CreateApplicationReqBody {
     private Integer deliveryType;
 
     /**
-     * 人才ID
+     * 人才
+     * ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)获取
      *
-     * <p>示例值：12312312312
+     * <p>示例值：6889020179456689671
      *
      * @param talentId
      * @return
@@ -211,9 +224,10 @@ public class CreateApplicationReqBody {
     }
 
     /**
-     * 职位ID
+     * 职位
+     * ID，可通过[获取职位列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/list)获取
      *
-     * <p>示例值：12312312312
+     * <p>示例值：6889330484657424647
      *
      * @param jobId
      * @return
@@ -224,7 +238,8 @@ public class CreateApplicationReqBody {
     }
 
     /**
-     * 人员ID
+     * 人员 ID，与入参 `user_id_type`
+     * 类型一致。;;**注意**：;若投递来源为属于「员工转岗」或「实习生转正」时必填，创建投递成功后会将该员工和对应人才进行绑定；创建其他来源投递时，不会进行人员与人才绑定。
      *
      * <p>示例值：6930815272790114324
      *
@@ -237,7 +252,8 @@ public class CreateApplicationReqBody {
     }
 
     /**
-     * 简历来源 ID，可通过获取简历来源列表接口查询。若简历来源类型属于「员工转岗」或「实习生转正」，人才需处于已入职状态。
+     * 简历来源
+     * ID，可通过[获取简历来源列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/resume_source/list)获取;
      *
      * <p>示例值：7115289562569591070
      *
@@ -250,7 +266,7 @@ public class CreateApplicationReqBody {
     }
 
     /**
-     * 意向投递城市列表，可从「获取职位信息」返回的工作地点列表获取
+     * 意向投递城市列表，可通过[查询地点列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/query);获取到对应的城市编码
      *
      * <p>示例值：
      *

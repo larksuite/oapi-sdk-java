@@ -49,6 +49,14 @@ public class LumpSumPaymentOperateResult {
   @SerializedName("message")
   private String message;
 
+  /**
+   * 操作的明细结果
+   *
+   * <p>示例值：
+   */
+  @SerializedName("detail_results")
+  private LumpSumPaymentDetailOperateResult[] detailResults;
+
   public String getId() {
     return this.id;
   }
@@ -81,6 +89,14 @@ public class LumpSumPaymentOperateResult {
     this.message = message;
   }
 
+  public LumpSumPaymentDetailOperateResult[] getDetailResults() {
+    return this.detailResults;
+  }
+
+  public void setDetailResults(LumpSumPaymentDetailOperateResult[] detailResults) {
+    this.detailResults = detailResults;
+  }
+
   // builder 开始
   public LumpSumPaymentOperateResult() {}
 
@@ -109,6 +125,12 @@ public class LumpSumPaymentOperateResult {
      * <p>示例值：uqniue id conflict
      */
     this.message = builder.message;
+    /**
+     * 操作的明细结果
+     *
+     * <p>示例值：
+     */
+    this.detailResults = builder.detailResults;
   }
 
   public static class Builder {
@@ -139,6 +161,13 @@ public class LumpSumPaymentOperateResult {
      * <p>示例值：uqniue id conflict
      */
     private String message;
+
+    /**
+     * 操作的明细结果
+     *
+     * <p>示例值：
+     */
+    private LumpSumPaymentDetailOperateResult[] detailResults;
 
     /**
      * 操作的记录的 id
@@ -204,6 +233,19 @@ public class LumpSumPaymentOperateResult {
      */
     public Builder message(String message) {
       this.message = message;
+      return this;
+    }
+
+    /**
+     * 操作的明细结果
+     *
+     * <p>示例值：
+     *
+     * @param detailResults
+     * @return
+     */
+    public Builder detailResults(LumpSumPaymentDetailOperateResult[] detailResults) {
+      this.detailResults = detailResults;
       return this;
     }
 

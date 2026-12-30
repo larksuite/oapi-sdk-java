@@ -424,7 +424,7 @@ public class Talent {
   }
 
   /**
-   * ，
+   * 获取人才信息，根据人才 ID 获取人才信息。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=talent&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=talent&version=v1</a>
@@ -471,7 +471,7 @@ public class Talent {
   }
 
   /**
-   * ，
+   * 获取人才信息，根据人才 ID 获取人才信息。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=talent&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=talent&version=v1</a>

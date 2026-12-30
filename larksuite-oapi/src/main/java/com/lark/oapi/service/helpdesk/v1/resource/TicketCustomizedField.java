@@ -36,7 +36,7 @@ public class TicketCustomizedField {
   }
 
   /**
-   * ，create ticket customized field
+   * 创建工单自定义字段，该接口用于创建自定义字段
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=helpdesk&resource=ticket_customized_field&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=helpdesk&resource=ticket_customized_field&version=v1</a>
@@ -86,7 +86,7 @@ public class TicketCustomizedField {
   }
 
   /**
-   * ，create ticket customized field
+   * 创建工单自定义字段，该接口用于创建自定义字段
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=helpdesk&resource=ticket_customized_field&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=helpdesk&resource=ticket_customized_field&version=v1</a>
@@ -238,7 +238,7 @@ public class TicketCustomizedField {
   }
 
   /**
-   * ，get ticket customized field
+   * 获取工单自定义字段，该接口用于获取工单自定义字段详情。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=helpdesk&resource=ticket_customized_field&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=helpdesk&resource=ticket_customized_field&version=v1</a>
@@ -288,7 +288,7 @@ public class TicketCustomizedField {
   }
 
   /**
-   * ，get ticket customized field
+   * 获取工单自定义字段，该接口用于获取工单自定义字段详情。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=helpdesk&resource=ticket_customized_field&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=helpdesk&resource=ticket_customized_field&version=v1</a>
@@ -335,7 +335,7 @@ public class TicketCustomizedField {
   }
 
   /**
-   * ，list the ticket customized fields
+   * 获取全部工单自定义字段，该接口用于获取全部工单自定义字段。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=ticket_customized_field&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=ticket_customized_field&version=v1</a>
@@ -385,7 +385,7 @@ public class TicketCustomizedField {
   }
 
   /**
-   * ，list the ticket customized fields
+   * 获取全部工单自定义字段，该接口用于获取全部工单自定义字段。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=ticket_customized_field&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=ticket_customized_field&version=v1</a>
@@ -432,7 +432,7 @@ public class TicketCustomizedField {
   }
 
   /**
-   * ，update the ticket customized field
+   * 更新工单自定义字段，该接口用于更新自定义字段。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=patch&project=helpdesk&resource=ticket_customized_field&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=patch&project=helpdesk&resource=ticket_customized_field&version=v1</a>
@@ -482,7 +482,7 @@ public class TicketCustomizedField {
   }
 
   /**
-   * ，update the ticket customized field
+   * 更新工单自定义字段，该接口用于更新自定义字段。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=patch&project=helpdesk&resource=ticket_customized_field&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=patch&project=helpdesk&resource=ticket_customized_field&version=v1</a>

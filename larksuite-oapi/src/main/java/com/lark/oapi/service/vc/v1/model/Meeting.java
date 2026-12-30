@@ -145,6 +145,38 @@ public class Meeting {
   @SerializedName("note_id")
   private String noteId;
 
+  /**
+   * 会议详情页链接
+   *
+   * <p>示例值：https://applink.feishu.cn/client/vctab/open?source=chat&action=detail&meetingId=1000000000000001
+   */
+  @SerializedName("app_link")
+  private String appLink;
+
+  /**
+   * 日程id
+   *
+   * <p>示例值：4dcb34cd-dbde-4fg7-a7b2-6c8dd3ca559_0
+   */
+  @SerializedName("calendar_event_id")
+  private String calendarEventId;
+
+  /**
+   * 会议已绑定的聊天 ID（oc_ 格式）。未绑定时不返回；仅查询已存储绑定，不创建聊天、不修改成员、不校验 IM 访问权限，会后仍可查询。
+   *
+   * <p>示例值：oc_xxx
+   */
+  @SerializedName("chat_id")
+  private String chatId;
+
+  /**
+   * 是否存在相对当前请求操作者的外部参会实体
+   *
+   * <p>示例值：
+   */
+  @SerializedName("is_external_to_operator")
+  private Boolean isExternalToOperator;
+
   public String getId() {
     return this.id;
   }
@@ -273,6 +305,38 @@ public class Meeting {
     this.noteId = noteId;
   }
 
+  public String getAppLink() {
+    return this.appLink;
+  }
+
+  public void setAppLink(String appLink) {
+    this.appLink = appLink;
+  }
+
+  public String getCalendarEventId() {
+    return this.calendarEventId;
+  }
+
+  public void setCalendarEventId(String calendarEventId) {
+    this.calendarEventId = calendarEventId;
+  }
+
+  public String getChatId() {
+    return this.chatId;
+  }
+
+  public void setChatId(String chatId) {
+    this.chatId = chatId;
+  }
+
+  public Boolean getIsExternalToOperator() {
+    return this.isExternalToOperator;
+  }
+
+  public void setIsExternalToOperator(Boolean isExternalToOperator) {
+    this.isExternalToOperator = isExternalToOperator;
+  }
+
   // builder 开始
   public Meeting() {}
 
@@ -373,6 +437,30 @@ public class Meeting {
      * <p>示例值：6943848821689040898
      */
     this.noteId = builder.noteId;
+    /**
+     * 会议详情页链接
+     *
+     * <p>示例值：https://applink.feishu.cn/client/vctab/open?source=chat&action=detail&meetingId=1000000000000001
+     */
+    this.appLink = builder.appLink;
+    /**
+     * 日程id
+     *
+     * <p>示例值：4dcb34cd-dbde-4fg7-a7b2-6c8dd3ca559_0
+     */
+    this.calendarEventId = builder.calendarEventId;
+    /**
+     * 会议已绑定的聊天 ID（oc_ 格式）。未绑定时不返回；仅查询已存储绑定，不创建聊天、不修改成员、不校验 IM 访问权限，会后仍可查询。
+     *
+     * <p>示例值：oc_xxx
+     */
+    this.chatId = builder.chatId;
+    /**
+     * 是否存在相对当前请求操作者的外部参会实体
+     *
+     * <p>示例值：
+     */
+    this.isExternalToOperator = builder.isExternalToOperator;
   }
 
   public static class Builder {
@@ -487,6 +575,34 @@ public class Meeting {
      * <p>示例值：6943848821689040898
      */
     private String noteId;
+
+    /**
+     * 会议详情页链接
+     *
+     * <p>示例值：https://applink.feishu.cn/client/vctab/open?source=chat&action=detail&meetingId=1000000000000001
+     */
+    private String appLink;
+
+    /**
+     * 日程id
+     *
+     * <p>示例值：4dcb34cd-dbde-4fg7-a7b2-6c8dd3ca559_0
+     */
+    private String calendarEventId;
+
+    /**
+     * 会议已绑定的聊天 ID（oc_ 格式）。未绑定时不返回；仅查询已存储绑定，不创建聊天、不修改成员、不校验 IM 访问权限，会后仍可查询。
+     *
+     * <p>示例值：oc_xxx
+     */
+    private String chatId;
+
+    /**
+     * 是否存在相对当前请求操作者的外部参会实体
+     *
+     * <p>示例值：
+     */
+    private Boolean isExternalToOperator;
 
     /**
      * 会议ID
@@ -706,6 +822,58 @@ public class Meeting {
      */
     public Builder noteId(String noteId) {
       this.noteId = noteId;
+      return this;
+    }
+
+    /**
+     * 会议详情页链接
+     *
+     * <p>示例值：https://applink.feishu.cn/client/vctab/open?source=chat&action=detail&meetingId=1000000000000001
+     *
+     * @param appLink
+     * @return
+     */
+    public Builder appLink(String appLink) {
+      this.appLink = appLink;
+      return this;
+    }
+
+    /**
+     * 日程id
+     *
+     * <p>示例值：4dcb34cd-dbde-4fg7-a7b2-6c8dd3ca559_0
+     *
+     * @param calendarEventId
+     * @return
+     */
+    public Builder calendarEventId(String calendarEventId) {
+      this.calendarEventId = calendarEventId;
+      return this;
+    }
+
+    /**
+     * 会议已绑定的聊天 ID（oc_ 格式）。未绑定时不返回；仅查询已存储绑定，不创建聊天、不修改成员、不校验 IM 访问权限，会后仍可查询。
+     *
+     * <p>示例值：oc_xxx
+     *
+     * @param chatId
+     * @return
+     */
+    public Builder chatId(String chatId) {
+      this.chatId = chatId;
+      return this;
+    }
+
+    /**
+     * 是否存在相对当前请求操作者的外部参会实体
+     *
+     * <p>示例值：
+     *
+     * @param isExternalToOperator
+     * @return
+     */
+    public Builder isExternalToOperator(Boolean isExternalToOperator) {
+      this.isExternalToOperator = isExternalToOperator;
       return this;
     }
 

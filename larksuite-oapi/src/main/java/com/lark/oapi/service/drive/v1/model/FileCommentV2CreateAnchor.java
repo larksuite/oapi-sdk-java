@@ -105,6 +105,14 @@ public class FileCommentV2CreateAnchor {
   @SerializedName("content_anchor_id")
   private String contentAnchorId;
 
+  /**
+   * 画板局部评论的位置。指定节点时可用默认落点或节点局部坐标。省略节点时须提供画布全局坐标。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("whiteboard_position")
+  private FileCommentV2WhiteboardPosition whiteboardPosition;
+
   public String getBlockId() {
     return this.blockId;
   }
@@ -193,6 +201,14 @@ public class FileCommentV2CreateAnchor {
     this.contentAnchorId = contentAnchorId;
   }
 
+  public FileCommentV2WhiteboardPosition getWhiteboardPosition() {
+    return this.whiteboardPosition;
+  }
+
+  public void setWhiteboardPosition(FileCommentV2WhiteboardPosition whiteboardPosition) {
+    this.whiteboardPosition = whiteboardPosition;
+  }
+
   // builder 开始
   public FileCommentV2CreateAnchor() {}
 
@@ -263,6 +279,12 @@ public class FileCommentV2CreateAnchor {
      * <p>示例值：
      */
     this.contentAnchorId = builder.contentAnchorId;
+    /**
+     * 画板局部评论的位置。指定节点时可用默认落点或节点局部坐标。省略节点时须提供画布全局坐标。
+     *
+     * <p>示例值：
+     */
+    this.whiteboardPosition = builder.whiteboardPosition;
   }
 
   public static class Builder {
@@ -342,6 +364,13 @@ public class FileCommentV2CreateAnchor {
      * <p>示例值：
      */
     private String contentAnchorId;
+
+    /**
+     * 画板局部评论的位置。指定节点时可用默认落点或节点局部坐标。省略节点时须提供画布全局坐标。
+     *
+     * <p>示例值：
+     */
+    private FileCommentV2WhiteboardPosition whiteboardPosition;
 
     /**
      * 文档块级元素的唯一标识,用于将评论锚定到指定的内容块。可通过「获取文档所有块」接口获取目标文档的块级元素ID。
@@ -483,6 +512,19 @@ public class FileCommentV2CreateAnchor {
      */
     public Builder contentAnchorId(String contentAnchorId) {
       this.contentAnchorId = contentAnchorId;
+      return this;
+    }
+
+    /**
+     * 画板局部评论的位置。指定节点时可用默认落点或节点局部坐标。省略节点时须提供画布全局坐标。
+     *
+     * <p>示例值：
+     *
+     * @param whiteboardPosition
+     * @return
+     */
+    public Builder whiteboardPosition(FileCommentV2WhiteboardPosition whiteboardPosition) {
+      this.whiteboardPosition = whiteboardPosition;
       return this;
     }
 

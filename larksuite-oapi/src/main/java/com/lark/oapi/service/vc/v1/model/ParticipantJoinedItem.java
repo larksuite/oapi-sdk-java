@@ -18,7 +18,7 @@ import com.lark.oapi.service.vc.v1.enums.*;
 
 public class ParticipantJoinedItem {
   /**
-   * 入会的参会人
+   * 邀请人
    *
    * <p>示例值：
    */
@@ -54,7 +54,7 @@ public class ParticipantJoinedItem {
 
   public ParticipantJoinedItem(Builder builder) {
     /**
-     * 入会的参会人
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -69,7 +69,7 @@ public class ParticipantJoinedItem {
 
   public static class Builder {
     /**
-     * 入会的参会人
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -83,7 +83,7 @@ public class ParticipantJoinedItem {
     private String joinTime;
 
     /**
-     * 入会的参会人
+     * 邀请人
      *
      * <p>示例值：
      *

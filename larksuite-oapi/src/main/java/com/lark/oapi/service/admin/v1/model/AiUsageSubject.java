@@ -20,7 +20,7 @@ public class AiUsageSubject {
   /**
    * 复用 EntityType；开放层仅接受 PRD 允许的子集
    *
-   * <p>示例值：
+   * <p>示例值：2
    */
   @SerializedName("entity_type")
   private Integer entityType;
@@ -56,7 +56,7 @@ public class AiUsageSubject {
     /**
      * 复用 EntityType；开放层仅接受 PRD 允许的子集
      *
-     * <p>示例值：
+     * <p>示例值：2
      */
     this.entityType = builder.entityType;
     /**
@@ -71,7 +71,7 @@ public class AiUsageSubject {
     /**
      * 复用 EntityType；开放层仅接受 PRD 允许的子集
      *
-     * <p>示例值：
+     * <p>示例值：2
      */
     private Integer entityType;
 
@@ -85,7 +85,7 @@ public class AiUsageSubject {
     /**
      * 复用 EntityType；开放层仅接受 PRD 允许的子集
      *
-     * <p>示例值：
+     * <p>示例值：2
      *
      * @param entityType
      * @return
@@ -98,7 +98,7 @@ public class AiUsageSubject {
     /**
      * 复用 EntityType；开放层仅接受 PRD 允许的子集
      *
-     * <p>示例值：
+     * <p>示例值：2
      *
      * @param entityType {@link com.lark.oapi.service.admin.v1.enums.AiUsageSubjectEntityTypeEnum}
      * @return

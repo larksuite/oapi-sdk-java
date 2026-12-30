@@ -26,7 +26,7 @@ public class KnowledgeQaSearchRequest {
   private String query;
 
   /**
-   * 企业知识获取的范围，当==knowledge_scope==选择`enterprise`或`hybrid`时为必填项。
+   * enterprise_knowledge_source
    *
    * <p>示例值：
    */
@@ -61,7 +61,7 @@ public class KnowledgeQaSearchRequest {
      */
     this.query = builder.query;
     /**
-     * 企业知识获取的范围，当==knowledge_scope==选择`enterprise`或`hybrid`时为必填项。
+     * enterprise_knowledge_source
      *
      * <p>示例值：
      */
@@ -77,7 +77,7 @@ public class KnowledgeQaSearchRequest {
     private String query;
 
     /**
-     * 企业知识获取的范围，当==knowledge_scope==选择`enterprise`或`hybrid`时为必填项。
+     * enterprise_knowledge_source
      *
      * <p>示例值：
      */
@@ -97,7 +97,7 @@ public class KnowledgeQaSearchRequest {
     }
 
     /**
-     * 企业知识获取的范围，当==knowledge_scope==选择`enterprise`或`hybrid`时为必填项。
+     * enterprise_knowledge_source
      *
      * <p>示例值：
      *

@@ -38,6 +38,8 @@ public class DefaultCostCenter {
   /**
    * 查询默认成本中心，查询默认成本中心
    *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_query&project=corehr&resource=default_cost_center&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_query&project=corehr&resource=default_cost_center&version=v2</a>
    * ;
@@ -87,6 +89,8 @@ public class DefaultCostCenter {
   /**
    * 查询默认成本中心，查询默认成本中心
    *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_query&project=corehr&resource=default_cost_center&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_query&project=corehr&resource=default_cost_center&version=v2</a>
    * ;
@@ -133,6 +137,8 @@ public class DefaultCostCenter {
 
   /**
    * 添加默认成本中心，添加默认成本中心
+   *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create_version&project=corehr&resource=default_cost_center&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create_version&project=corehr&resource=default_cost_center&version=v2</a>
@@ -183,6 +189,8 @@ public class DefaultCostCenter {
   /**
    * 添加默认成本中心，添加默认成本中心
    *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create_version&project=corehr&resource=default_cost_center&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create_version&project=corehr&resource=default_cost_center&version=v2</a>
    * ;
@@ -229,6 +237,8 @@ public class DefaultCostCenter {
 
   /**
    * 删除默认成本中心，删除默认成本中心
+   *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=remove_version&project=corehr&resource=default_cost_center&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=remove_version&project=corehr&resource=default_cost_center&version=v2</a>
@@ -279,6 +289,8 @@ public class DefaultCostCenter {
   /**
    * 删除默认成本中心，删除默认成本中心
    *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=remove_version&project=corehr&resource=default_cost_center&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=remove_version&project=corehr&resource=default_cost_center&version=v2</a>
    * ;
@@ -325,6 +337,8 @@ public class DefaultCostCenter {
 
   /**
    * 更新默认成本中心，更新默认成本中心
+   *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_version&project=corehr&resource=default_cost_center&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_version&project=corehr&resource=default_cost_center&version=v2</a>
@@ -374,6 +388,8 @@ public class DefaultCostCenter {
 
   /**
    * 更新默认成本中心，更新默认成本中心
+   *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_version&project=corehr&resource=default_cost_center&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_version&project=corehr&resource=default_cost_center&version=v2</a>

@@ -73,6 +73,14 @@ public class PatchOkrIndicatorReqBody {
   @SerializedName("indicator_status")
   private Integer indicatorStatus;
 
+  /**
+   * 是否修改草稿指标
+   *
+   * <p>示例值：
+   */
+  @SerializedName("apply_to_draft")
+  private Boolean applyToDraft;
+
   public Integer getCurrentValueCalculateType() {
     return this.currentValueCalculateType;
   }
@@ -129,6 +137,14 @@ public class PatchOkrIndicatorReqBody {
     this.indicatorStatus = indicatorStatus;
   }
 
+  public Boolean getApplyToDraft() {
+    return this.applyToDraft;
+  }
+
+  public void setApplyToDraft(Boolean applyToDraft) {
+    this.applyToDraft = applyToDraft;
+  }
+
   // builder 开始
   public PatchOkrIndicatorReqBody() {}
 
@@ -175,6 +191,12 @@ public class PatchOkrIndicatorReqBody {
      * <p>示例值：0
      */
     this.indicatorStatus = builder.indicatorStatus;
+    /**
+     * 是否修改草稿指标
+     *
+     * <p>示例值：
+     */
+    this.applyToDraft = builder.applyToDraft;
   }
 
   public static class Builder {
@@ -226,6 +248,13 @@ public class PatchOkrIndicatorReqBody {
      * <p>示例值：0
      */
     private Integer indicatorStatus;
+
+    /**
+     * 是否修改草稿指标
+     *
+     * <p>示例值：
+     */
+    private Boolean applyToDraft;
 
     /**
      * 指标的当前值的计算方式，目标仅支持 0、1；关键结果仅支持 0、2
@@ -362,6 +391,19 @@ public class PatchOkrIndicatorReqBody {
     public Builder indicatorStatus(
         com.lark.oapi.service.okr.v2.enums.PatchOkrIndicatorIndicatorStatusEnum indicatorStatus) {
       this.indicatorStatus = indicatorStatus.getValue();
+      return this;
+    }
+
+    /**
+     * 是否修改草稿指标
+     *
+     * <p>示例值：
+     *
+     * @param applyToDraft
+     * @return
+     */
+    public Builder applyToDraft(Boolean applyToDraft) {
+      this.applyToDraft = applyToDraft;
       return this;
     }
 

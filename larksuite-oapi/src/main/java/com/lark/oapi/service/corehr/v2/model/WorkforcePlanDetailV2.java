@@ -106,7 +106,7 @@ public class WorkforcePlanDetailV2 {
   private WorkforcePlanEaiDetail[] estimatedActiveIndividualsDetails;
 
   /**
-   * 自然周期的编制规划信息。功能灰度中，有需要请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+   * 自然周期的编制规划信息
    *
    * <p>示例值：
    */
@@ -319,7 +319,7 @@ public class WorkforcePlanDetailV2 {
      */
     this.estimatedActiveIndividualsDetails = builder.estimatedActiveIndividualsDetails;
     /**
-     * 自然周期的编制规划信息。功能灰度中，有需要请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 自然周期的编制规划信息
      *
      * <p>示例值：
      */
@@ -417,7 +417,7 @@ public class WorkforcePlanDetailV2 {
     private WorkforcePlanEaiDetail[] estimatedActiveIndividualsDetails;
 
     /**
-     * 自然周期的编制规划信息。功能灰度中，有需要请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 自然周期的编制规划信息
      *
      * <p>示例值：
      */
@@ -586,7 +586,7 @@ public class WorkforcePlanDetailV2 {
     }
 
     /**
-     * 自然周期的编制规划信息。功能灰度中，有需要请联系[技术支持](https://applink.feishu.cn/TLJpeNdW)
+     * 自然周期的编制规划信息
      *
      * <p>示例值：
      *

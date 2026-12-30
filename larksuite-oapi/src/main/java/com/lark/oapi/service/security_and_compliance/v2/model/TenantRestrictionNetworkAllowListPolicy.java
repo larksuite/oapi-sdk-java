@@ -41,6 +41,14 @@ public class TenantRestrictionNetworkAllowListPolicy {
   @SerializedName("observe_mode")
   private Boolean observeMode;
 
+  /**
+   * 是否管控OpenAPI
+   *
+   * <p>示例值：
+   */
+  @SerializedName("control_openapi_enabled")
+  private Boolean controlOpenapiEnabled;
+
   public Boolean getSelfOnly() {
     return this.selfOnly;
   }
@@ -65,6 +73,14 @@ public class TenantRestrictionNetworkAllowListPolicy {
     this.observeMode = observeMode;
   }
 
+  public Boolean getControlOpenapiEnabled() {
+    return this.controlOpenapiEnabled;
+  }
+
+  public void setControlOpenapiEnabled(Boolean controlOpenapiEnabled) {
+    this.controlOpenapiEnabled = controlOpenapiEnabled;
+  }
+
   // builder 开始
   public TenantRestrictionNetworkAllowListPolicy() {}
 
@@ -87,6 +103,12 @@ public class TenantRestrictionNetworkAllowListPolicy {
      * <p>示例值：false
      */
     this.observeMode = builder.observeMode;
+    /**
+     * 是否管控OpenAPI
+     *
+     * <p>示例值：
+     */
+    this.controlOpenapiEnabled = builder.controlOpenapiEnabled;
   }
 
   public static class Builder {
@@ -110,6 +132,13 @@ public class TenantRestrictionNetworkAllowListPolicy {
      * <p>示例值：false
      */
     private Boolean observeMode;
+
+    /**
+     * 是否管控OpenAPI
+     *
+     * <p>示例值：
+     */
+    private Boolean controlOpenapiEnabled;
 
     /**
      * 只能登录本企业账号
@@ -147,6 +176,19 @@ public class TenantRestrictionNetworkAllowListPolicy {
      */
     public Builder observeMode(Boolean observeMode) {
       this.observeMode = observeMode;
+      return this;
+    }
+
+    /**
+     * 是否管控OpenAPI
+     *
+     * <p>示例值：
+     *
+     * @param controlOpenapiEnabled
+     * @return
+     */
+    public Builder controlOpenapiEnabled(Boolean controlOpenapiEnabled) {
+      this.controlOpenapiEnabled = controlOpenapiEnabled;
       return this;
     }
 

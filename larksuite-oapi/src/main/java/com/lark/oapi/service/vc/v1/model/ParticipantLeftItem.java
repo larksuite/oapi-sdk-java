@@ -18,7 +18,7 @@ import com.lark.oapi.service.vc.v1.enums.*;
 
 public class ParticipantLeftItem {
   /**
-   * 离会的参会人
+   * 邀请人
    *
    * <p>示例值：
    */
@@ -70,7 +70,7 @@ public class ParticipantLeftItem {
 
   public ParticipantLeftItem(Builder builder) {
     /**
-     * 离会的参会人
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -91,7 +91,7 @@ public class ParticipantLeftItem {
 
   public static class Builder {
     /**
-     * 离会的参会人
+     * 邀请人
      *
      * <p>示例值：
      */
@@ -112,7 +112,7 @@ public class ParticipantLeftItem {
     private String leaveTime;
 
     /**
-     * 离会的参会人
+     * 邀请人
      *
      * <p>示例值：
      *

@@ -100,10 +100,11 @@ public class MemoryMessage {
      *
      * <p>示例值：human
      *
-     * @param role {@link com.lark.oapi.service.search.v2.enums.MemoryMessageRoleEnum}
+     * @param role {@link com.lark.oapi.service.search.v2.enums.MemoryMessageMemoryMessageRoleEnum}
      * @return
      */
-    public Builder role(com.lark.oapi.service.search.v2.enums.MemoryMessageRoleEnum role) {
+    public Builder role(
+        com.lark.oapi.service.search.v2.enums.MemoryMessageMemoryMessageRoleEnum role) {
       this.role = role.getValue();
       return this;
     }

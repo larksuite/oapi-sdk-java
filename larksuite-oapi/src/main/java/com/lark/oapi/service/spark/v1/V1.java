@@ -15,7 +15,9 @@ package com.lark.oapi.service.spark.v1;
 
 import com.lark.oapi.core.Config;
 import com.lark.oapi.service.spark.v1.resource.App;
+import com.lark.oapi.service.spark.v1.resource.AppAvailableScope;
 import com.lark.oapi.service.spark.v1.resource.AppEnum;
+import com.lark.oapi.service.spark.v1.resource.AppRelease;
 import com.lark.oapi.service.spark.v1.resource.AppStorage;
 import com.lark.oapi.service.spark.v1.resource.AppTable;
 import com.lark.oapi.service.spark.v1.resource.AppView;
@@ -23,7 +25,9 @@ import com.lark.oapi.service.spark.v1.resource.DirectoryUser;
 
 public class V1 {
   private final App app; // app
+  private final AppAvailableScope appAvailableScope; // app.available_scope
   private final AppEnum appEnum; // app.enum
+  private final AppRelease appRelease; // app.release
   private final AppStorage appStorage; // app.storage
   private final AppTable appTable; // app.table
   private final AppView appView; // app.view
@@ -31,7 +35,9 @@ public class V1 {
 
   public V1(Config config) {
     this.app = new App(config);
+    this.appAvailableScope = new AppAvailableScope(config);
     this.appEnum = new AppEnum(config);
+    this.appRelease = new AppRelease(config);
     this.appStorage = new AppStorage(config);
     this.appTable = new AppTable(config);
     this.appView = new AppView(config);
@@ -42,8 +48,16 @@ public class V1 {
     return app;
   }
 
+  public AppAvailableScope appAvailableScope() {
+    return appAvailableScope;
+  }
+
   public AppEnum appEnum() {
     return appEnum;
+  }
+
+  public AppRelease appRelease() {
+    return appRelease;
   }
 
   public AppStorage appStorage() {

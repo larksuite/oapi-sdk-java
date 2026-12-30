@@ -18,9 +18,9 @@ import com.lark.oapi.service.helpdesk.v1.enums.*;
 
 public class ListTicketCustomizedFieldReqBody {
   /**
-   * if the field is visible
+   * 是否可见
    *
-   * <p>示例值：
+   * <p>示例值：true
    */
   @SerializedName("visible")
   private Boolean visible;
@@ -38,25 +38,25 @@ public class ListTicketCustomizedFieldReqBody {
 
   public ListTicketCustomizedFieldReqBody(Builder builder) {
     /**
-     * if the field is visible
+     * 是否可见
      *
-     * <p>示例值：
+     * <p>示例值：true
      */
     this.visible = builder.visible;
   }
 
   public static class Builder {
     /**
-     * if the field is visible
+     * 是否可见
      *
-     * <p>示例值：
+     * <p>示例值：true
      */
     private Boolean visible;
 
     /**
-     * if the field is visible
+     * 是否可见
      *
-     * <p>示例值：
+     * <p>示例值：true
      *
      * @param visible
      * @return

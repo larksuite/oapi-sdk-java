@@ -27,7 +27,7 @@ public class TalentWorksInfo {
   /**
    * 作品链接
    *
-   * <p>示例值：
+   * <p>示例值：www.test.com
    */
   @SerializedName("link")
   private String link;
@@ -35,7 +35,7 @@ public class TalentWorksInfo {
   /**
    * 描述
    *
-   * <p>示例值：
+   * <p>示例值：test
    */
   @SerializedName("desc")
   private String desc;
@@ -109,13 +109,13 @@ public class TalentWorksInfo {
     /**
      * 作品链接
      *
-     * <p>示例值：
+     * <p>示例值：www.test.com
      */
     this.link = builder.link;
     /**
      * 描述
      *
-     * <p>示例值：
+     * <p>示例值：test
      */
     this.desc = builder.desc;
     /**
@@ -143,14 +143,14 @@ public class TalentWorksInfo {
     /**
      * 作品链接
      *
-     * <p>示例值：
+     * <p>示例值：www.test.com
      */
     private String link;
 
     /**
      * 描述
      *
-     * <p>示例值：
+     * <p>示例值：test
      */
     private String desc;
 
@@ -184,7 +184,7 @@ public class TalentWorksInfo {
     /**
      * 作品链接
      *
-     * <p>示例值：
+     * <p>示例值：www.test.com
      *
      * @param link
      * @return
@@ -197,7 +197,7 @@ public class TalentWorksInfo {
     /**
      * 描述
      *
-     * <p>示例值：
+     * <p>示例值：test
      *
      * @param desc
      * @return

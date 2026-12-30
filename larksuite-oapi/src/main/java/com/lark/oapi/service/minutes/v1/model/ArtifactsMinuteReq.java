@@ -15,9 +15,27 @@ package com.lark.oapi.service.minutes.v1.model;
 
 import com.google.gson.annotations.SerializedName;
 import com.lark.oapi.core.annotation.Path;
+import com.lark.oapi.core.annotation.Query;
 import com.lark.oapi.service.minutes.v1.enums.*;
 
 public class ArtifactsMinuteReq {
+  /**
+   * 是否返回产物状态。为 true 时，返回 artifact_status 字段
+   *
+   * <p>示例值：true
+   */
+  @Query
+  @SerializedName("need_artifact_status")
+  private Boolean needArtifactStatus;
+
+  public Boolean getNeedArtifactStatus() {
+    return this.needArtifactStatus;
+  }
+
+  public void setNeedArtifactStatus(Boolean needArtifactStatus) {
+    this.needArtifactStatus = needArtifactStatus;
+  }
+
   /**
    * 妙记唯一标识。可从妙记的 URL 链接中获取，一般为最后一串字符：https://sample.feishu.cn/minutes/obcnq3b9jl72l83w4f14xxxx
    *
@@ -40,6 +58,12 @@ public class ArtifactsMinuteReq {
 
   public ArtifactsMinuteReq(Builder builder) {
     /**
+     * 是否返回产物状态。为 true 时，返回 artifact_status 字段
+     *
+     * <p>示例值：true
+     */
+    this.needArtifactStatus = builder.needArtifactStatus;
+    /**
      * 妙记唯一标识。可从妙记的 URL 链接中获取，一般为最后一串字符：https://sample.feishu.cn/minutes/obcnq3b9jl72l83w4f14xxxx
      *
      * <p>示例值：obcnq3b9jl72l83w4f149w9c
@@ -48,6 +72,20 @@ public class ArtifactsMinuteReq {
   }
 
   public static class Builder {
+    private Boolean needArtifactStatus; // 是否返回产物状态。为 true 时，返回 artifact_status 字段
+
+    /**
+     * 是否返回产物状态。为 true 时，返回 artifact_status 字段
+     *
+     * <p>示例值：true
+     *
+     * @param needArtifactStatus
+     * @return
+     */
+    public Builder needArtifactStatus(Boolean needArtifactStatus) {
+      this.needArtifactStatus = needArtifactStatus;
+      return this;
+    }
 
     private String minuteToken; // 妙记唯一标识。可从妙记的 URL
 

@@ -25,12 +25,28 @@ public class KeyResultsPositionOkrObjectiveReqBody {
   @SerializedName("key_result_ids")
   private String[] keyResultIds;
 
+  /**
+   * 是否为排序草稿态的关键结果
+   *
+   * <p>示例值：
+   */
+  @SerializedName("apply_to_draft")
+  private Boolean applyToDraft;
+
   public String[] getKeyResultIds() {
     return this.keyResultIds;
   }
 
   public void setKeyResultIds(String[] keyResultIds) {
     this.keyResultIds = keyResultIds;
+  }
+
+  public Boolean getApplyToDraft() {
+    return this.applyToDraft;
+  }
+
+  public void setApplyToDraft(Boolean applyToDraft) {
+    this.applyToDraft = applyToDraft;
   }
 
   // builder 开始
@@ -43,6 +59,12 @@ public class KeyResultsPositionOkrObjectiveReqBody {
      * <p>示例值：
      */
     this.keyResultIds = builder.keyResultIds;
+    /**
+     * 是否为排序草稿态的关键结果
+     *
+     * <p>示例值：
+     */
+    this.applyToDraft = builder.applyToDraft;
   }
 
   public static class Builder {
@@ -54,6 +76,13 @@ public class KeyResultsPositionOkrObjectiveReqBody {
     private String[] keyResultIds;
 
     /**
+     * 是否为排序草稿态的关键结果
+     *
+     * <p>示例值：
+     */
+    private Boolean applyToDraft;
+
+    /**
      * 关键结果 ID 列表，按照序号顺序。可通过 [获取目标下的所有关键结果] 接口获取。
      *
      * <p>示例值：
@@ -63,6 +92,19 @@ public class KeyResultsPositionOkrObjectiveReqBody {
      */
     public Builder keyResultIds(String[] keyResultIds) {
       this.keyResultIds = keyResultIds;
+      return this;
+    }
+
+    /**
+     * 是否为排序草稿态的关键结果
+     *
+     * <p>示例值：
+     *
+     * @param applyToDraft
+     * @return
+     */
+    public Builder applyToDraft(Boolean applyToDraft) {
+      this.applyToDraft = applyToDraft;
       return this;
     }
 

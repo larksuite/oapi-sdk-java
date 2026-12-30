@@ -113,6 +113,54 @@ public class PolicyLogItem {
   @SerializedName("resource_attributes")
   private ResourceAttribute[] resourceAttributes;
 
+  /**
+   * 应用Owner ID
+   *
+   * <p>示例值：7527135007148609042
+   */
+  @SerializedName("app_owner_id")
+  private String appOwnerId;
+
+  /**
+   * 应用Owner姓名
+   *
+   * <p>示例值：张三
+   */
+  @SerializedName("app_owner_name")
+  private String appOwnerName;
+
+  /**
+   * 应用授权人ID
+   *
+   * <p>示例值：7527135007148609042
+   */
+  @SerializedName("app_delegator_id")
+  private String appDelegatorId;
+
+  /**
+   * 应用授权人姓名
+   *
+   * <p>示例值：张三
+   */
+  @SerializedName("app_delegator_name")
+  private String appDelegatorName;
+
+  /**
+   * 客体属性
+   *
+   * <p>示例值：
+   */
+  @SerializedName("object_attributes")
+  private ObjectAttribute[] objectAttributes;
+
+  /**
+   * 动作条件
+   *
+   * <p>示例值：
+   */
+  @SerializedName("action_conditions")
+  private ActionCondition[] actionConditions;
+
   public String getUserId() {
     return this.userId;
   }
@@ -209,6 +257,54 @@ public class PolicyLogItem {
     this.resourceAttributes = resourceAttributes;
   }
 
+  public String getAppOwnerId() {
+    return this.appOwnerId;
+  }
+
+  public void setAppOwnerId(String appOwnerId) {
+    this.appOwnerId = appOwnerId;
+  }
+
+  public String getAppOwnerName() {
+    return this.appOwnerName;
+  }
+
+  public void setAppOwnerName(String appOwnerName) {
+    this.appOwnerName = appOwnerName;
+  }
+
+  public String getAppDelegatorId() {
+    return this.appDelegatorId;
+  }
+
+  public void setAppDelegatorId(String appDelegatorId) {
+    this.appDelegatorId = appDelegatorId;
+  }
+
+  public String getAppDelegatorName() {
+    return this.appDelegatorName;
+  }
+
+  public void setAppDelegatorName(String appDelegatorName) {
+    this.appDelegatorName = appDelegatorName;
+  }
+
+  public ObjectAttribute[] getObjectAttributes() {
+    return this.objectAttributes;
+  }
+
+  public void setObjectAttributes(ObjectAttribute[] objectAttributes) {
+    this.objectAttributes = objectAttributes;
+  }
+
+  public ActionCondition[] getActionConditions() {
+    return this.actionConditions;
+  }
+
+  public void setActionConditions(ActionCondition[] actionConditions) {
+    this.actionConditions = actionConditions;
+  }
+
   // builder 开始
   public PolicyLogItem() {}
 
@@ -285,6 +381,42 @@ public class PolicyLogItem {
      * <p>示例值：
      */
     this.resourceAttributes = builder.resourceAttributes;
+    /**
+     * 应用Owner ID
+     *
+     * <p>示例值：7527135007148609042
+     */
+    this.appOwnerId = builder.appOwnerId;
+    /**
+     * 应用Owner姓名
+     *
+     * <p>示例值：张三
+     */
+    this.appOwnerName = builder.appOwnerName;
+    /**
+     * 应用授权人ID
+     *
+     * <p>示例值：7527135007148609042
+     */
+    this.appDelegatorId = builder.appDelegatorId;
+    /**
+     * 应用授权人姓名
+     *
+     * <p>示例值：张三
+     */
+    this.appDelegatorName = builder.appDelegatorName;
+    /**
+     * 客体属性
+     *
+     * <p>示例值：
+     */
+    this.objectAttributes = builder.objectAttributes;
+    /**
+     * 动作条件
+     *
+     * <p>示例值：
+     */
+    this.actionConditions = builder.actionConditions;
   }
 
   public static class Builder {
@@ -371,6 +503,48 @@ public class PolicyLogItem {
      * <p>示例值：
      */
     private ResourceAttribute[] resourceAttributes;
+
+    /**
+     * 应用Owner ID
+     *
+     * <p>示例值：7527135007148609042
+     */
+    private String appOwnerId;
+
+    /**
+     * 应用Owner姓名
+     *
+     * <p>示例值：张三
+     */
+    private String appOwnerName;
+
+    /**
+     * 应用授权人ID
+     *
+     * <p>示例值：7527135007148609042
+     */
+    private String appDelegatorId;
+
+    /**
+     * 应用授权人姓名
+     *
+     * <p>示例值：张三
+     */
+    private String appDelegatorName;
+
+    /**
+     * 客体属性
+     *
+     * <p>示例值：
+     */
+    private ObjectAttribute[] objectAttributes;
+
+    /**
+     * 动作条件
+     *
+     * <p>示例值：
+     */
+    private ActionCondition[] actionConditions;
 
     /**
      * 用户ID
@@ -525,6 +699,84 @@ public class PolicyLogItem {
      */
     public Builder resourceAttributes(ResourceAttribute[] resourceAttributes) {
       this.resourceAttributes = resourceAttributes;
+      return this;
+    }
+
+    /**
+     * 应用Owner ID
+     *
+     * <p>示例值：7527135007148609042
+     *
+     * @param appOwnerId
+     * @return
+     */
+    public Builder appOwnerId(String appOwnerId) {
+      this.appOwnerId = appOwnerId;
+      return this;
+    }
+
+    /**
+     * 应用Owner姓名
+     *
+     * <p>示例值：张三
+     *
+     * @param appOwnerName
+     * @return
+     */
+    public Builder appOwnerName(String appOwnerName) {
+      this.appOwnerName = appOwnerName;
+      return this;
+    }
+
+    /**
+     * 应用授权人ID
+     *
+     * <p>示例值：7527135007148609042
+     *
+     * @param appDelegatorId
+     * @return
+     */
+    public Builder appDelegatorId(String appDelegatorId) {
+      this.appDelegatorId = appDelegatorId;
+      return this;
+    }
+
+    /**
+     * 应用授权人姓名
+     *
+     * <p>示例值：张三
+     *
+     * @param appDelegatorName
+     * @return
+     */
+    public Builder appDelegatorName(String appDelegatorName) {
+      this.appDelegatorName = appDelegatorName;
+      return this;
+    }
+
+    /**
+     * 客体属性
+     *
+     * <p>示例值：
+     *
+     * @param objectAttributes
+     * @return
+     */
+    public Builder objectAttributes(ObjectAttribute[] objectAttributes) {
+      this.objectAttributes = objectAttributes;
+      return this;
+    }
+
+    /**
+     * 动作条件
+     *
+     * <p>示例值：
+     *
+     * @param actionConditions
+     * @return
+     */
+    public Builder actionConditions(ActionCondition[] actionConditions) {
+      this.actionConditions = actionConditions;
       return this;
     }
 

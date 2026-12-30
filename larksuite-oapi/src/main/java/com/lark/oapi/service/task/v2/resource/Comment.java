@@ -63,7 +63,7 @@ public class Comment {
             reqOptions,
             "POST",
             "/open-apis/task/v2/comments",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -111,7 +111,7 @@ public class Comment {
             reqOptions,
             "POST",
             "/open-apis/task/v2/comments",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -162,7 +162,7 @@ public class Comment {
             reqOptions,
             "DELETE",
             "/open-apis/task/v2/comments/:comment_id",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -210,7 +210,7 @@ public class Comment {
             reqOptions,
             "DELETE",
             "/open-apis/task/v2/comments/:comment_id",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -260,7 +260,7 @@ public class Comment {
             reqOptions,
             "GET",
             "/open-apis/task/v2/comments/:comment_id",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -308,7 +308,7 @@ public class Comment {
             reqOptions,
             "GET",
             "/open-apis/task/v2/comments/:comment_id",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -358,7 +358,7 @@ public class Comment {
             reqOptions,
             "GET",
             "/open-apis/task/v2/comments",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -406,7 +406,7 @@ public class Comment {
             reqOptions,
             "GET",
             "/open-apis/task/v2/comments",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -457,7 +457,7 @@ public class Comment {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/comments/:comment_id",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -506,7 +506,7 @@ public class Comment {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/comments/:comment_id",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

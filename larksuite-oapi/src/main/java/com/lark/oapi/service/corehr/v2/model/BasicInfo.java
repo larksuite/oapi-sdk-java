@@ -70,7 +70,7 @@ public class BasicInfo {
    * 证件类型（待废弃，建议使用national_id_list，
    * 如果与national_id_list同时传值，则national_id_list会被忽略），可以通过[批量查询国家证件类型](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/national_id_type/list)接口获取
    *
-   * <p>示例值：
+   * <p>示例值：6862995757234914823
    */
   @SerializedName("personal_id_type")
   private String personalIdType;
@@ -103,7 +103,7 @@ public class BasicInfo {
   /**
    * 国籍（新），可以通过[查询国籍信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-nationality/search)接口获得
    *
-   * <p>示例值：
+   * <p>示例值：6862995757234914824
    */
   @SerializedName("nationality_v2_id")
   private String nationalityV2Id;
@@ -144,13 +144,13 @@ public class BasicInfo {
    * 数据驻留地（部分租户开通此功能），枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取。;按如下参数查询即可：
    * ;- object_api_name = pre_hire;- custom_api_name = user_geo
    *
-   * <p>示例值：
+   * <p>示例值：cn
    */
   @SerializedName("user_geo")
   private String userGeo;
 
   /**
-   * 常用名
+   * 法定姓名
    *
    * <p>示例值：
    */
@@ -158,46 +158,74 @@ public class BasicInfo {
   private Name legalName;
 
   /**
-   * 常用名
+   * 别名
    *
    * <p>示例值：
    */
   @SerializedName("additional_name")
   private Name additionalName;
 
-  /** 示例值： */
+  /**
+   * 纳税身份信息
+   *
+   * <p>示例值：
+   */
   @SerializedName("resident_tax_list")
   private ResidentTaxForUpdate[] residentTaxList;
 
   /**
    * 出生国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
    *
-   * <p>示例值：
+   * <p>示例值：cn
    */
   @SerializedName("born_country_region")
   private String bornCountryRegion;
 
-  /** 示例值： */
+  /**
+   * 是否残疾
+   *
+   * <p>示例值：true
+   */
   @SerializedName("is_disabled")
   private Boolean isDisabled;
 
-  /** 示例值：身份证号+残疾类型（1-7）+ 残疾程度分级（1-4）+[补发编号] */
+  /**
+   * 残疾证号
+   *
+   * <p>示例值：身份证号+残疾类型（1-7）+ 残疾程度分级（1-4）+[补发编号]
+   */
   @SerializedName("disable_card_number")
   private String disableCardNumber;
 
-  /** 示例值： */
+  /**
+   * 是否孤老
+   *
+   * <p>示例值：true
+   */
   @SerializedName("is_old_alone")
   private Boolean isOldAlone;
 
-  /** 示例值： */
+  /**
+   * 是否烈属
+   *
+   * <p>示例值：true
+   */
   @SerializedName("is_martyr_family")
   private Boolean isMartyrFamily;
 
-  /** 示例值：00001 */
+  /**
+   * 烈属证号
+   *
+   * <p>示例值：00001
+   */
   @SerializedName("martyr_card_number")
   private String martyrCardNumber;
 
-  /** 示例值： */
+  /**
+   * 家庭成员
+   *
+   * <p>示例值：
+   */
   @SerializedName("dependent_list")
   private DependentForUpdate[] dependentList;
 
@@ -210,7 +238,11 @@ public class BasicInfo {
   @SerializedName("religion")
   private String religion;
 
-  /** 示例值： */
+  /**
+   * 银行账号
+   *
+   * <p>示例值：
+   */
   @SerializedName("bank_account_list")
   private BankAccountForUpdate[] bankAccountList;
 
@@ -222,15 +254,27 @@ public class BasicInfo {
   @SerializedName("national_id_list")
   private NationalIdForUpdate[] nationalIdList;
 
-  /** 示例值： */
+  /**
+   * 个人资料
+   *
+   * <p>示例值：
+   */
   @SerializedName("personal_profile_list")
   private PersonalProfileForUpdate[] personalProfileList;
 
-  /** 示例值： */
+  /**
+   * 紧急联系人
+   *
+   * <p>示例值：
+   */
   @SerializedName("emergency_contact_list")
   private EmergencyContactForUpdate[] emergencyContactList;
 
-  /** 示例值： */
+  /**
+   * 联系地址
+   *
+   * <p>示例值：
+   */
   @SerializedName("address_list")
   private AddressForUpdate[] addressList;
 
@@ -270,7 +314,11 @@ public class BasicInfo {
   @SerializedName("hukou_type")
   private String hukouType;
 
-  /** 示例值：北京市海淀区北三环西路 */
+  /**
+   * 户口所在地
+   *
+   * <p>示例值：北京市海淀区北三环西路
+   */
   @SerializedName("hukou_location")
   private String hukouLocation;
 
@@ -282,7 +330,11 @@ public class BasicInfo {
   @SerializedName("custom_fields")
   private ObjectFieldData[] customFields;
 
-  /** 示例值：2023-01-10 */
+  /**
+   * 预计毕业日期
+   *
+   * <p>示例值：2023-01-10
+   */
   @SerializedName("expected_graduate_date")
   private String expectedGraduateDate;
 
@@ -374,6 +426,14 @@ public class BasicInfo {
    */
   @SerializedName("tax_info_mys")
   private TaxInfoMysForUpdate taxInfoMys;
+
+  /**
+   * 出生城市文本
+   *
+   * <p>示例值：
+   */
+  @SerializedName("city_of_birth_text")
+  private String cityOfBirthText;
 
   public Name getName() {
     return this.name;
@@ -775,6 +835,14 @@ public class BasicInfo {
     this.taxInfoMys = taxInfoMys;
   }
 
+  public String getCityOfBirthText() {
+    return this.cityOfBirthText;
+  }
+
+  public void setCityOfBirthText(String cityOfBirthText) {
+    this.cityOfBirthText = cityOfBirthText;
+  }
+
   // builder 开始
   public BasicInfo() {}
 
@@ -820,7 +888,7 @@ public class BasicInfo {
      * 证件类型（待废弃，建议使用national_id_list，
      * 如果与national_id_list同时传值，则national_id_list会被忽略），可以通过[批量查询国家证件类型](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/national_id_type/list)接口获取
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914823
      */
     this.personalIdType = builder.personalIdType;
     /**
@@ -845,7 +913,7 @@ public class BasicInfo {
     /**
      * 国籍（新），可以通过[查询国籍信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-nationality/search)接口获得
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      */
     this.nationalityV2Id = builder.nationalityV2Id;
     /**
@@ -876,40 +944,68 @@ public class BasicInfo {
      * 数据驻留地（部分租户开通此功能），枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取。;按如下参数查询即可：
      * ;- object_api_name = pre_hire;- custom_api_name = user_geo
      *
-     * <p>示例值：
+     * <p>示例值：cn
      */
     this.userGeo = builder.userGeo;
     /**
-     * 常用名
+     * 法定姓名
      *
      * <p>示例值：
      */
     this.legalName = builder.legalName;
     /**
-     * 常用名
+     * 别名
      *
      * <p>示例值：
      */
     this.additionalName = builder.additionalName;
-    /** 示例值： */
+    /**
+     * 纳税身份信息
+     *
+     * <p>示例值：
+     */
     this.residentTaxList = builder.residentTaxList;
     /**
      * 出生国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
      *
-     * <p>示例值：
+     * <p>示例值：cn
      */
     this.bornCountryRegion = builder.bornCountryRegion;
-    /** 示例值： */
+    /**
+     * 是否残疾
+     *
+     * <p>示例值：true
+     */
     this.isDisabled = builder.isDisabled;
-    /** 示例值：身份证号+残疾类型（1-7）+ 残疾程度分级（1-4）+[补发编号] */
+    /**
+     * 残疾证号
+     *
+     * <p>示例值：身份证号+残疾类型（1-7）+ 残疾程度分级（1-4）+[补发编号]
+     */
     this.disableCardNumber = builder.disableCardNumber;
-    /** 示例值： */
+    /**
+     * 是否孤老
+     *
+     * <p>示例值：true
+     */
     this.isOldAlone = builder.isOldAlone;
-    /** 示例值： */
+    /**
+     * 是否烈属
+     *
+     * <p>示例值：true
+     */
     this.isMartyrFamily = builder.isMartyrFamily;
-    /** 示例值：00001 */
+    /**
+     * 烈属证号
+     *
+     * <p>示例值：00001
+     */
     this.martyrCardNumber = builder.martyrCardNumber;
-    /** 示例值： */
+    /**
+     * 家庭成员
+     *
+     * <p>示例值：
+     */
     this.dependentList = builder.dependentList;
     /**
      * 宗教信仰，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
@@ -918,7 +1014,11 @@ public class BasicInfo {
      * <p>示例值：buddism
      */
     this.religion = builder.religion;
-    /** 示例值： */
+    /**
+     * 银行账号
+     *
+     * <p>示例值：
+     */
     this.bankAccountList = builder.bankAccountList;
     /**
      * 国家证件
@@ -926,11 +1026,23 @@ public class BasicInfo {
      * <p>示例值：
      */
     this.nationalIdList = builder.nationalIdList;
-    /** 示例值： */
+    /**
+     * 个人资料
+     *
+     * <p>示例值：
+     */
     this.personalProfileList = builder.personalProfileList;
-    /** 示例值： */
+    /**
+     * 紧急联系人
+     *
+     * <p>示例值：
+     */
     this.emergencyContactList = builder.emergencyContactList;
-    /** 示例值： */
+    /**
+     * 联系地址
+     *
+     * <p>示例值：
+     */
     this.addressList = builder.addressList;
     /**
      * 婚姻状况，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
@@ -960,7 +1072,11 @@ public class BasicInfo {
      * <p>示例值：local_urban_residence
      */
     this.hukouType = builder.hukouType;
-    /** 示例值：北京市海淀区北三环西路 */
+    /**
+     * 户口所在地
+     *
+     * <p>示例值：北京市海淀区北三环西路
+     */
     this.hukouLocation = builder.hukouLocation;
     /**
      * person对象上的自定义字段，可以通过[获取自定义字段列表](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/query)接口获得
@@ -968,7 +1084,11 @@ public class BasicInfo {
      * <p>示例值：
      */
     this.customFields = builder.customFields;
-    /** 示例值：2023-01-10 */
+    /**
+     * 预计毕业日期
+     *
+     * <p>示例值：2023-01-10
+     */
     this.expectedGraduateDate = builder.expectedGraduateDate;
     /**
      * 政治面貌，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
@@ -1037,6 +1157,12 @@ public class BasicInfo {
      * <p>示例值：
      */
     this.taxInfoMys = builder.taxInfoMys;
+    /**
+     * 出生城市文本
+     *
+     * <p>示例值：
+     */
+    this.cityOfBirthText = builder.cityOfBirthText;
   }
 
   public static class Builder {
@@ -1087,7 +1213,7 @@ public class BasicInfo {
      * 证件类型（待废弃，建议使用national_id_list，
      * 如果与national_id_list同时传值，则national_id_list会被忽略），可以通过[批量查询国家证件类型](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/national_id_type/list)接口获取
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914823
      */
     private String personalIdType;
 
@@ -1116,7 +1242,7 @@ public class BasicInfo {
     /**
      * 国籍（新），可以通过[查询国籍信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-nationality/search)接口获得
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      */
     private String nationalityV2Id;
 
@@ -1152,50 +1278,78 @@ public class BasicInfo {
      * 数据驻留地（部分租户开通此功能），枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取。;按如下参数查询即可：
      * ;- object_api_name = pre_hire;- custom_api_name = user_geo
      *
-     * <p>示例值：
+     * <p>示例值：cn
      */
     private String userGeo;
 
     /**
-     * 常用名
+     * 法定姓名
      *
      * <p>示例值：
      */
     private Name legalName;
 
     /**
-     * 常用名
+     * 别名
      *
      * <p>示例值：
      */
     private Name additionalName;
 
-    /** 示例值： */
+    /**
+     * 纳税身份信息
+     *
+     * <p>示例值：
+     */
     private ResidentTaxForUpdate[] residentTaxList;
 
     /**
      * 出生国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
      *
-     * <p>示例值：
+     * <p>示例值：cn
      */
     private String bornCountryRegion;
 
-    /** 示例值： */
+    /**
+     * 是否残疾
+     *
+     * <p>示例值：true
+     */
     private Boolean isDisabled;
 
-    /** 示例值：身份证号+残疾类型（1-7）+ 残疾程度分级（1-4）+[补发编号] */
+    /**
+     * 残疾证号
+     *
+     * <p>示例值：身份证号+残疾类型（1-7）+ 残疾程度分级（1-4）+[补发编号]
+     */
     private String disableCardNumber;
 
-    /** 示例值： */
+    /**
+     * 是否孤老
+     *
+     * <p>示例值：true
+     */
     private Boolean isOldAlone;
 
-    /** 示例值： */
+    /**
+     * 是否烈属
+     *
+     * <p>示例值：true
+     */
     private Boolean isMartyrFamily;
 
-    /** 示例值：00001 */
+    /**
+     * 烈属证号
+     *
+     * <p>示例值：00001
+     */
     private String martyrCardNumber;
 
-    /** 示例值： */
+    /**
+     * 家庭成员
+     *
+     * <p>示例值：
+     */
     private DependentForUpdate[] dependentList;
 
     /**
@@ -1206,7 +1360,11 @@ public class BasicInfo {
      */
     private String religion;
 
-    /** 示例值： */
+    /**
+     * 银行账号
+     *
+     * <p>示例值：
+     */
     private BankAccountForUpdate[] bankAccountList;
 
     /**
@@ -1216,13 +1374,25 @@ public class BasicInfo {
      */
     private NationalIdForUpdate[] nationalIdList;
 
-    /** 示例值： */
+    /**
+     * 个人资料
+     *
+     * <p>示例值：
+     */
     private PersonalProfileForUpdate[] personalProfileList;
 
-    /** 示例值： */
+    /**
+     * 紧急联系人
+     *
+     * <p>示例值：
+     */
     private EmergencyContactForUpdate[] emergencyContactList;
 
-    /** 示例值： */
+    /**
+     * 联系地址
+     *
+     * <p>示例值：
+     */
     private AddressForUpdate[] addressList;
 
     /**
@@ -1257,7 +1427,11 @@ public class BasicInfo {
      */
     private String hukouType;
 
-    /** 示例值：北京市海淀区北三环西路 */
+    /**
+     * 户口所在地
+     *
+     * <p>示例值：北京市海淀区北三环西路
+     */
     private String hukouLocation;
 
     /**
@@ -1267,7 +1441,11 @@ public class BasicInfo {
      */
     private ObjectFieldData[] customFields;
 
-    /** 示例值：2023-01-10 */
+    /**
+     * 预计毕业日期
+     *
+     * <p>示例值：2023-01-10
+     */
     private String expectedGraduateDate;
 
     /**
@@ -1347,6 +1525,13 @@ public class BasicInfo {
      * <p>示例值：
      */
     private TaxInfoMysForUpdate taxInfoMys;
+
+    /**
+     * 出生城市文本
+     *
+     * <p>示例值：
+     */
+    private String cityOfBirthText;
 
     /**
      * 常用名
@@ -1431,7 +1616,7 @@ public class BasicInfo {
      * 证件类型（待废弃，建议使用national_id_list，
      * 如果与national_id_list同时传值，则national_id_list会被忽略），可以通过[批量查询国家证件类型](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/national_id_type/list)接口获取
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914823
      *
      * @param personalIdType
      * @return
@@ -1484,7 +1669,7 @@ public class BasicInfo {
     /**
      * 国籍（新），可以通过[查询国籍信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-nationality/search)接口获得
      *
-     * <p>示例值：
+     * <p>示例值：6862995757234914824
      *
      * @param nationalityV2Id
      * @return
@@ -1550,7 +1735,7 @@ public class BasicInfo {
      * 数据驻留地（部分租户开通此功能），枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取。;按如下参数查询即可：
      * ;- object_api_name = pre_hire;- custom_api_name = user_geo
      *
-     * <p>示例值：
+     * <p>示例值：cn
      *
      * @param userGeo
      * @return
@@ -1561,7 +1746,7 @@ public class BasicInfo {
     }
 
     /**
-     * 常用名
+     * 法定姓名
      *
      * <p>示例值：
      *
@@ -1574,7 +1759,7 @@ public class BasicInfo {
     }
 
     /**
-     * 常用名
+     * 别名
      *
      * <p>示例值：
      *
@@ -1587,7 +1772,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：
+     * 纳税身份信息
+     *
+     * <p>示例值：
      *
      * @param residentTaxList
      * @return
@@ -1600,7 +1787,7 @@ public class BasicInfo {
     /**
      * 出生国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
      *
-     * <p>示例值：
+     * <p>示例值：cn
      *
      * @param bornCountryRegion
      * @return
@@ -1611,7 +1798,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：
+     * 是否残疾
+     *
+     * <p>示例值：true
      *
      * @param isDisabled
      * @return
@@ -1622,7 +1811,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：身份证号+残疾类型（1-7）+ 残疾程度分级（1-4）+[补发编号]
+     * 残疾证号
+     *
+     * <p>示例值：身份证号+残疾类型（1-7）+ 残疾程度分级（1-4）+[补发编号]
      *
      * @param disableCardNumber
      * @return
@@ -1633,7 +1824,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：
+     * 是否孤老
+     *
+     * <p>示例值：true
      *
      * @param isOldAlone
      * @return
@@ -1644,7 +1837,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：
+     * 是否烈属
+     *
+     * <p>示例值：true
      *
      * @param isMartyrFamily
      * @return
@@ -1655,7 +1850,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：00001
+     * 烈属证号
+     *
+     * <p>示例值：00001
      *
      * @param martyrCardNumber
      * @return
@@ -1666,7 +1863,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：
+     * 家庭成员
+     *
+     * <p>示例值：
      *
      * @param dependentList
      * @return
@@ -1691,7 +1890,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：
+     * 银行账号
+     *
+     * <p>示例值：
      *
      * @param bankAccountList
      * @return
@@ -1715,7 +1916,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：
+     * 个人资料
+     *
+     * <p>示例值：
      *
      * @param personalProfileList
      * @return
@@ -1726,7 +1929,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：
+     * 紧急联系人
+     *
+     * <p>示例值：
      *
      * @param emergencyContactList
      * @return
@@ -1737,7 +1942,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：
+     * 联系地址
+     *
+     * <p>示例值：
      *
      * @param addressList
      * @return
@@ -1804,7 +2011,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：北京市海淀区北三环西路
+     * 户口所在地
+     *
+     * <p>示例值：北京市海淀区北三环西路
      *
      * @param hukouLocation
      * @return
@@ -1828,7 +2037,9 @@ public class BasicInfo {
     }
 
     /**
-     * 示例值：2023-01-10
+     * 预计毕业日期
+     *
+     * <p>示例值：2023-01-10
      *
      * @param expectedGraduateDate
      * @return
@@ -1979,6 +2190,19 @@ public class BasicInfo {
      */
     public Builder taxInfoMys(TaxInfoMysForUpdate taxInfoMys) {
       this.taxInfoMys = taxInfoMys;
+      return this;
+    }
+
+    /**
+     * 出生城市文本
+     *
+     * <p>示例值：
+     *
+     * @param cityOfBirthText
+     * @return
+     */
+    public Builder cityOfBirthText(String cityOfBirthText) {
+      this.cityOfBirthText = cityOfBirthText;
       return this;
     }
 

@@ -17,7 +17,7 @@ import com.google.gson.annotations.SerializedName;
 
 public class ListCategoryRespBody {
   /**
-   * list of categories
+   * 知识库分类列表
    *
    * <p>示例值：
    */

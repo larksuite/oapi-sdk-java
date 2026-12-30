@@ -17,8 +17,7 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobRequirementSimple {
   /**
-   * 招聘需求
-   * ID，详情请查看：[获取招聘需求信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_by_id)
+   * 招聘需求 ID
    *
    * <p>示例值：6949805467799537964
    */
@@ -28,7 +27,7 @@ public class JobRequirementSimple {
   /**
    * 招聘需求编号
    *
-   * <p>示例值：2232
+   * <p>示例值：xx1
    */
   @SerializedName("short_code")
   private String shortCode;
@@ -42,12 +41,44 @@ public class JobRequirementSimple {
   private String name;
 
   /**
-   * 需求部门 ID，与入参中的`department_id_type`类型一致
+   * 需求部门 ID
    *
    * <p>示例值：6833685612520950030
    */
   @SerializedName("department_id")
   private String departmentId;
+
+  /**
+   * 职位负责人部门
+   *
+   * <p>示例值：
+   */
+  @SerializedName("department")
+  private BasicDepartmentInfo department;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("employment_job")
+  private IdNameObject employmentJob;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("position")
+  private IdNameObject position;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("employee_type")
+  private IdNameObject employeeType;
 
   public String getId() {
     return this.id;
@@ -81,13 +112,44 @@ public class JobRequirementSimple {
     this.departmentId = departmentId;
   }
 
+  public BasicDepartmentInfo getDepartment() {
+    return this.department;
+  }
+
+  public void setDepartment(BasicDepartmentInfo department) {
+    this.department = department;
+  }
+
+  public IdNameObject getEmploymentJob() {
+    return this.employmentJob;
+  }
+
+  public void setEmploymentJob(IdNameObject employmentJob) {
+    this.employmentJob = employmentJob;
+  }
+
+  public IdNameObject getPosition() {
+    return this.position;
+  }
+
+  public void setPosition(IdNameObject position) {
+    this.position = position;
+  }
+
+  public IdNameObject getEmployeeType() {
+    return this.employeeType;
+  }
+
+  public void setEmployeeType(IdNameObject employeeType) {
+    this.employeeType = employeeType;
+  }
+
   // builder 开始
   public JobRequirementSimple() {}
 
   public JobRequirementSimple(Builder builder) {
     /**
-     * 招聘需求
-     * ID，详情请查看：[获取招聘需求信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_by_id)
+     * 招聘需求 ID
      *
      * <p>示例值：6949805467799537964
      */
@@ -95,7 +157,7 @@ public class JobRequirementSimple {
     /**
      * 招聘需求编号
      *
-     * <p>示例值：2232
+     * <p>示例值：xx1
      */
     this.shortCode = builder.shortCode;
     /**
@@ -105,17 +167,40 @@ public class JobRequirementSimple {
      */
     this.name = builder.name;
     /**
-     * 需求部门 ID，与入参中的`department_id_type`类型一致
+     * 需求部门 ID
      *
      * <p>示例值：6833685612520950030
      */
     this.departmentId = builder.departmentId;
+    /**
+     * 职位负责人部门
+     *
+     * <p>示例值：
+     */
+    this.department = builder.department;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.employmentJob = builder.employmentJob;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.position = builder.position;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.employeeType = builder.employeeType;
   }
 
   public static class Builder {
     /**
-     * 招聘需求
-     * ID，详情请查看：[获取招聘需求信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_by_id)
+     * 招聘需求 ID
      *
      * <p>示例值：6949805467799537964
      */
@@ -124,7 +209,7 @@ public class JobRequirementSimple {
     /**
      * 招聘需求编号
      *
-     * <p>示例值：2232
+     * <p>示例值：xx1
      */
     private String shortCode;
 
@@ -136,15 +221,42 @@ public class JobRequirementSimple {
     private String name;
 
     /**
-     * 需求部门 ID，与入参中的`department_id_type`类型一致
+     * 需求部门 ID
      *
      * <p>示例值：6833685612520950030
      */
     private String departmentId;
 
     /**
-     * 招聘需求
-     * ID，详情请查看：[获取招聘需求信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list_by_id)
+     * 职位负责人部门
+     *
+     * <p>示例值：
+     */
+    private BasicDepartmentInfo department;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject employmentJob;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject position;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject employeeType;
+
+    /**
+     * 招聘需求 ID
      *
      * <p>示例值：6949805467799537964
      *
@@ -159,7 +271,7 @@ public class JobRequirementSimple {
     /**
      * 招聘需求编号
      *
-     * <p>示例值：2232
+     * <p>示例值：xx1
      *
      * @param shortCode
      * @return
@@ -183,7 +295,7 @@ public class JobRequirementSimple {
     }
 
     /**
-     * 需求部门 ID，与入参中的`department_id_type`类型一致
+     * 需求部门 ID
      *
      * <p>示例值：6833685612520950030
      *
@@ -192,6 +304,58 @@ public class JobRequirementSimple {
      */
     public Builder departmentId(String departmentId) {
       this.departmentId = departmentId;
+      return this;
+    }
+
+    /**
+     * 职位负责人部门
+     *
+     * <p>示例值：
+     *
+     * @param department
+     * @return
+     */
+    public Builder department(BasicDepartmentInfo department) {
+      this.department = department;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param employmentJob
+     * @return
+     */
+    public Builder employmentJob(IdNameObject employmentJob) {
+      this.employmentJob = employmentJob;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param position
+     * @return
+     */
+    public Builder position(IdNameObject position) {
+      this.position = position;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param employeeType
+     * @return
+     */
+    public Builder employeeType(IdNameObject employeeType) {
+      this.employeeType = employeeType;
       return this;
     }
 

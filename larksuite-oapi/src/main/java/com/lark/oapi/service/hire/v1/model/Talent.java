@@ -19,7 +19,7 @@ public class Talent {
   /**
    * 人才ID
    *
-   * <p>示例值：7132833506849326636
+   * <p>示例值：6891560630172518670
    */
   @SerializedName("id")
   private String id;
@@ -41,7 +41,7 @@ public class Talent {
   private Boolean isOnboarded;
 
   /**
-   * 基本信息
+   * 基础信息
    *
    * <p>示例值：
    */
@@ -312,7 +312,7 @@ public class Talent {
     /**
      * 人才ID
      *
-     * <p>示例值：7132833506849326636
+     * <p>示例值：6891560630172518670
      */
     this.id = builder.id;
     /**
@@ -328,7 +328,7 @@ public class Talent {
      */
     this.isOnboarded = builder.isOnboarded;
     /**
-     * 基本信息
+     * 基础信息
      *
      * <p>示例值：
      */
@@ -423,7 +423,7 @@ public class Talent {
     /**
      * 人才ID
      *
-     * <p>示例值：7132833506849326636
+     * <p>示例值：6891560630172518670
      */
     private String id;
 
@@ -442,7 +442,7 @@ public class Talent {
     private Boolean isOnboarded;
 
     /**
-     * 基本信息
+     * 基础信息
      *
      * <p>示例值：
      */
@@ -549,7 +549,7 @@ public class Talent {
     /**
      * 人才ID
      *
-     * <p>示例值：7132833506849326636
+     * <p>示例值：6891560630172518670
      *
      * @param id
      * @return
@@ -586,7 +586,7 @@ public class Talent {
     }
 
     /**
-     * 基本信息
+     * 基础信息
      *
      * <p>示例值：
      *

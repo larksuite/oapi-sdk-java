@@ -25,12 +25,28 @@ public class KeyResultsWeightOkrObjectiveReqBody {
   @SerializedName("key_result_weights")
   private KeyResultWeight[] keyResultWeights;
 
+  /**
+   * 是否操作草稿态 KR 的权重。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("apply_to_draft")
+  private Boolean applyToDraft;
+
   public KeyResultWeight[] getKeyResultWeights() {
     return this.keyResultWeights;
   }
 
   public void setKeyResultWeights(KeyResultWeight[] keyResultWeights) {
     this.keyResultWeights = keyResultWeights;
+  }
+
+  public Boolean getApplyToDraft() {
+    return this.applyToDraft;
+  }
+
+  public void setApplyToDraft(Boolean applyToDraft) {
+    this.applyToDraft = applyToDraft;
   }
 
   // builder 开始
@@ -43,6 +59,12 @@ public class KeyResultsWeightOkrObjectiveReqBody {
      * <p>示例值：
      */
     this.keyResultWeights = builder.keyResultWeights;
+    /**
+     * 是否操作草稿态 KR 的权重。
+     *
+     * <p>示例值：
+     */
+    this.applyToDraft = builder.applyToDraft;
   }
 
   public static class Builder {
@@ -54,6 +76,13 @@ public class KeyResultsWeightOkrObjectiveReqBody {
     private KeyResultWeight[] keyResultWeights;
 
     /**
+     * 是否操作草稿态 KR 的权重。
+     *
+     * <p>示例值：
+     */
+    private Boolean applyToDraft;
+
+    /**
      * 关键结果权重列表
      *
      * <p>示例值：
@@ -63,6 +92,19 @@ public class KeyResultsWeightOkrObjectiveReqBody {
      */
     public Builder keyResultWeights(KeyResultWeight[] keyResultWeights) {
       this.keyResultWeights = keyResultWeights;
+      return this;
+    }
+
+    /**
+     * 是否操作草稿态 KR 的权重。
+     *
+     * <p>示例值：
+     *
+     * @param applyToDraft
+     * @return
+     */
+    public Builder applyToDraft(Boolean applyToDraft) {
+      this.applyToDraft = applyToDraft;
       return this;
     }
 

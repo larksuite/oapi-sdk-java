@@ -17,9 +17,9 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobDetailCategory {
   /**
-   * 职位序列 ID，与入参`job_family_id_type` 类型一致
+   * 职位序列 ID
    *
-   * <p>示例值：7395082456917805339
+   * <p>示例值：6301
    */
   @SerializedName("id")
   private String id;
@@ -69,9 +69,9 @@ public class JobDetailCategory {
 
   public JobDetailCategory(Builder builder) {
     /**
-     * 职位序列 ID，与入参`job_family_id_type` 类型一致
+     * 职位序列 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6301
      */
     this.id = builder.id;
     /**
@@ -90,9 +90,9 @@ public class JobDetailCategory {
 
   public static class Builder {
     /**
-     * 职位序列 ID，与入参`job_family_id_type` 类型一致
+     * 职位序列 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6301
      */
     private String id;
 
@@ -111,9 +111,9 @@ public class JobDetailCategory {
     private Integer activeStatus;
 
     /**
-     * 职位序列 ID，与入参`job_family_id_type` 类型一致
+     * 职位序列 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6301
      *
      * @param id
      * @return

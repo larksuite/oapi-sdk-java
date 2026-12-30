@@ -36,7 +36,7 @@ public class DeviceRecord {
   }
 
   /**
-   * 新增设备，使用该接口在设备管理中新增一台设备。新增设备的类型为管理员导入
+   * 新增设备，使用该接口在设备管理中新增一台设备。新增设备的注册方式为预注册
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=security_and_compliance&resource=device_record&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=security_and_compliance&resource=device_record&version=v2</a>
@@ -85,7 +85,7 @@ public class DeviceRecord {
   }
 
   /**
-   * 新增设备，使用该接口在设备管理中新增一台设备。新增设备的类型为管理员导入
+   * 新增设备，使用该接口在设备管理中新增一台设备。新增设备的注册方式为预注册
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=security_and_compliance&resource=device_record&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=security_and_compliance&resource=device_record&version=v2</a>
@@ -416,7 +416,7 @@ public class DeviceRecord {
   }
 
   /**
-   * 获取设备认证信息，通过客户端授权信息获取对应设备认证信息，包含设备归属、可信状态等
+   * 通过授权获取设备信息，通过用户授权获取对应授权端的设备信息，包含设备认证编码、当前设备归属、当前可信状态
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=mine&project=security_and_compliance&resource=device_record&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=mine&project=security_and_compliance&resource=device_record&version=v2</a>
@@ -462,7 +462,7 @@ public class DeviceRecord {
   }
 
   /**
-   * 获取设备认证信息，通过客户端授权信息获取对应设备认证信息，包含设备归属、可信状态等
+   * 通过授权获取设备信息，通过用户授权获取对应授权端的设备信息，包含设备认证编码、当前设备归属、当前可信状态
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=mine&project=security_and_compliance&resource=device_record&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=mine&project=security_and_compliance&resource=device_record&version=v2</a>

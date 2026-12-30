@@ -97,6 +97,14 @@ public class SendUserMailboxMessageReqBody {
   @SerializedName("head_from")
   private MailAddress headFrom;
 
+  /**
+   * EML中邮件头信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("headers")
+  private MailHeader headers;
+
   public String getSubject() {
     return this.subject;
   }
@@ -177,6 +185,14 @@ public class SendUserMailboxMessageReqBody {
     this.headFrom = headFrom;
   }
 
+  public MailHeader getHeaders() {
+    return this.headers;
+  }
+
+  public void setHeaders(MailHeader headers) {
+    this.headers = headers;
+  }
+
   // builder 开始
   public SendUserMailboxMessageReqBody() {}
 
@@ -241,6 +257,12 @@ public class SendUserMailboxMessageReqBody {
      * <p>示例值：
      */
     this.headFrom = builder.headFrom;
+    /**
+     * EML中邮件头信息
+     *
+     * <p>示例值：
+     */
+    this.headers = builder.headers;
   }
 
   public static class Builder {
@@ -313,6 +335,13 @@ public class SendUserMailboxMessageReqBody {
      * <p>示例值：
      */
     private MailAddress headFrom;
+
+    /**
+     * EML中邮件头信息
+     *
+     * <p>示例值：
+     */
+    private MailHeader headers;
 
     /**
      * 主题
@@ -441,6 +470,19 @@ public class SendUserMailboxMessageReqBody {
      */
     public Builder headFrom(MailAddress headFrom) {
       this.headFrom = headFrom;
+      return this;
+    }
+
+    /**
+     * EML中邮件头信息
+     *
+     * <p>示例值：
+     *
+     * @param headers
+     * @return
+     */
+    public Builder headers(MailHeader headers) {
+      this.headers = headers;
       return this;
     }
 

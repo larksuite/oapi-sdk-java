@@ -47,7 +47,7 @@ public class ProtectAgencyReqBody {
    * <p>示例值：1610695587000
    */
   @SerializedName("protect_create_time")
-  private Integer protectCreateTime;
+  private Long protectCreateTime;
 
   /**
    * 保护期过期时间（int64类型），毫秒时间戳
@@ -55,7 +55,7 @@ public class ProtectAgencyReqBody {
    * <p>示例值：1626333987000
    */
   @SerializedName("protect_expire_time")
-  private Integer protectExpireTime;
+  private Long protectExpireTime;
 
   /**
    * 推荐语
@@ -105,19 +105,19 @@ public class ProtectAgencyReqBody {
     this.consultantId = consultantId;
   }
 
-  public Integer getProtectCreateTime() {
+  public Long getProtectCreateTime() {
     return this.protectCreateTime;
   }
 
-  public void setProtectCreateTime(Integer protectCreateTime) {
+  public void setProtectCreateTime(Long protectCreateTime) {
     this.protectCreateTime = protectCreateTime;
   }
 
-  public Integer getProtectExpireTime() {
+  public Long getProtectExpireTime() {
     return this.protectExpireTime;
   }
 
-  public void setProtectExpireTime(Integer protectExpireTime) {
+  public void setProtectExpireTime(Long protectExpireTime) {
     this.protectExpireTime = protectExpireTime;
   }
 
@@ -228,14 +228,14 @@ public class ProtectAgencyReqBody {
      *
      * <p>示例值：1610695587000
      */
-    private Integer protectCreateTime;
+    private Long protectCreateTime;
 
     /**
      * 保护期过期时间（int64类型），毫秒时间戳
      *
      * <p>示例值：1626333987000
      */
-    private Integer protectExpireTime;
+    private Long protectExpireTime;
 
     /**
      * 推荐语
@@ -306,7 +306,7 @@ public class ProtectAgencyReqBody {
      * @param protectCreateTime
      * @return
      */
-    public Builder protectCreateTime(Integer protectCreateTime) {
+    public Builder protectCreateTime(Long protectCreateTime) {
       this.protectCreateTime = protectCreateTime;
       return this;
     }
@@ -319,7 +319,7 @@ public class ProtectAgencyReqBody {
      * @param protectExpireTime
      * @return
      */
-    public Builder protectExpireTime(Integer protectExpireTime) {
+    public Builder protectExpireTime(Long protectExpireTime) {
       this.protectExpireTime = protectExpireTime;
       return this;
     }

@@ -60,7 +60,7 @@ public class TenantBuiltinSkillDetail {
   /**
    * 状态：scanning/scan_failed/enabled
    *
-   * <p>示例值：enabled
+   * <p>示例值：scan_failed
    */
   @SerializedName("status")
   private String status;
@@ -68,13 +68,13 @@ public class TenantBuiltinSkillDetail {
   /**
    * 扫描失败原因（status=scan_failed 时有值）
    *
-   * <p>示例值：失败原因
+   * <p>示例值：扫描失败的原因描述
    */
   @SerializedName("scan_fail_reason")
   private String scanFailReason;
 
   /**
-   * 可见范围（Tenant/Range/Self，本组新建 struct，entity_id 为 open id）
+   * 可见范围，非空才更新，可见类型必填
    *
    * <p>示例值：
    */
@@ -88,6 +88,46 @@ public class TenantBuiltinSkillDetail {
    */
   @SerializedName("updated_at")
   private String updatedAt;
+
+  /**
+   * 技能标签
+   *
+   * <p>示例值：[{\"zh\":\"写作\",\"en\":\"Writing\"}]
+   */
+  @SerializedName("tags_json")
+  private String tagsJson;
+
+  /**
+   * 技能分类信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("category_info")
+  private SkillCategoryInfoForOpenApi categoryInfo;
+
+  /**
+   * 运营属性
+   *
+   * <p>示例值：
+   */
+  @SerializedName("operation_info")
+  private TenantBuiltinSkillOperationInfo operationInfo;
+
+  /**
+   * 技能头像
+   *
+   * <p>示例值：https://aily-ssec-tos-boe.feishucdn.com/s?X-Tos-Url-Cache-Token=AQAADeD2N_-oG8kqKWqIFVbD4qJ7UCJHkw
+   */
+  @SerializedName("icon_url")
+  private String iconUrl;
+
+  /**
+   * 最新版本包cononical hash
+   *
+   * <p>示例值：3f9a1c0e7b2d4a5f8e6c1b0a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e
+   */
+  @SerializedName("package_hash")
+  private String packageHash;
 
   public String getSkillId() {
     return this.skillId;
@@ -161,6 +201,46 @@ public class TenantBuiltinSkillDetail {
     this.updatedAt = updatedAt;
   }
 
+  public String getTagsJson() {
+    return this.tagsJson;
+  }
+
+  public void setTagsJson(String tagsJson) {
+    this.tagsJson = tagsJson;
+  }
+
+  public SkillCategoryInfoForOpenApi getCategoryInfo() {
+    return this.categoryInfo;
+  }
+
+  public void setCategoryInfo(SkillCategoryInfoForOpenApi categoryInfo) {
+    this.categoryInfo = categoryInfo;
+  }
+
+  public TenantBuiltinSkillOperationInfo getOperationInfo() {
+    return this.operationInfo;
+  }
+
+  public void setOperationInfo(TenantBuiltinSkillOperationInfo operationInfo) {
+    this.operationInfo = operationInfo;
+  }
+
+  public String getIconUrl() {
+    return this.iconUrl;
+  }
+
+  public void setIconUrl(String iconUrl) {
+    this.iconUrl = iconUrl;
+  }
+
+  public String getPackageHash() {
+    return this.packageHash;
+  }
+
+  public void setPackageHash(String packageHash) {
+    this.packageHash = packageHash;
+  }
+
   // builder 开始
   public TenantBuiltinSkillDetail() {}
 
@@ -198,17 +278,17 @@ public class TenantBuiltinSkillDetail {
     /**
      * 状态：scanning/scan_failed/enabled
      *
-     * <p>示例值：enabled
+     * <p>示例值：scan_failed
      */
     this.status = builder.status;
     /**
      * 扫描失败原因（status=scan_failed 时有值）
      *
-     * <p>示例值：失败原因
+     * <p>示例值：扫描失败的原因描述
      */
     this.scanFailReason = builder.scanFailReason;
     /**
-     * 可见范围（Tenant/Range/Self，本组新建 struct，entity_id 为 open id）
+     * 可见范围，非空才更新，可见类型必填
      *
      * <p>示例值：
      */
@@ -219,6 +299,36 @@ public class TenantBuiltinSkillDetail {
      * <p>示例值：1778597714404
      */
     this.updatedAt = builder.updatedAt;
+    /**
+     * 技能标签
+     *
+     * <p>示例值：[{\"zh\":\"写作\",\"en\":\"Writing\"}]
+     */
+    this.tagsJson = builder.tagsJson;
+    /**
+     * 技能分类信息
+     *
+     * <p>示例值：
+     */
+    this.categoryInfo = builder.categoryInfo;
+    /**
+     * 运营属性
+     *
+     * <p>示例值：
+     */
+    this.operationInfo = builder.operationInfo;
+    /**
+     * 技能头像
+     *
+     * <p>示例值：https://aily-ssec-tos-boe.feishucdn.com/s?X-Tos-Url-Cache-Token=AQAADeD2N_-oG8kqKWqIFVbD4qJ7UCJHkw
+     */
+    this.iconUrl = builder.iconUrl;
+    /**
+     * 最新版本包cononical hash
+     *
+     * <p>示例值：3f9a1c0e7b2d4a5f8e6c1b0a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e
+     */
+    this.packageHash = builder.packageHash;
   }
 
   public static class Builder {
@@ -260,19 +370,19 @@ public class TenantBuiltinSkillDetail {
     /**
      * 状态：scanning/scan_failed/enabled
      *
-     * <p>示例值：enabled
+     * <p>示例值：scan_failed
      */
     private String status;
 
     /**
      * 扫描失败原因（status=scan_failed 时有值）
      *
-     * <p>示例值：失败原因
+     * <p>示例值：扫描失败的原因描述
      */
     private String scanFailReason;
 
     /**
-     * 可见范围（Tenant/Range/Self，本组新建 struct，entity_id 为 open id）
+     * 可见范围，非空才更新，可见类型必填
      *
      * <p>示例值：
      */
@@ -284,6 +394,41 @@ public class TenantBuiltinSkillDetail {
      * <p>示例值：1778597714404
      */
     private String updatedAt;
+
+    /**
+     * 技能标签
+     *
+     * <p>示例值：[{\"zh\":\"写作\",\"en\":\"Writing\"}]
+     */
+    private String tagsJson;
+
+    /**
+     * 技能分类信息
+     *
+     * <p>示例值：
+     */
+    private SkillCategoryInfoForOpenApi categoryInfo;
+
+    /**
+     * 运营属性
+     *
+     * <p>示例值：
+     */
+    private TenantBuiltinSkillOperationInfo operationInfo;
+
+    /**
+     * 技能头像
+     *
+     * <p>示例值：https://aily-ssec-tos-boe.feishucdn.com/s?X-Tos-Url-Cache-Token=AQAADeD2N_-oG8kqKWqIFVbD4qJ7UCJHkw
+     */
+    private String iconUrl;
+
+    /**
+     * 最新版本包cononical hash
+     *
+     * <p>示例值：3f9a1c0e7b2d4a5f8e6c1b0a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e
+     */
+    private String packageHash;
 
     /**
      * 技能 UID
@@ -353,7 +498,7 @@ public class TenantBuiltinSkillDetail {
     /**
      * 状态：scanning/scan_failed/enabled
      *
-     * <p>示例值：enabled
+     * <p>示例值：scan_failed
      *
      * @param status
      * @return
@@ -366,7 +511,7 @@ public class TenantBuiltinSkillDetail {
     /**
      * 扫描失败原因（status=scan_failed 时有值）
      *
-     * <p>示例值：失败原因
+     * <p>示例值：扫描失败的原因描述
      *
      * @param scanFailReason
      * @return
@@ -377,7 +522,7 @@ public class TenantBuiltinSkillDetail {
     }
 
     /**
-     * 可见范围（Tenant/Range/Self，本组新建 struct，entity_id 为 open id）
+     * 可见范围，非空才更新，可见类型必填
      *
      * <p>示例值：
      *
@@ -399,6 +544,71 @@ public class TenantBuiltinSkillDetail {
      */
     public Builder updatedAt(String updatedAt) {
       this.updatedAt = updatedAt;
+      return this;
+    }
+
+    /**
+     * 技能标签
+     *
+     * <p>示例值：[{\"zh\":\"写作\",\"en\":\"Writing\"}]
+     *
+     * @param tagsJson
+     * @return
+     */
+    public Builder tagsJson(String tagsJson) {
+      this.tagsJson = tagsJson;
+      return this;
+    }
+
+    /**
+     * 技能分类信息
+     *
+     * <p>示例值：
+     *
+     * @param categoryInfo
+     * @return
+     */
+    public Builder categoryInfo(SkillCategoryInfoForOpenApi categoryInfo) {
+      this.categoryInfo = categoryInfo;
+      return this;
+    }
+
+    /**
+     * 运营属性
+     *
+     * <p>示例值：
+     *
+     * @param operationInfo
+     * @return
+     */
+    public Builder operationInfo(TenantBuiltinSkillOperationInfo operationInfo) {
+      this.operationInfo = operationInfo;
+      return this;
+    }
+
+    /**
+     * 技能头像
+     *
+     * <p>示例值：https://aily-ssec-tos-boe.feishucdn.com/s?X-Tos-Url-Cache-Token=AQAADeD2N_-oG8kqKWqIFVbD4qJ7UCJHkw
+     *
+     * @param iconUrl
+     * @return
+     */
+    public Builder iconUrl(String iconUrl) {
+      this.iconUrl = iconUrl;
+      return this;
+    }
+
+    /**
+     * 最新版本包cononical hash
+     *
+     * <p>示例值：3f9a1c0e7b2d4a5f8e6c1b0a9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e
+     *
+     * @param packageHash
+     * @return
+     */
+    public Builder packageHash(String packageHash) {
+      this.packageHash = packageHash;
       return this;
     }
 

@@ -17,31 +17,31 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobProcesses {
   /**
-   * ID
+   * 流程 ID
    *
-   * <p>示例值：123123123123
+   * <p>示例值：7383889964737988883
    */
   @SerializedName("id")
   private String id;
 
   /**
-   * 中文名称
+   * 流程中文名称
    *
-   * <p>示例值：中文
+   * <p>示例值：社招流程
    */
   @SerializedName("zh_name")
   private String zhName;
 
   /**
-   * 英文名称
+   * 流程英文名称
    *
-   * <p>示例值：name
+   * <p>示例值：Social Process
    */
   @SerializedName("en_name")
   private String enName;
 
   /**
-   * 类型 1=社招流程, 2=校招流程,
+   * 类型
    *
    * <p>示例值：1
    */
@@ -49,7 +49,7 @@ public class JobProcesses {
   private Integer type;
 
   /**
-   * 阶段列表, 内部按用户设置顺序排列
+   * 阶段列表
    *
    * <p>示例值：
    */
@@ -101,31 +101,31 @@ public class JobProcesses {
 
   public JobProcesses(Builder builder) {
     /**
-     * ID
+     * 流程 ID
      *
-     * <p>示例值：123123123123
+     * <p>示例值：7383889964737988883
      */
     this.id = builder.id;
     /**
-     * 中文名称
+     * 流程中文名称
      *
-     * <p>示例值：中文
+     * <p>示例值：社招流程
      */
     this.zhName = builder.zhName;
     /**
-     * 英文名称
+     * 流程英文名称
      *
-     * <p>示例值：name
+     * <p>示例值：Social Process
      */
     this.enName = builder.enName;
     /**
-     * 类型 1=社招流程, 2=校招流程,
+     * 类型
      *
      * <p>示例值：1
      */
     this.type = builder.type;
     /**
-     * 阶段列表, 内部按用户设置顺序排列
+     * 阶段列表
      *
      * <p>示例值：
      */
@@ -134,44 +134,44 @@ public class JobProcesses {
 
   public static class Builder {
     /**
-     * ID
+     * 流程 ID
      *
-     * <p>示例值：123123123123
+     * <p>示例值：7383889964737988883
      */
     private String id;
 
     /**
-     * 中文名称
+     * 流程中文名称
      *
-     * <p>示例值：中文
+     * <p>示例值：社招流程
      */
     private String zhName;
 
     /**
-     * 英文名称
+     * 流程英文名称
      *
-     * <p>示例值：name
+     * <p>示例值：Social Process
      */
     private String enName;
 
     /**
-     * 类型 1=社招流程, 2=校招流程,
+     * 类型
      *
      * <p>示例值：1
      */
     private Integer type;
 
     /**
-     * 阶段列表, 内部按用户设置顺序排列
+     * 阶段列表
      *
      * <p>示例值：
      */
     private JobProcessesStage[] stageList;
 
     /**
-     * ID
+     * 流程 ID
      *
-     * <p>示例值：123123123123
+     * <p>示例值：7383889964737988883
      *
      * @param id
      * @return
@@ -182,9 +182,9 @@ public class JobProcesses {
     }
 
     /**
-     * 中文名称
+     * 流程中文名称
      *
-     * <p>示例值：中文
+     * <p>示例值：社招流程
      *
      * @param zhName
      * @return
@@ -195,9 +195,9 @@ public class JobProcesses {
     }
 
     /**
-     * 英文名称
+     * 流程英文名称
      *
-     * <p>示例值：name
+     * <p>示例值：Social Process
      *
      * @param enName
      * @return
@@ -208,7 +208,7 @@ public class JobProcesses {
     }
 
     /**
-     * 类型 1=社招流程, 2=校招流程,
+     * 类型
      *
      * <p>示例值：1
      *
@@ -221,7 +221,7 @@ public class JobProcesses {
     }
 
     /**
-     * 阶段列表, 内部按用户设置顺序排列
+     * 阶段列表
      *
      * <p>示例值：
      *

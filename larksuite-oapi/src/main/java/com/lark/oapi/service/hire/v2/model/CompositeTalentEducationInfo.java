@@ -88,6 +88,30 @@ public class CompositeTalentEducationInfo {
   @SerializedName("customized_data_list")
   private TalentCustomizedDataChild[] customizedDataList;
 
+  /**
+   * 最高职级建议
+   *
+   * <p>示例值：
+   */
+  @SerializedName("degree_name")
+  private I18n degreeName;
+
+  /**
+   * 最高职级建议
+   *
+   * <p>示例值：
+   */
+  @SerializedName("education_type_name")
+  private I18n educationTypeName;
+
+  /**
+   * 最高职级建议
+   *
+   * <p>示例值：
+   */
+  @SerializedName("academic_ranking_name")
+  private I18n academicRankingName;
+
   public Integer getDegree() {
     return this.degree;
   }
@@ -160,6 +184,30 @@ public class CompositeTalentEducationInfo {
     this.customizedDataList = customizedDataList;
   }
 
+  public I18n getDegreeName() {
+    return this.degreeName;
+  }
+
+  public void setDegreeName(I18n degreeName) {
+    this.degreeName = degreeName;
+  }
+
+  public I18n getEducationTypeName() {
+    return this.educationTypeName;
+  }
+
+  public void setEducationTypeName(I18n educationTypeName) {
+    this.educationTypeName = educationTypeName;
+  }
+
+  public I18n getAcademicRankingName() {
+    return this.academicRankingName;
+  }
+
+  public void setAcademicRankingName(I18n academicRankingName) {
+    this.academicRankingName = academicRankingName;
+  }
+
   // builder 开始
   public CompositeTalentEducationInfo() {}
 
@@ -218,6 +266,24 @@ public class CompositeTalentEducationInfo {
      * <p>示例值：
      */
     this.customizedDataList = builder.customizedDataList;
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    this.degreeName = builder.degreeName;
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    this.educationTypeName = builder.educationTypeName;
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    this.academicRankingName = builder.academicRankingName;
   }
 
   public static class Builder {
@@ -283,6 +349,27 @@ public class CompositeTalentEducationInfo {
      * <p>示例值：
      */
     private TalentCustomizedDataChild[] customizedDataList;
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    private I18n degreeName;
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    private I18n educationTypeName;
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    private I18n academicRankingName;
 
     /**
      * 学位
@@ -398,6 +485,45 @@ public class CompositeTalentEducationInfo {
      */
     public Builder customizedDataList(TalentCustomizedDataChild[] customizedDataList) {
       this.customizedDataList = customizedDataList;
+      return this;
+    }
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     *
+     * @param degreeName
+     * @return
+     */
+    public Builder degreeName(I18n degreeName) {
+      this.degreeName = degreeName;
+      return this;
+    }
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     *
+     * @param educationTypeName
+     * @return
+     */
+    public Builder educationTypeName(I18n educationTypeName) {
+      this.educationTypeName = educationTypeName;
+      return this;
+    }
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     *
+     * @param academicRankingName
+     * @return
+     */
+    public Builder academicRankingName(I18n academicRankingName) {
+      this.academicRankingName = academicRankingName;
       return this;
     }
 

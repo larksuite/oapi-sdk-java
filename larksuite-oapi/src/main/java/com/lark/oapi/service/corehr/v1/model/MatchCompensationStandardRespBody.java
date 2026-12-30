@@ -40,6 +40,14 @@ public class MatchCompensationStandardRespBody {
   @SerializedName("effective_time")
   private String effectiveTime;
 
+  /**
+   * 币种名称
+   *
+   * <p>示例值：
+   */
+  @SerializedName("standard_name")
+  private CpstI18n standardName;
+
   public String getStandardId() {
     return this.standardId;
   }
@@ -62,5 +70,13 @@ public class MatchCompensationStandardRespBody {
 
   public void setEffectiveTime(String effectiveTime) {
     this.effectiveTime = effectiveTime;
+  }
+
+  public CpstI18n getStandardName() {
+    return this.standardName;
+  }
+
+  public void setStandardName(CpstI18n standardName) {
+    this.standardName = standardName;
   }
 }

@@ -15,8 +15,8 @@ package com.lark.oapi.service.drive.v1.enums;
 
 /** 源文档类型 */
 public enum CreateFileVersionParentTypeEnum {
-  OBJTYPEDOCX("docx"), //
-  OBJTYPESHEET("sheet"), //
+  OBJTYPEDOCX("docx"), // 新版文档
+  OBJTYPESHEET("sheet"), // 电子表格
   ;
   private String value;
 

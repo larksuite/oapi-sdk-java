@@ -64,6 +64,15 @@ public class ListOkrObjectiveAlignmentReq {
   @SerializedName("department_id_type")
   private String departmentIdType;
 
+  /**
+   * 是否优先返回草稿对齐
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("prefer_draft")
+  private Boolean preferDraft;
+
   public Integer getPageSize() {
     return this.pageSize;
   }
@@ -102,6 +111,14 @@ public class ListOkrObjectiveAlignmentReq {
 
   public void setDepartmentIdType(String departmentIdType) {
     this.departmentIdType = departmentIdType;
+  }
+
+  public Boolean getPreferDraft() {
+    return this.preferDraft;
+  }
+
+  public void setPreferDraft(Boolean preferDraft) {
+    this.preferDraft = preferDraft;
   }
 
   /**
@@ -156,6 +173,12 @@ public class ListOkrObjectiveAlignmentReq {
      */
     this.departmentIdType = builder.departmentIdType;
     /**
+     * 是否优先返回草稿对齐
+     *
+     * <p>示例值：
+     */
+    this.preferDraft = builder.preferDraft;
+    /**
      * 目标 ID。ID 类型必须与 user_id_type 或 department_id_type 参数值一致。获取方式：调用「获取用户 OKR 周期内的目标」接口获取。
      *
      * <p>示例值：7342342398472398473
@@ -171,6 +194,7 @@ public class ListOkrObjectiveAlignmentReq {
     private String alignType; // 对齐类型，留空则同时返回被对齐和对齐的关系
     private String userIdType; // 此次调用中使用的用户 ID 的类型
     private String departmentIdType; // 此次调用中使用的部门 ID 的类型
+    private Boolean preferDraft; // 是否优先返回草稿对齐
 
     /**
      * 分页大小，最大 100
@@ -280,6 +304,19 @@ public class ListOkrObjectiveAlignmentReq {
         com.lark.oapi.service.okr.v2.enums.ListOkrObjectiveAlignmentDepartmentIdTypeEnum
             departmentIdType) {
       this.departmentIdType = departmentIdType.getValue();
+      return this;
+    }
+
+    /**
+     * 是否优先返回草稿对齐
+     *
+     * <p>示例值：
+     *
+     * @param preferDraft
+     * @return
+     */
+    public Builder preferDraft(Boolean preferDraft) {
+      this.preferDraft = preferDraft;
       return this;
     }
 

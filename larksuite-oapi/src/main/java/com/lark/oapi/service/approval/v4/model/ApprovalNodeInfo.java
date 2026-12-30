@@ -81,6 +81,24 @@ public class ApprovalNodeInfo {
   @SerializedName("require_signature")
   private Boolean requireSignature;
 
+  /**
+   * 审批人为空时的处理方式。默认值：true。true 时自动通过，empty_assignee_list 不生效；false 时使用 empty_assignee_list
+   * 配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("empty_auto_pass")
+  private Boolean emptyAutoPass;
+
+  /**
+   * 审批人为空时的兜底审批人列表，仅在 empty_auto_pass=false 时生效；empty_auto_pass=true 时不生效。未传 empty_auto_pass
+   * 且本列表非空时，按 false 处理。type=1 表示审批管理员，type=2 表示指定人员。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("empty_assignee_list")
+  private EmptyAssignee[] emptyAssigneeList;
+
   public String getName() {
     return this.name;
   }
@@ -145,6 +163,22 @@ public class ApprovalNodeInfo {
     this.requireSignature = requireSignature;
   }
 
+  public Boolean getEmptyAutoPass() {
+    return this.emptyAutoPass;
+  }
+
+  public void setEmptyAutoPass(Boolean emptyAutoPass) {
+    this.emptyAutoPass = emptyAutoPass;
+  }
+
+  public EmptyAssignee[] getEmptyAssigneeList() {
+    return this.emptyAssigneeList;
+  }
+
+  public void setEmptyAssigneeList(EmptyAssignee[] emptyAssigneeList) {
+    this.emptyAssigneeList = emptyAssigneeList;
+  }
+
   // builder 开始
   public ApprovalNodeInfo() {}
 
@@ -197,6 +231,20 @@ public class ApprovalNodeInfo {
      * <p>示例值：false
      */
     this.requireSignature = builder.requireSignature;
+    /**
+     * 审批人为空时的处理方式。默认值：true。true 时自动通过，empty_assignee_list 不生效；false 时使用 empty_assignee_list
+     * 配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+     *
+     * <p>示例值：
+     */
+    this.emptyAutoPass = builder.emptyAutoPass;
+    /**
+     * 审批人为空时的兜底审批人列表，仅在 empty_auto_pass=false 时生效；empty_auto_pass=true 时不生效。未传 empty_auto_pass
+     * 且本列表非空时，按 false 处理。type=1 表示审批管理员，type=2 表示指定人员。
+     *
+     * <p>示例值：
+     */
+    this.emptyAssigneeList = builder.emptyAssigneeList;
   }
 
   public static class Builder {
@@ -255,6 +303,22 @@ public class ApprovalNodeInfo {
      * <p>示例值：false
      */
     private Boolean requireSignature;
+
+    /**
+     * 审批人为空时的处理方式。默认值：true。true 时自动通过，empty_assignee_list 不生效；false 时使用 empty_assignee_list
+     * 配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+     *
+     * <p>示例值：
+     */
+    private Boolean emptyAutoPass;
+
+    /**
+     * 审批人为空时的兜底审批人列表，仅在 empty_auto_pass=false 时生效；empty_auto_pass=true 时不生效。未传 empty_auto_pass
+     * 且本列表非空时，按 false 处理。type=1 表示审批管理员，type=2 表示指定人员。
+     *
+     * <p>示例值：
+     */
+    private EmptyAssignee[] emptyAssigneeList;
 
     /**
      * 节点名称
@@ -371,6 +435,34 @@ public class ApprovalNodeInfo {
      */
     public Builder requireSignature(Boolean requireSignature) {
       this.requireSignature = requireSignature;
+      return this;
+    }
+
+    /**
+     * 审批人为空时的处理方式。默认值：true。true 时自动通过，empty_assignee_list 不生效；false 时使用 empty_assignee_list
+     * 配置的兜底审批人。未传时，empty_assignee_list 为空按 true 处理，非空按 false 处理。
+     *
+     * <p>示例值：
+     *
+     * @param emptyAutoPass
+     * @return
+     */
+    public Builder emptyAutoPass(Boolean emptyAutoPass) {
+      this.emptyAutoPass = emptyAutoPass;
+      return this;
+    }
+
+    /**
+     * 审批人为空时的兜底审批人列表，仅在 empty_auto_pass=false 时生效；empty_auto_pass=true 时不生效。未传 empty_auto_pass
+     * 且本列表非空时，按 false 处理。type=1 表示审批管理员，type=2 表示指定人员。
+     *
+     * <p>示例值：
+     *
+     * @param emptyAssigneeList
+     * @return
+     */
+    public Builder emptyAssigneeList(EmptyAssignee[] emptyAssigneeList) {
+      this.emptyAssigneeList = emptyAssigneeList;
       return this;
     }
 

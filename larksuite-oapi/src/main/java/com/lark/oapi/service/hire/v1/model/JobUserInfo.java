@@ -17,7 +17,7 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobUserInfo {
   /**
-   * 人员 ID，与入参`user_id_type`类型一致
+   * 人员 ID
    *
    * <p>示例值：ou_efk39117c300506837def50545420c6a
    */
@@ -53,7 +53,7 @@ public class JobUserInfo {
 
   public JobUserInfo(Builder builder) {
     /**
-     * 人员 ID，与入参`user_id_type`类型一致
+     * 人员 ID
      *
      * <p>示例值：ou_efk39117c300506837def50545420c6a
      */
@@ -68,7 +68,7 @@ public class JobUserInfo {
 
   public static class Builder {
     /**
-     * 人员 ID，与入参`user_id_type`类型一致
+     * 人员 ID
      *
      * <p>示例值：ou_efk39117c300506837def50545420c6a
      */
@@ -82,7 +82,7 @@ public class JobUserInfo {
     private I18n name;
 
     /**
-     * 人员 ID，与入参`user_id_type`类型一致
+     * 人员 ID
      *
      * <p>示例值：ou_efk39117c300506837def50545420c6a
      *

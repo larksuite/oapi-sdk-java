@@ -36,6 +36,201 @@ public class UserMailboxSetting {
   }
 
   /**
+   * 获取自动回复图片下载链接，获取指定用户邮箱自动回复图片的临时下载链接。请先调用「获取自动回复」接口，从自动回复图片附件中获取 file_key，再调用本接口批量获取下载链接。
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=download_url_auto_reply_image&project=mail&resource=user_mailbox.setting&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=download_url_auto_reply_image&project=mail&resource=user_mailbox.setting&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/DownloadUrlAutoReplyImageUserMailboxSettingSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/DownloadUrlAutoReplyImageUserMailboxSettingSample.java</a>
+   * ;
+   */
+  public DownloadUrlAutoReplyImageUserMailboxSettingResp downloadUrlAutoReplyImage(
+      DownloadUrlAutoReplyImageUserMailboxSettingReq req, RequestOptions reqOptions)
+      throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "GET",
+            "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply/images/download_url",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    DownloadUrlAutoReplyImageUserMailboxSettingResp resp =
+        UnmarshalRespUtil.unmarshalResp(
+            httpResponse, DownloadUrlAutoReplyImageUserMailboxSettingResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply/images/download_url",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 获取自动回复图片下载链接，获取指定用户邮箱自动回复图片的临时下载链接。请先调用「获取自动回复」接口，从自动回复图片附件中获取 file_key，再调用本接口批量获取下载链接。
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=download_url_auto_reply_image&project=mail&resource=user_mailbox.setting&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=download_url_auto_reply_image&project=mail&resource=user_mailbox.setting&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/DownloadUrlAutoReplyImageUserMailboxSettingSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/DownloadUrlAutoReplyImageUserMailboxSettingSample.java</a>
+   * ;
+   */
+  public DownloadUrlAutoReplyImageUserMailboxSettingResp downloadUrlAutoReplyImage(
+      DownloadUrlAutoReplyImageUserMailboxSettingReq req) throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "GET",
+            "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply/images/download_url",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    DownloadUrlAutoReplyImageUserMailboxSettingResp resp =
+        UnmarshalRespUtil.unmarshalResp(
+            httpResponse, DownloadUrlAutoReplyImageUserMailboxSettingResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply/images/download_url",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 获取自动回复，获取指定用户邮箱的自动回复设置及回复内容。
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get_auto_reply&project=mail&resource=user_mailbox.setting&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get_auto_reply&project=mail&resource=user_mailbox.setting&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/GetAutoReplyUserMailboxSettingSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/GetAutoReplyUserMailboxSettingSample.java</a>
+   * ;
+   */
+  public GetAutoReplyUserMailboxSettingResp getAutoReply(
+      GetAutoReplyUserMailboxSettingReq req, RequestOptions reqOptions) throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "GET",
+            "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    GetAutoReplyUserMailboxSettingResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, GetAutoReplyUserMailboxSettingResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 获取自动回复，获取指定用户邮箱的自动回复设置及回复内容。
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get_auto_reply&project=mail&resource=user_mailbox.setting&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get_auto_reply&project=mail&resource=user_mailbox.setting&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/GetAutoReplyUserMailboxSettingSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/GetAutoReplyUserMailboxSettingSample.java</a>
+   * ;
+   */
+  public GetAutoReplyUserMailboxSettingResp getAutoReply(GetAutoReplyUserMailboxSettingReq req)
+      throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "GET",
+            "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    GetAutoReplyUserMailboxSettingResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, GetAutoReplyUserMailboxSettingResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
    * 获取用户的签名列表，获取用户的签名列表
    *
    * <p>官网API文档链接:<a
@@ -213,6 +408,102 @@ public class UserMailboxSetting {
           String.format(
               "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
               "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/send_as",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 更新自动回复，更新指定用户邮箱的自动回复设置，包括启用状态、回复时段与回复内容。
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_auto_reply&project=mail&resource=user_mailbox.setting&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_auto_reply&project=mail&resource=user_mailbox.setting&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/UpdateAutoReplyUserMailboxSettingSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/UpdateAutoReplyUserMailboxSettingSample.java</a>
+   * ;
+   */
+  public UpdateAutoReplyUserMailboxSettingResp updateAutoReply(
+      UpdateAutoReplyUserMailboxSettingReq req, RequestOptions reqOptions) throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "PUT",
+            "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    UpdateAutoReplyUserMailboxSettingResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, UpdateAutoReplyUserMailboxSettingResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 更新自动回复，更新指定用户邮箱的自动回复设置，包括启用状态、回复时段与回复内容。
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_auto_reply&project=mail&resource=user_mailbox.setting&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_auto_reply&project=mail&resource=user_mailbox.setting&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/UpdateAutoReplyUserMailboxSettingSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/mailv1/UpdateAutoReplyUserMailboxSettingSample.java</a>
+   * ;
+   */
+  public UpdateAutoReplyUserMailboxSettingResp updateAutoReply(
+      UpdateAutoReplyUserMailboxSettingReq req) throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "PUT",
+            "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    UpdateAutoReplyUserMailboxSettingResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, UpdateAutoReplyUserMailboxSettingResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/settings/auto_reply",
               Jsons.DEFAULT.toJson(req),
               Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
               httpResponse.getStatusCode(),

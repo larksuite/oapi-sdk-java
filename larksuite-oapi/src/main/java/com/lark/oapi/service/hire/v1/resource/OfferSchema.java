@@ -36,7 +36,7 @@ public class OfferSchema {
   }
 
   /**
-   * ，
+   * 获取 Offer 申请表详细信息，根据 Offer 申请表 ID，获取 Offer 申请表的详细信息
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=offer_schema&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=offer_schema&version=v1</a>
@@ -84,7 +84,7 @@ public class OfferSchema {
   }
 
   /**
-   * ，
+   * 获取 Offer 申请表详细信息，根据 Offer 申请表 ID，获取 Offer 申请表的详细信息
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=offer_schema&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=offer_schema&version=v1</a>

@@ -424,7 +424,10 @@ public class Job {
   }
 
   /**
-   * ，
+   * 获取职位信息，根据职位 ID 获取职位信息。
+   *
+   * <p>该接口不再更新，推荐使用新接口：[获取职位详情](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/get_detail)
+   * ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=job&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=job&version=v1</a>
@@ -471,7 +474,10 @@ public class Job {
   }
 
   /**
-   * ，
+   * 获取职位信息，根据职位 ID 获取职位信息。
+   *
+   * <p>该接口不再更新，推荐使用新接口：[获取职位详情](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job/get_detail)
+   * ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=job&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=job&version=v1</a>

@@ -73,6 +73,30 @@ public class OpenapiOptions {
   @SerializedName("group_set_id_type")
   private String groupSetIdType;
 
+  /**
+   * UAT鉴权身份，默认管理员
+   *
+   * <p>示例值：
+   */
+  @SerializedName("user_auth_type")
+  private String userAuthType;
+
+  /**
+   * 查询结果是否包含agent员工
+   *
+   * <p>示例值：false
+   */
+  @SerializedName("with_agent")
+  private Boolean withAgent;
+
+  /**
+   * 查询结果是否包含智能体员工部门
+   *
+   * <p>示例值：false
+   */
+  @SerializedName("with_agent_department")
+  private Boolean withAgentDepartment;
+
   public String getEmployeeIdType() {
     return this.employeeIdType;
   }
@@ -129,6 +153,30 @@ public class OpenapiOptions {
     this.groupSetIdType = groupSetIdType;
   }
 
+  public String getUserAuthType() {
+    return this.userAuthType;
+  }
+
+  public void setUserAuthType(String userAuthType) {
+    this.userAuthType = userAuthType;
+  }
+
+  public Boolean getWithAgent() {
+    return this.withAgent;
+  }
+
+  public void setWithAgent(Boolean withAgent) {
+    this.withAgent = withAgent;
+  }
+
+  public Boolean getWithAgentDepartment() {
+    return this.withAgentDepartment;
+  }
+
+  public void setWithAgentDepartment(Boolean withAgentDepartment) {
+    this.withAgentDepartment = withAgentDepartment;
+  }
+
   // builder 开始
   public OpenapiOptions() {}
 
@@ -175,6 +223,24 @@ public class OpenapiOptions {
      * <p>示例值：open_group_set_id
      */
     this.groupSetIdType = builder.groupSetIdType;
+    /**
+     * UAT鉴权身份，默认管理员
+     *
+     * <p>示例值：
+     */
+    this.userAuthType = builder.userAuthType;
+    /**
+     * 查询结果是否包含agent员工
+     *
+     * <p>示例值：false
+     */
+    this.withAgent = builder.withAgent;
+    /**
+     * 查询结果是否包含智能体员工部门
+     *
+     * <p>示例值：false
+     */
+    this.withAgentDepartment = builder.withAgentDepartment;
   }
 
   public static class Builder {
@@ -226,6 +292,27 @@ public class OpenapiOptions {
      * <p>示例值：open_group_set_id
      */
     private String groupSetIdType;
+
+    /**
+     * UAT鉴权身份，默认管理员
+     *
+     * <p>示例值：
+     */
+    private String userAuthType;
+
+    /**
+     * 查询结果是否包含agent员工
+     *
+     * <p>示例值：false
+     */
+    private Boolean withAgent;
+
+    /**
+     * 查询结果是否包含智能体员工部门
+     *
+     * <p>示例值：false
+     */
+    private Boolean withAgentDepartment;
 
     /**
      * 员工ID类型
@@ -346,6 +433,60 @@ public class OpenapiOptions {
      */
     public Builder groupSetIdType(String groupSetIdType) {
       this.groupSetIdType = groupSetIdType;
+      return this;
+    }
+
+    /**
+     * UAT鉴权身份，默认管理员
+     *
+     * <p>示例值：
+     *
+     * @param userAuthType
+     * @return
+     */
+    public Builder userAuthType(String userAuthType) {
+      this.userAuthType = userAuthType;
+      return this;
+    }
+
+    /**
+     * UAT鉴权身份，默认管理员
+     *
+     * <p>示例值：
+     *
+     * @param userAuthType {@link
+     *     com.lark.oapi.service.directory.v1.enums.OpenapiOptionsUserAuthTypeEnum}
+     * @return
+     */
+    public Builder userAuthType(
+        com.lark.oapi.service.directory.v1.enums.OpenapiOptionsUserAuthTypeEnum userAuthType) {
+      this.userAuthType = userAuthType.getValue();
+      return this;
+    }
+
+    /**
+     * 查询结果是否包含agent员工
+     *
+     * <p>示例值：false
+     *
+     * @param withAgent
+     * @return
+     */
+    public Builder withAgent(Boolean withAgent) {
+      this.withAgent = withAgent;
+      return this;
+    }
+
+    /**
+     * 查询结果是否包含智能体员工部门
+     *
+     * <p>示例值：false
+     *
+     * @param withAgentDepartment
+     * @return
+     */
+    public Builder withAgentDepartment(Boolean withAgentDepartment) {
+      this.withAgentDepartment = withAgentDepartment;
       return this;
     }
 

@@ -34,7 +34,7 @@ public class Event {
   private String eventType;
 
   /**
-   * 事件发生的时间戳，格式为 RFC3339 标准（YYYY-MM-DDTHH:mm:ssZ）
+   * 事件发生时间，RFC 3339 格式的日期时间字符串，例如 2024-05-20T14:30:00+08:00。
    *
    * <p>示例值：2024-05-20T14:30:00+08:00
    */
@@ -47,7 +47,7 @@ public class Event {
    * <p>示例值：
    */
   @SerializedName("payload")
-  private MeetingActivityItem payload;
+  private MeetingActivityItemQuery payload;
 
   public String getEventId() {
     return this.eventId;
@@ -73,11 +73,11 @@ public class Event {
     this.eventTime = eventTime;
   }
 
-  public MeetingActivityItem getPayload() {
+  public MeetingActivityItemQuery getPayload() {
     return this.payload;
   }
 
-  public void setPayload(MeetingActivityItem payload) {
+  public void setPayload(MeetingActivityItemQuery payload) {
     this.payload = payload;
   }
 
@@ -98,7 +98,7 @@ public class Event {
      */
     this.eventType = builder.eventType;
     /**
-     * 事件发生的时间戳，格式为 RFC3339 标准（YYYY-MM-DDTHH:mm:ssZ）
+     * 事件发生时间，RFC 3339 格式的日期时间字符串，例如 2024-05-20T14:30:00+08:00。
      *
      * <p>示例值：2024-05-20T14:30:00+08:00
      */
@@ -127,7 +127,7 @@ public class Event {
     private String eventType;
 
     /**
-     * 事件发生的时间戳，格式为 RFC3339 标准（YYYY-MM-DDTHH:mm:ssZ）
+     * 事件发生时间，RFC 3339 格式的日期时间字符串，例如 2024-05-20T14:30:00+08:00。
      *
      * <p>示例值：2024-05-20T14:30:00+08:00
      */
@@ -138,7 +138,7 @@ public class Event {
      *
      * <p>示例值：
      */
-    private MeetingActivityItem payload;
+    private MeetingActivityItemQuery payload;
 
     /**
      * 事件唯一标识，用于幂等校验和事件追踪。可通过事件创建接口获取
@@ -167,7 +167,7 @@ public class Event {
     }
 
     /**
-     * 事件发生的时间戳，格式为 RFC3339 标准（YYYY-MM-DDTHH:mm:ssZ）
+     * 事件发生时间，RFC 3339 格式的日期时间字符串，例如 2024-05-20T14:30:00+08:00。
      *
      * <p>示例值：2024-05-20T14:30:00+08:00
      *
@@ -187,7 +187,7 @@ public class Event {
      * @param payload
      * @return
      */
-    public Builder payload(MeetingActivityItem payload) {
+    public Builder payload(MeetingActivityItemQuery payload) {
       this.payload = payload;
       return this;
     }

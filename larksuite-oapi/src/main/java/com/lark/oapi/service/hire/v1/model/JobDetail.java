@@ -73,7 +73,7 @@ public class JobDetail {
   private JobConfigDetail jobConfig;
 
   /**
-   * 门店列表，仅当 `storefront_mode` 值为`2`的时候会填充
+   * 门店列表
    *
    * <p>示例值：
    */
@@ -81,7 +81,7 @@ public class JobDetail {
   private JobStorefront[] storefrontList;
 
   /**
-   * 职位标签列表，根据标签顺序降序排列返回。
+   * 职位标签列表
    *
    * <p>示例值：
    */
@@ -223,13 +223,13 @@ public class JobDetail {
      */
     this.jobConfig = builder.jobConfig;
     /**
-     * 门店列表，仅当 `storefront_mode` 值为`2`的时候会填充
+     * 门店列表
      *
      * <p>示例值：
      */
     this.storefrontList = builder.storefrontList;
     /**
-     * 职位标签列表，根据标签顺序降序排列返回。
+     * 职位标签列表
      *
      * <p>示例值：
      */
@@ -293,14 +293,14 @@ public class JobDetail {
     private JobConfigDetail jobConfig;
 
     /**
-     * 门店列表，仅当 `storefront_mode` 值为`2`的时候会填充
+     * 门店列表
      *
      * <p>示例值：
      */
     private JobStorefront[] storefrontList;
 
     /**
-     * 职位标签列表，根据标签顺序降序排列返回。
+     * 职位标签列表
      *
      * <p>示例值：
      */
@@ -405,7 +405,7 @@ public class JobDetail {
     }
 
     /**
-     * 门店列表，仅当 `storefront_mode` 值为`2`的时候会填充
+     * 门店列表
      *
      * <p>示例值：
      *
@@ -418,7 +418,7 @@ public class JobDetail {
     }
 
     /**
-     * 职位标签列表，根据标签顺序降序排列返回。
+     * 职位标签列表
      *
      * <p>示例值：
      *

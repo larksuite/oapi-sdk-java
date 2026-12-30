@@ -24,6 +24,8 @@ public enum DeleteFileTypeEnum {
   MINDNOTE("mindnote"), // 思维笔记类型
   SHORTCUT("shortcut"), // 快捷方式类型
   SLIDES("slides"), // 幻灯片
+  APPS("apps"), // 妙搭创意设计
+  MIAODAAPPS("miaoda_apps"), // 妙搭应用开发
   ;
   private String value;
 

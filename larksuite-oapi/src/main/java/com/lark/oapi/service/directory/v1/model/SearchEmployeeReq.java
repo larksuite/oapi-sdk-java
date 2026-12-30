@@ -55,6 +55,15 @@ public class SearchEmployeeReq {
   @SerializedName("tenant_id")
   private String tenantId;
 
+  /**
+   * 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user;
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("user_auth_type")
+  private String userAuthType;
+
   public String getEmployeeIdType() {
     return this.employeeIdType;
   }
@@ -85,6 +94,14 @@ public class SearchEmployeeReq {
 
   public void setTenantId(String tenantId) {
     this.tenantId = tenantId;
+  }
+
+  public String getUserAuthType() {
+    return this.userAuthType;
+  }
+
+  public void setUserAuthType(String userAuthType) {
+    this.userAuthType = userAuthType;
   }
 
   @Body private SearchEmployeeReqBody body;
@@ -125,6 +142,12 @@ public class SearchEmployeeReq {
      * <p>示例值：1
      */
     this.tenantId = builder.tenantId;
+    /**
+     * 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user;
+     *
+     * <p>示例值：
+     */
+    this.userAuthType = builder.userAuthType;
     this.body = builder.body;
   }
 
@@ -133,6 +156,7 @@ public class SearchEmployeeReq {
     private String departmentIdType; // 此次调用中使用的部门ID的类型
     private Boolean isAdminRole; // adminRole鉴权
     private String tenantId; // 租户ID
+    private String userAuthType; // 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user;
 
     /**
      * 此次调用中使用的用户ID的类型
@@ -214,6 +238,34 @@ public class SearchEmployeeReq {
      */
     public Builder tenantId(String tenantId) {
       this.tenantId = tenantId;
+      return this;
+    }
+
+    /**
+     * 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user;
+     *
+     * <p>示例值：
+     *
+     * @param userAuthType
+     * @return
+     */
+    public Builder userAuthType(String userAuthType) {
+      this.userAuthType = userAuthType;
+      return this;
+    }
+
+    /**
+     * 仅使用 user_access_token 时生效，指定按管理员还是普通员工身份鉴权；缺省或传空默认 admin_user;
+     *
+     * <p>示例值：
+     *
+     * @param userAuthType {@link
+     *     com.lark.oapi.service.directory.v1.enums.SearchEmployeeUserAuthTypeEnum}
+     * @return
+     */
+    public Builder userAuthType(
+        com.lark.oapi.service.directory.v1.enums.SearchEmployeeUserAuthTypeEnum userAuthType) {
+      this.userAuthType = userAuthType.getValue();
       return this;
     }
 

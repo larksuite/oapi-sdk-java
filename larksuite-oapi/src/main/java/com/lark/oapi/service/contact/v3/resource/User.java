@@ -139,6 +139,12 @@ public class User {
   /**
    * 批量获取用户信息，调用该接口获取通讯录内一个或多个用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息。
    *
+   * <p>**说明**：;1. 不推荐使用本接口：因为应用使用 user_access_token
+   * 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从
+   * [组织架构概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的
+   * user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;##
+   * 注意事项;;该查询接口目前不返回用户的席位（assign_info）和部门路径信息（department_path）。 ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch&project=contact&resource=user&version=v3">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch&project=contact&resource=user&version=v3</a>
    * ;
@@ -185,6 +191,12 @@ public class User {
 
   /**
    * 批量获取用户信息，调用该接口获取通讯录内一个或多个用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息。
+   *
+   * <p>**说明**：;1. 不推荐使用本接口：因为应用使用 user_access_token
+   * 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从
+   * [组织架构概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的
+   * user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;##
+   * 注意事项;;该查询接口目前不返回用户的席位（assign_info）和部门路径信息（department_path）。 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch&project=contact&resource=user&version=v3">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch&project=contact&resource=user&version=v3</a>
@@ -520,6 +532,19 @@ public class User {
   /**
    * 获取部门直属用户列表，调用该接口获取指定部门直属的用户信息列表。用户信息包括用户 ID、名称、邮箱、手机号以及状态等信息。
    *
+   * <p>**说明：**;1. 不推荐使用本接口：因为应用使用 user_access_token
+   * 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从
+   * [组织架构概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的
+   * user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;## 注意事项;;-
+   * 使用用户身份（user_access_token）调用该接口时，接口将根据该用户的组织架构可见范围进行过滤，仅返回组织架构可见范围内的用户数据。;-
+   * 使用应用身份（tenant_access_token）调用该接口时，接口将根据应用的通讯录权限范围进行过滤。 如果请求的部门 ID 为
+   * 0（即根部门），则接口会校验应用是否具有全员的通讯录权限；如果请求的是非 0 的部门
+   * ID，则会校验应用是否具有该部门的通讯录权限。无权限时，接口会返回无权限的报错信息；有权限则返回对应部门下的直属用户列表。;-
+   * 使用应用身份（tenant_access_token）调用本接口时，响应结果中不会返回部门路径字段（department_path）。如需获取部门路径字段值，请为应用申请
+   * **获取成员所在部门路径（contact:user.department_path:readonly）** API
+   * 权限，并使用用户身份（user_access_token）调用接口。;;关于用户组织架构可见范围和通讯录权限范围的更多信息，可参见[权限范围资源介绍](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+   * ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=find_by_department&project=contact&resource=user&version=v3">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=find_by_department&project=contact&resource=user&version=v3</a>
    * ;
@@ -569,6 +594,19 @@ public class User {
   /**
    * 获取部门直属用户列表，调用该接口获取指定部门直属的用户信息列表。用户信息包括用户 ID、名称、邮箱、手机号以及状态等信息。
    *
+   * <p>**说明：**;1. 不推荐使用本接口：因为应用使用 user_access_token
+   * 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从
+   * [组织架构概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的
+   * user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;## 注意事项;;-
+   * 使用用户身份（user_access_token）调用该接口时，接口将根据该用户的组织架构可见范围进行过滤，仅返回组织架构可见范围内的用户数据。;-
+   * 使用应用身份（tenant_access_token）调用该接口时，接口将根据应用的通讯录权限范围进行过滤。 如果请求的部门 ID 为
+   * 0（即根部门），则接口会校验应用是否具有全员的通讯录权限；如果请求的是非 0 的部门
+   * ID，则会校验应用是否具有该部门的通讯录权限。无权限时，接口会返回无权限的报错信息；有权限则返回对应部门下的直属用户列表。;-
+   * 使用应用身份（tenant_access_token）调用本接口时，响应结果中不会返回部门路径字段（department_path）。如需获取部门路径字段值，请为应用申请
+   * **获取成员所在部门路径（contact:user.department_path:readonly）** API
+   * 权限，并使用用户身份（user_access_token）调用接口。;;关于用户组织架构可见范围和通讯录权限范围的更多信息，可参见[权限范围资源介绍](https://open.feishu.cn/document/ukTMukTMukTM/uETNz4SM1MjLxUzM/v3/guides/scope_authority)。
+   * ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=find_by_department&project=contact&resource=user&version=v3">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=find_by_department&project=contact&resource=user&version=v3</a>
    * ;
@@ -613,7 +651,14 @@ public class User {
   }
 
   /**
-   * 获取单个用户信息，调用该接口获取通讯录中某一用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息。
+   * 获取单个用户信息，调用该接口获取通讯录中某一用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息
+   *
+   * <p>**说明**：;1. 不推荐使用本接口：因为应用使用 user_access_token
+   * 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从
+   * [员工管理概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的
+   * user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;##
+   * 注意事项;;使用应用身份（tenant_access_token）调用本接口时，响应结果中不会返回部门路径字段（department_path）。因此，如需获取部门路径字段值，请为应用申请
+   * **获取成员所在部门路径** API 权限，并使用用户身份（user_access_token）调用接口。 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=contact&resource=user&version=v3">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=contact&resource=user&version=v3</a>
@@ -660,7 +705,14 @@ public class User {
   }
 
   /**
-   * 获取单个用户信息，调用该接口获取通讯录中某一用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息。
+   * 获取单个用户信息，调用该接口获取通讯录中某一用户的信息，包括用户 ID、名称、邮箱、手机号、状态以及所属部门等信息
+   *
+   * <p>**说明**：;1. 不推荐使用本接口：因为应用使用 user_access_token
+   * 调用本接口时，系统只校验应用已申请的接口字段权限，不会按照当前用户的成员字段可见范围过滤返回结果，返回字段主要由应用已申请的权限决定;2. 推荐使用组织架构接口： 请按照具体业务场景，从
+   * [员工管理概述](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/directory-v1/employee/overview);中选择对应的替代接口；新接口会区分管理员或普通员工身份，并按照该身份对应的成员权限鉴权，详见替代接口文档中的
+   * user_auth_type 说明;3. 建议切换前核对新旧接口的返回字段、ID 类型、分页方式和错误码差异;;##
+   * 注意事项;;使用应用身份（tenant_access_token）调用本接口时，响应结果中不会返回部门路径字段（department_path）。因此，如需获取部门路径字段值，请为应用申请
+   * **获取成员所在部门路径** API 权限，并使用用户身份（user_access_token）调用接口。 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=contact&resource=user&version=v3">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=contact&resource=user&version=v3</a>
@@ -1000,7 +1052,7 @@ public class User {
   /**
    * 更新用户所有信息，该接口用于更新通讯录中用户的字段。
    *
-   * <p>应用需要拥有待更新用户的通讯录授权，如果涉及到用户部门变更，还需要同时拥有变更前、后所有新部门的通讯录授权。;;本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[修改用户部分信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/patch)接口。
+   * <p>本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[修改用户部分信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/patch)接口。;;应用需要拥有待更新用户的通讯录授权，如果涉及到用户部门变更，还需要同时拥有变更前、后所有新部门的通讯录授权。
    * ;
    *
    * <p>官网API文档链接:<a
@@ -1050,7 +1102,7 @@ public class User {
   /**
    * 更新用户所有信息，该接口用于更新通讯录中用户的字段。
    *
-   * <p>应用需要拥有待更新用户的通讯录授权，如果涉及到用户部门变更，还需要同时拥有变更前、后所有新部门的通讯录授权。;;本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[修改用户部分信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/patch)接口。
+   * <p>本接口已为历史版本，不再维护更新，不推荐使用。推荐你使用[修改用户部分信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/user/patch)接口。;;应用需要拥有待更新用户的通讯录授权，如果涉及到用户部门变更，还需要同时拥有变更前、后所有新部门的通讯录授权。
    * ;
    *
    * <p>官网API文档链接:<a

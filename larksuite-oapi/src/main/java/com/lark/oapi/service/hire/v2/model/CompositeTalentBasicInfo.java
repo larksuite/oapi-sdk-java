@@ -184,6 +184,86 @@ public class CompositeTalentBasicInfo {
   @SerializedName("confidential")
   private Integer confidential;
 
+  /**
+   * 创建人 ID，类型由 user_id_type 指定。
+   *
+   * <p>示例值：ou_f476cb099ac9227c9bae09ce46112579
+   */
+  @SerializedName("creator_id")
+  private String creatorId;
+
+  /**
+   * 所在地编码及名称；仅在 current_location_code 可见且名称可解析时返回。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("current_location")
+  private TalentDisplayLocation currentLocation;
+
+  /**
+   * 意向地点编码及名称；仅在 preferred_location_code_list 可见且名称可解析时返回。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("preferred_locations")
+  private TalentDisplayLocation[] preferredLocations;
+
+  /**
+   * 国籍编码及名称；仅在 nationality_code 可见且名称可解析时返回。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("nationality")
+  private TalentDisplayLocation nationality;
+
+  /**
+   * 家乡编码及名称；仅在 hometown_location_code 可见且名称可解析时返回。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("hometown_location")
+  private TalentDisplayLocation hometownLocation;
+
+  /**
+   * 户口所在地详情。仅当原有户口所在地编码可见、开启展示且能匹配名称时返回。缺少编码或查询失败时省略。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("hukou_location")
+  private TalentDisplayLocation hukouLocation;
+
+  /**
+   * 最高职级建议
+   *
+   * <p>示例值：
+   */
+  @SerializedName("gender_name")
+  private I18n genderName;
+
+  /**
+   * 最高职级建议
+   *
+   * <p>示例值：
+   */
+  @SerializedName("marital_status_name")
+  private I18n maritalStatusName;
+
+  /**
+   * 最高职级建议
+   *
+   * <p>示例值：
+   */
+  @SerializedName("identification_type_name")
+  private I18n identificationTypeName;
+
+  /**
+   * 创建人标识及姓名；仅在 creator_id 可见且姓名可解析时返回。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("creator")
+  private IdNameObject creator;
+
   public String getName() {
     return this.name;
   }
@@ -352,6 +432,86 @@ public class CompositeTalentBasicInfo {
     this.confidential = confidential;
   }
 
+  public String getCreatorId() {
+    return this.creatorId;
+  }
+
+  public void setCreatorId(String creatorId) {
+    this.creatorId = creatorId;
+  }
+
+  public TalentDisplayLocation getCurrentLocation() {
+    return this.currentLocation;
+  }
+
+  public void setCurrentLocation(TalentDisplayLocation currentLocation) {
+    this.currentLocation = currentLocation;
+  }
+
+  public TalentDisplayLocation[] getPreferredLocations() {
+    return this.preferredLocations;
+  }
+
+  public void setPreferredLocations(TalentDisplayLocation[] preferredLocations) {
+    this.preferredLocations = preferredLocations;
+  }
+
+  public TalentDisplayLocation getNationality() {
+    return this.nationality;
+  }
+
+  public void setNationality(TalentDisplayLocation nationality) {
+    this.nationality = nationality;
+  }
+
+  public TalentDisplayLocation getHometownLocation() {
+    return this.hometownLocation;
+  }
+
+  public void setHometownLocation(TalentDisplayLocation hometownLocation) {
+    this.hometownLocation = hometownLocation;
+  }
+
+  public TalentDisplayLocation getHukouLocation() {
+    return this.hukouLocation;
+  }
+
+  public void setHukouLocation(TalentDisplayLocation hukouLocation) {
+    this.hukouLocation = hukouLocation;
+  }
+
+  public I18n getGenderName() {
+    return this.genderName;
+  }
+
+  public void setGenderName(I18n genderName) {
+    this.genderName = genderName;
+  }
+
+  public I18n getMaritalStatusName() {
+    return this.maritalStatusName;
+  }
+
+  public void setMaritalStatusName(I18n maritalStatusName) {
+    this.maritalStatusName = maritalStatusName;
+  }
+
+  public I18n getIdentificationTypeName() {
+    return this.identificationTypeName;
+  }
+
+  public void setIdentificationTypeName(I18n identificationTypeName) {
+    this.identificationTypeName = identificationTypeName;
+  }
+
+  public IdNameObject getCreator() {
+    return this.creator;
+  }
+
+  public void setCreator(IdNameObject creator) {
+    this.creator = creator;
+  }
+
   // builder 开始
   public CompositeTalentBasicInfo() {}
 
@@ -482,6 +642,66 @@ public class CompositeTalentBasicInfo {
      * <p>示例值：1
      */
     this.confidential = builder.confidential;
+    /**
+     * 创建人 ID，类型由 user_id_type 指定。
+     *
+     * <p>示例值：ou_f476cb099ac9227c9bae09ce46112579
+     */
+    this.creatorId = builder.creatorId;
+    /**
+     * 所在地编码及名称；仅在 current_location_code 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     */
+    this.currentLocation = builder.currentLocation;
+    /**
+     * 意向地点编码及名称；仅在 preferred_location_code_list 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     */
+    this.preferredLocations = builder.preferredLocations;
+    /**
+     * 国籍编码及名称；仅在 nationality_code 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     */
+    this.nationality = builder.nationality;
+    /**
+     * 家乡编码及名称；仅在 hometown_location_code 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     */
+    this.hometownLocation = builder.hometownLocation;
+    /**
+     * 户口所在地详情。仅当原有户口所在地编码可见、开启展示且能匹配名称时返回。缺少编码或查询失败时省略。
+     *
+     * <p>示例值：
+     */
+    this.hukouLocation = builder.hukouLocation;
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    this.genderName = builder.genderName;
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    this.maritalStatusName = builder.maritalStatusName;
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    this.identificationTypeName = builder.identificationTypeName;
+    /**
+     * 创建人标识及姓名；仅在 creator_id 可见且姓名可解析时返回。
+     *
+     * <p>示例值：
+     */
+    this.creator = builder.creator;
   }
 
   public static class Builder {
@@ -631,6 +851,76 @@ public class CompositeTalentBasicInfo {
      * <p>示例值：1
      */
     private Integer confidential;
+
+    /**
+     * 创建人 ID，类型由 user_id_type 指定。
+     *
+     * <p>示例值：ou_f476cb099ac9227c9bae09ce46112579
+     */
+    private String creatorId;
+
+    /**
+     * 所在地编码及名称；仅在 current_location_code 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     */
+    private TalentDisplayLocation currentLocation;
+
+    /**
+     * 意向地点编码及名称；仅在 preferred_location_code_list 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     */
+    private TalentDisplayLocation[] preferredLocations;
+
+    /**
+     * 国籍编码及名称；仅在 nationality_code 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     */
+    private TalentDisplayLocation nationality;
+
+    /**
+     * 家乡编码及名称；仅在 hometown_location_code 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     */
+    private TalentDisplayLocation hometownLocation;
+
+    /**
+     * 户口所在地详情。仅当原有户口所在地编码可见、开启展示且能匹配名称时返回。缺少编码或查询失败时省略。
+     *
+     * <p>示例值：
+     */
+    private TalentDisplayLocation hukouLocation;
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    private I18n genderName;
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    private I18n maritalStatusName;
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     */
+    private I18n identificationTypeName;
+
+    /**
+     * 创建人标识及姓名；仅在 creator_id 可见且姓名可解析时返回。
+     *
+     * <p>示例值：
+     */
+    private IdNameObject creator;
 
     /**
      * 名字
@@ -902,6 +1192,136 @@ public class CompositeTalentBasicInfo {
      */
     public Builder confidential(Integer confidential) {
       this.confidential = confidential;
+      return this;
+    }
+
+    /**
+     * 创建人 ID，类型由 user_id_type 指定。
+     *
+     * <p>示例值：ou_f476cb099ac9227c9bae09ce46112579
+     *
+     * @param creatorId
+     * @return
+     */
+    public Builder creatorId(String creatorId) {
+      this.creatorId = creatorId;
+      return this;
+    }
+
+    /**
+     * 所在地编码及名称；仅在 current_location_code 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     *
+     * @param currentLocation
+     * @return
+     */
+    public Builder currentLocation(TalentDisplayLocation currentLocation) {
+      this.currentLocation = currentLocation;
+      return this;
+    }
+
+    /**
+     * 意向地点编码及名称；仅在 preferred_location_code_list 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     *
+     * @param preferredLocations
+     * @return
+     */
+    public Builder preferredLocations(TalentDisplayLocation[] preferredLocations) {
+      this.preferredLocations = preferredLocations;
+      return this;
+    }
+
+    /**
+     * 国籍编码及名称；仅在 nationality_code 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     *
+     * @param nationality
+     * @return
+     */
+    public Builder nationality(TalentDisplayLocation nationality) {
+      this.nationality = nationality;
+      return this;
+    }
+
+    /**
+     * 家乡编码及名称；仅在 hometown_location_code 可见且名称可解析时返回。
+     *
+     * <p>示例值：
+     *
+     * @param hometownLocation
+     * @return
+     */
+    public Builder hometownLocation(TalentDisplayLocation hometownLocation) {
+      this.hometownLocation = hometownLocation;
+      return this;
+    }
+
+    /**
+     * 户口所在地详情。仅当原有户口所在地编码可见、开启展示且能匹配名称时返回。缺少编码或查询失败时省略。
+     *
+     * <p>示例值：
+     *
+     * @param hukouLocation
+     * @return
+     */
+    public Builder hukouLocation(TalentDisplayLocation hukouLocation) {
+      this.hukouLocation = hukouLocation;
+      return this;
+    }
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     *
+     * @param genderName
+     * @return
+     */
+    public Builder genderName(I18n genderName) {
+      this.genderName = genderName;
+      return this;
+    }
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     *
+     * @param maritalStatusName
+     * @return
+     */
+    public Builder maritalStatusName(I18n maritalStatusName) {
+      this.maritalStatusName = maritalStatusName;
+      return this;
+    }
+
+    /**
+     * 最高职级建议
+     *
+     * <p>示例值：
+     *
+     * @param identificationTypeName
+     * @return
+     */
+    public Builder identificationTypeName(I18n identificationTypeName) {
+      this.identificationTypeName = identificationTypeName;
+      return this;
+    }
+
+    /**
+     * 创建人标识及姓名；仅在 creator_id 可见且姓名可解析时返回。
+     *
+     * <p>示例值：
+     *
+     * @param creator
+     * @return
+     */
+    public Builder creator(IdNameObject creator) {
+      this.creator = creator;
       return this;
     }
 

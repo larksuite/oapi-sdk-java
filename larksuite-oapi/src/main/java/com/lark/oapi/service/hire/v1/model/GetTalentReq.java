@@ -36,9 +36,9 @@ public class GetTalentReq {
   }
 
   /**
-   * 人才 ID
+   * 人才ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)接口获取
    *
-   * <p>示例值：6960663240925956555
+   * <p>示例值：6891560630172518670
    */
   @Path
   @SerializedName("talent_id")
@@ -63,9 +63,9 @@ public class GetTalentReq {
      */
     this.userIdType = builder.userIdType;
     /**
-     * 人才 ID
+     * 人才ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)接口获取
      *
-     * <p>示例值：6960663240925956555
+     * <p>示例值：6891560630172518670
      */
     this.talentId = builder.talentId;
   }
@@ -86,12 +86,13 @@ public class GetTalentReq {
       return this;
     }
 
-    private String talentId; // 人才 ID
+    private String
+        talentId; // 人才ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)接口获取
 
     /**
-     * 人才 ID
+     * 人才ID，可通过[获取人才列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/talent/list)接口获取
      *
-     * <p>示例值：6960663240925956555
+     * <p>示例值：6891560630172518670
      *
      * @param talentId
      * @return

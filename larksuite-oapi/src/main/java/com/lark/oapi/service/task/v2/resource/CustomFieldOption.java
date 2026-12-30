@@ -62,7 +62,7 @@ public class CustomFieldOption {
             reqOptions,
             "POST",
             "/open-apis/task/v2/custom_fields/:custom_field_guid/options",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -110,7 +110,7 @@ public class CustomFieldOption {
             reqOptions,
             "POST",
             "/open-apis/task/v2/custom_fields/:custom_field_guid/options",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -164,7 +164,7 @@ public class CustomFieldOption {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/custom_fields/:custom_field_guid/options/:option_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -215,7 +215,7 @@ public class CustomFieldOption {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/custom_fields/:custom_field_guid/options/:option_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

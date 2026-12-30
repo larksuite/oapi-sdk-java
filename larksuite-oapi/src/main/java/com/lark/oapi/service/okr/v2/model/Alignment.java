@@ -89,6 +89,14 @@ public class Alignment {
   @SerializedName("to_entity_id")
   private String toEntityId;
 
+  /**
+   * 对齐是否来自草稿目标
+   *
+   * <p>示例值：
+   */
+  @SerializedName("is_draft")
+  private Boolean isDraft;
+
   public String getId() {
     return this.id;
   }
@@ -161,6 +169,14 @@ public class Alignment {
     this.toEntityId = toEntityId;
   }
 
+  public Boolean getIsDraft() {
+    return this.isDraft;
+  }
+
+  public void setIsDraft(Boolean isDraft) {
+    this.isDraft = isDraft;
+  }
+
   // builder 开始
   public Alignment() {}
 
@@ -219,6 +235,12 @@ public class Alignment {
      * <p>示例值：7342342398472398473
      */
     this.toEntityId = builder.toEntityId;
+    /**
+     * 对齐是否来自草稿目标
+     *
+     * <p>示例值：
+     */
+    this.isDraft = builder.isDraft;
   }
 
   public static class Builder {
@@ -284,6 +306,13 @@ public class Alignment {
      * <p>示例值：7342342398472398473
      */
     private String toEntityId;
+
+    /**
+     * 对齐是否来自草稿目标
+     *
+     * <p>示例值：
+     */
+    private Boolean isDraft;
 
     /**
      * 对齐的 ID
@@ -427,6 +456,19 @@ public class Alignment {
      */
     public Builder toEntityId(String toEntityId) {
       this.toEntityId = toEntityId;
+      return this;
+    }
+
+    /**
+     * 对齐是否来自草稿目标
+     *
+     * <p>示例值：
+     *
+     * @param isDraft
+     * @return
+     */
+    public Builder isDraft(Boolean isDraft) {
+      this.isDraft = isDraft;
       return this;
     }
 

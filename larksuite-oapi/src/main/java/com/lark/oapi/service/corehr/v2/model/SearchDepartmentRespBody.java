@@ -54,7 +54,7 @@ public class SearchDepartmentRespBody {
    * <p>示例值：500
    */
   @SerializedName("total_count")
-  private String totalCount;
+  private Integer totalCount;
 
   public Department[] getItems() {
     return this.items;
@@ -88,11 +88,11 @@ public class SearchDepartmentRespBody {
     this.rejectExport = rejectExport;
   }
 
-  public String getTotalCount() {
+  public Integer getTotalCount() {
     return this.totalCount;
   }
 
-  public void setTotalCount(String totalCount) {
+  public void setTotalCount(Integer totalCount) {
     this.totalCount = totalCount;
   }
 }

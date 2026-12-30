@@ -140,7 +140,9 @@ public class Application {
   }
 
   /**
-   * ，
+   * 创建投递，为人才在特定职位上创建投递。
+   *
+   * <p>若创建投递的简历来源类型属于「员工转岗」或「实习生转正」，则人才需处于已入职状态。 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=hire&resource=application&version=v1</a>
@@ -189,7 +191,9 @@ public class Application {
   }
 
   /**
-   * ，
+   * 创建投递，为人才在特定职位上创建投递。
+   *
+   * <p>若创建投递的简历来源类型属于「员工转岗」或「实习生转正」，则人才需处于已入职状态。 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=hire&resource=application&version=v1</a>
@@ -235,7 +239,10 @@ public class Application {
   }
 
   /**
-   * ，
+   * 获取投递信息，根据投递 ID 获取单个投递信息。
+   *
+   * <p>该接口不再更新，推荐使用新接口：[获取投递详情](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/get_detail)
+   * ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=application&version=v1</a>
@@ -283,7 +290,10 @@ public class Application {
   }
 
   /**
-   * ，
+   * 获取投递信息，根据投递 ID 获取单个投递信息。
+   *
+   * <p>该接口不再更新，推荐使用新接口：[获取投递详情](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/get_detail)
+   * ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=get&project=hire&resource=application&version=v1</a>
@@ -428,7 +438,7 @@ public class Application {
   }
 
   /**
-   * ，
+   * 获取投递列表，获取投递列表信息。可根据「招聘流程 ID」、「招聘阶段 ID」、「人才 ID」、「职位 ID」、「投递活跃状态」以及「投递更新时间」进行条件筛选。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=application&version=v1</a>
@@ -477,7 +487,7 @@ public class Application {
   }
 
   /**
-   * ，
+   * 获取投递列表，获取投递列表信息。可根据「招聘流程 ID」、「招聘阶段 ID」、「人才 ID」、「职位 ID」、「投递活跃状态」以及「投递更新时间」进行条件筛选。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=hire&resource=application&version=v1</a>
@@ -523,7 +533,7 @@ public class Application {
   }
 
   /**
-   * ，
+   * 获取 Offer 信息，根据投递 ID 获取 Offer 信息。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=offer&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=offer&project=hire&resource=application&version=v1</a>
@@ -572,7 +582,7 @@ public class Application {
   }
 
   /**
-   * ，
+   * 获取 Offer 信息，根据投递 ID 获取 Offer 信息。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=offer&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=offer&project=hire&resource=application&version=v1</a>
@@ -717,7 +727,7 @@ public class Application {
   }
 
   /**
-   * ，
+   * 终止投递，根据投递 ID 修改投递状态为「已终止」。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=terminate&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=terminate&project=hire&resource=application&version=v1</a>
@@ -766,7 +776,7 @@ public class Application {
   }
 
   /**
-   * ，
+   * 终止投递，根据投递 ID 修改投递状态为「已终止」。
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=terminate&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=terminate&project=hire&resource=application&version=v1</a>
@@ -812,7 +822,14 @@ public class Application {
   }
 
   /**
-   * ，
+   * 操作候选人入职，根据投递 ID 操作候选人入职并创建员工，后续可通过 [通过员工 ID
+   * 获取入职信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/employee/get)
+   * 接口获取入职信息。
+   *
+   * <p>- 调用前，请在「飞书招聘」-「设置」-「生态对接」- 「e-HR/OA办公系统」开启「通过 e-HR / OA 办公系统同步候选人入职、转正、离职事件」;-
+   * 操作入职之前投递须处于「待入职」阶段，可通过
+   * [转移投递阶段](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/transfer_stage)
+   * 接口将投递转到「待入职」阶段。 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=transfer_onboard&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=transfer_onboard&project=hire&resource=application&version=v1</a>
@@ -861,7 +878,14 @@ public class Application {
   }
 
   /**
-   * ，
+   * 操作候选人入职，根据投递 ID 操作候选人入职并创建员工，后续可通过 [通过员工 ID
+   * 获取入职信息](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/employee/get)
+   * 接口获取入职信息。
+   *
+   * <p>- 调用前，请在「飞书招聘」-「设置」-「生态对接」- 「e-HR/OA办公系统」开启「通过 e-HR / OA 办公系统同步候选人入职、转正、离职事件」;-
+   * 操作入职之前投递须处于「待入职」阶段，可通过
+   * [转移投递阶段](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/transfer_stage)
+   * 接口将投递转到「待入职」阶段。 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=transfer_onboard&project=hire&resource=application&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=transfer_onboard&project=hire&resource=application&version=v1</a>

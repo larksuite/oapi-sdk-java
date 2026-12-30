@@ -28,7 +28,7 @@ public class AiUsageNote {
   /**
    * 备注值类型
    *
-   * <p>示例值：
+   * <p>示例值：1
    */
   @SerializedName("key_type")
   private Integer keyType;
@@ -78,7 +78,7 @@ public class AiUsageNote {
     /**
      * 备注值类型
      *
-     * <p>示例值：
+     * <p>示例值：1
      */
     this.keyType = builder.keyType;
     /**
@@ -100,7 +100,7 @@ public class AiUsageNote {
     /**
      * 备注值类型
      *
-     * <p>示例值：
+     * <p>示例值：1
      */
     private Integer keyType;
 
@@ -127,7 +127,7 @@ public class AiUsageNote {
     /**
      * 备注值类型
      *
-     * <p>示例值：
+     * <p>示例值：1
      *
      * @param keyType
      * @return
@@ -140,7 +140,7 @@ public class AiUsageNote {
     /**
      * 备注值类型
      *
-     * <p>示例值：
+     * <p>示例值：1
      *
      * @param keyType {@link com.lark.oapi.service.admin.v1.enums.AiUsageNoteUsageRecordTagTypeEnum}
      * @return

@@ -137,6 +137,22 @@ public class ArchiveDetail {
   @SerializedName("archive_indicators")
   private ArchiveIndicator[] archiveIndicators;
 
+  /**
+   * 币种code
+   *
+   * <p>示例值：CNY
+   */
+  @SerializedName("currency_code")
+  private String currencyCode;
+
+  /**
+   * 薪级类型名称
+   *
+   * <p>示例值：
+   */
+  @SerializedName("currency_name")
+  private I18n currencyName;
+
   public String getUserId() {
     return this.userId;
   }
@@ -257,6 +273,22 @@ public class ArchiveDetail {
     this.archiveIndicators = archiveIndicators;
   }
 
+  public String getCurrencyCode() {
+    return this.currencyCode;
+  }
+
+  public void setCurrencyCode(String currencyCode) {
+    this.currencyCode = currencyCode;
+  }
+
+  public I18n getCurrencyName() {
+    return this.currencyName;
+  }
+
+  public void setCurrencyName(I18n currencyName) {
+    this.currencyName = currencyName;
+  }
+
   // builder 开始
   public ArchiveDetail() {}
 
@@ -351,6 +383,18 @@ public class ArchiveDetail {
      * <p>示例值：
      */
     this.archiveIndicators = builder.archiveIndicators;
+    /**
+     * 币种code
+     *
+     * <p>示例值：CNY
+     */
+    this.currencyCode = builder.currencyCode;
+    /**
+     * 薪级类型名称
+     *
+     * <p>示例值：
+     */
+    this.currencyName = builder.currencyName;
   }
 
   public static class Builder {
@@ -458,6 +502,20 @@ public class ArchiveDetail {
      * <p>示例值：
      */
     private ArchiveIndicator[] archiveIndicators;
+
+    /**
+     * 币种code
+     *
+     * <p>示例值：CNY
+     */
+    private String currencyCode;
+
+    /**
+     * 薪级类型名称
+     *
+     * <p>示例值：
+     */
+    private I18n currencyName;
 
     /**
      * 员工ID，返回的ID类型与查询参数中的「user_id_type」的取值一致
@@ -651,6 +709,32 @@ public class ArchiveDetail {
      */
     public Builder archiveIndicators(ArchiveIndicator[] archiveIndicators) {
       this.archiveIndicators = archiveIndicators;
+      return this;
+    }
+
+    /**
+     * 币种code
+     *
+     * <p>示例值：CNY
+     *
+     * @param currencyCode
+     * @return
+     */
+    public Builder currencyCode(String currencyCode) {
+      this.currencyCode = currencyCode;
+      return this;
+    }
+
+    /**
+     * 薪级类型名称
+     *
+     * <p>示例值：
+     *
+     * @param currencyName
+     * @return
+     */
+    public Builder currencyName(I18n currencyName) {
+      this.currencyName = currencyName;
       return this;
     }
 

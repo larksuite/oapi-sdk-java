@@ -41,6 +41,30 @@ public class Freebusy {
   @SerializedName("rsvp_status")
   private String rsvpStatus;
 
+  /**
+   * 是否为请假日程。仅在当前调用者有权查看该信息且来源已确定时返回；无权限或未知时省略，不以 false 表示未知。本期用于批量查询主日历忙闲和忙闲推荐。
+   *
+   * <p>示例值：true
+   */
+  @SerializedName("is_timeoff")
+  private Boolean isTimeoff;
+
+  /**
+   * 日程标题
+   *
+   * <p>示例值：休假中（上午） / 0.5-Days Time off
+   */
+  @SerializedName("summary")
+  private String summary;
+
+  /**
+   * 日程 ID
+   *
+   * <p>示例值：demo_uid_0
+   */
+  @SerializedName("event_id")
+  private String eventId;
+
   public String getStartTime() {
     return this.startTime;
   }
@@ -65,6 +89,30 @@ public class Freebusy {
     this.rsvpStatus = rsvpStatus;
   }
 
+  public Boolean getIsTimeoff() {
+    return this.isTimeoff;
+  }
+
+  public void setIsTimeoff(Boolean isTimeoff) {
+    this.isTimeoff = isTimeoff;
+  }
+
+  public String getSummary() {
+    return this.summary;
+  }
+
+  public void setSummary(String summary) {
+    this.summary = summary;
+  }
+
+  public String getEventId() {
+    return this.eventId;
+  }
+
+  public void setEventId(String eventId) {
+    this.eventId = eventId;
+  }
+
   // builder 开始
   public Freebusy() {}
 
@@ -87,6 +135,24 @@ public class Freebusy {
      * <p>示例值：
      */
     this.rsvpStatus = builder.rsvpStatus;
+    /**
+     * 是否为请假日程。仅在当前调用者有权查看该信息且来源已确定时返回；无权限或未知时省略，不以 false 表示未知。本期用于批量查询主日历忙闲和忙闲推荐。
+     *
+     * <p>示例值：true
+     */
+    this.isTimeoff = builder.isTimeoff;
+    /**
+     * 日程标题
+     *
+     * <p>示例值：休假中（上午） / 0.5-Days Time off
+     */
+    this.summary = builder.summary;
+    /**
+     * 日程 ID
+     *
+     * <p>示例值：demo_uid_0
+     */
+    this.eventId = builder.eventId;
   }
 
   public static class Builder {
@@ -110,6 +176,27 @@ public class Freebusy {
      * <p>示例值：
      */
     private String rsvpStatus;
+
+    /**
+     * 是否为请假日程。仅在当前调用者有权查看该信息且来源已确定时返回；无权限或未知时省略，不以 false 表示未知。本期用于批量查询主日历忙闲和忙闲推荐。
+     *
+     * <p>示例值：true
+     */
+    private Boolean isTimeoff;
+
+    /**
+     * 日程标题
+     *
+     * <p>示例值：休假中（上午） / 0.5-Days Time off
+     */
+    private String summary;
+
+    /**
+     * 日程 ID
+     *
+     * <p>示例值：demo_uid_0
+     */
+    private String eventId;
 
     /**
      * 忙闲信息开始时间，[RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339) date_time 格式。
@@ -161,6 +248,45 @@ public class Freebusy {
     public Builder rsvpStatus(
         com.lark.oapi.service.calendar.v4.enums.FreebusyRsvpStatusEnum rsvpStatus) {
       this.rsvpStatus = rsvpStatus.getValue();
+      return this;
+    }
+
+    /**
+     * 是否为请假日程。仅在当前调用者有权查看该信息且来源已确定时返回；无权限或未知时省略，不以 false 表示未知。本期用于批量查询主日历忙闲和忙闲推荐。
+     *
+     * <p>示例值：true
+     *
+     * @param isTimeoff
+     * @return
+     */
+    public Builder isTimeoff(Boolean isTimeoff) {
+      this.isTimeoff = isTimeoff;
+      return this;
+    }
+
+    /**
+     * 日程标题
+     *
+     * <p>示例值：休假中（上午） / 0.5-Days Time off
+     *
+     * @param summary
+     * @return
+     */
+    public Builder summary(String summary) {
+      this.summary = summary;
+      return this;
+    }
+
+    /**
+     * 日程 ID
+     *
+     * <p>示例值：demo_uid_0
+     *
+     * @param eventId
+     * @return
+     */
+    public Builder eventId(String eventId) {
+      this.eventId = eventId;
       return this;
     }
 

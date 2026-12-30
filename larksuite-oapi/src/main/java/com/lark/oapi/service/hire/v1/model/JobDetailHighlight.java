@@ -17,10 +17,9 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobDetailHighlight {
   /**
-   * 职位亮点
-   * ID，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中「职位亮点枚举定义」
+   * 职位亮点 ID
    *
-   * <p>示例值：7395082456917805339
+   * <p>示例值：6301
    */
   @SerializedName("id")
   private String id;
@@ -54,10 +53,9 @@ public class JobDetailHighlight {
 
   public JobDetailHighlight(Builder builder) {
     /**
-     * 职位亮点
-     * ID，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中「职位亮点枚举定义」
+     * 职位亮点 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6301
      */
     this.id = builder.id;
     /**
@@ -70,10 +68,9 @@ public class JobDetailHighlight {
 
   public static class Builder {
     /**
-     * 职位亮点
-     * ID，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中「职位亮点枚举定义」
+     * 职位亮点 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6301
      */
     private String id;
 
@@ -85,10 +82,9 @@ public class JobDetailHighlight {
     private I18n name;
 
     /**
-     * 职位亮点
-     * ID，详情请查看：[枚举常量介绍](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/enum)中「职位亮点枚举定义」
+     * 职位亮点 ID
      *
-     * <p>示例值：7395082456917805339
+     * <p>示例值：6301
      *
      * @param id
      * @return

@@ -24,11 +24,43 @@ public class ListInstanceCommentRespBody {
   @SerializedName("comments")
   private Comment[] comments;
 
+  /**
+   * 当前查询是否还有下一页
+   *
+   * <p>示例值：
+   */
+  @SerializedName("has_more")
+  private Boolean hasMore;
+
+  /**
+   * 下一页游标；末页为空字符串
+   *
+   * <p>示例值：opaque_page_token
+   */
+  @SerializedName("page_token")
+  private String pageToken;
+
   public Comment[] getComments() {
     return this.comments;
   }
 
   public void setComments(Comment[] comments) {
     this.comments = comments;
+  }
+
+  public Boolean getHasMore() {
+    return this.hasMore;
+  }
+
+  public void setHasMore(Boolean hasMore) {
+    this.hasMore = hasMore;
+  }
+
+  public String getPageToken() {
+    return this.pageToken;
+  }
+
+  public void setPageToken(String pageToken) {
+    this.pageToken = pageToken;
   }
 }

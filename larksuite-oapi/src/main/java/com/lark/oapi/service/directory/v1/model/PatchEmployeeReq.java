@@ -47,6 +47,15 @@ public class PatchEmployeeReq {
   @SerializedName("department_id_type")
   private String departmentIdType;
 
+  /**
+   * 仅在使用 user_access_token 时生效，指定本次按管理员还是普通员工身份鉴权；缺省或传空值默认 admin_user
+   *
+   * <p>示例值：admin_user
+   */
+  @Query
+  @SerializedName("user_auth_type")
+  private String userAuthType;
+
   public String getEmployeeIdType() {
     return this.employeeIdType;
   }
@@ -69,6 +78,14 @@ public class PatchEmployeeReq {
 
   public void setDepartmentIdType(String departmentIdType) {
     this.departmentIdType = departmentIdType;
+  }
+
+  public String getUserAuthType() {
+    return this.userAuthType;
+  }
+
+  public void setUserAuthType(String userAuthType) {
+    this.userAuthType = userAuthType;
   }
 
   /**
@@ -121,6 +138,12 @@ public class PatchEmployeeReq {
      */
     this.departmentIdType = builder.departmentIdType;
     /**
+     * 仅在使用 user_access_token 时生效，指定本次按管理员还是普通员工身份鉴权；缺省或传空值默认 admin_user
+     *
+     * <p>示例值：admin_user
+     */
+    this.userAuthType = builder.userAuthType;
+    /**
      * 员工ID，与employee_id_type类型保持一致。
      *
      * <p>示例值：eehsdna
@@ -133,6 +156,8 @@ public class PatchEmployeeReq {
     private String employeeIdType; // 此次调用中使用的用户ID的类型
     private Boolean isAdminRole; // adminRole鉴权
     private String departmentIdType; // 部门ID类型
+    private String
+        userAuthType; // 仅在使用 user_access_token 时生效，指定本次按管理员还是普通员工身份鉴权；缺省或传空值默认 admin_user
 
     /**
      * 此次调用中使用的用户ID的类型
@@ -201,6 +226,34 @@ public class PatchEmployeeReq {
         com.lark.oapi.service.directory.v1.enums.PatchEmployeeDepartmentIdTypeEnum
             departmentIdType) {
       this.departmentIdType = departmentIdType.getValue();
+      return this;
+    }
+
+    /**
+     * 仅在使用 user_access_token 时生效，指定本次按管理员还是普通员工身份鉴权；缺省或传空值默认 admin_user
+     *
+     * <p>示例值：admin_user
+     *
+     * @param userAuthType
+     * @return
+     */
+    public Builder userAuthType(String userAuthType) {
+      this.userAuthType = userAuthType;
+      return this;
+    }
+
+    /**
+     * 仅在使用 user_access_token 时生效，指定本次按管理员还是普通员工身份鉴权；缺省或传空值默认 admin_user
+     *
+     * <p>示例值：admin_user
+     *
+     * @param userAuthType {@link
+     *     com.lark.oapi.service.directory.v1.enums.PatchEmployeeUserAuthTypeEnum}
+     * @return
+     */
+    public Builder userAuthType(
+        com.lark.oapi.service.directory.v1.enums.PatchEmployeeUserAuthTypeEnum userAuthType) {
+      this.userAuthType = userAuthType.getValue();
       return this;
     }
 

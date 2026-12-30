@@ -17,8 +17,7 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobDetailType {
   /**
-   * 职位类别
-   * ID，详情请查看：[获取职位类别列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_type/list)
+   * 职位类别 ID
    *
    * <p>示例值：6890840777044265230
    */
@@ -54,8 +53,7 @@ public class JobDetailType {
 
   public JobDetailType(Builder builder) {
     /**
-     * 职位类别
-     * ID，详情请查看：[获取职位类别列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_type/list)
+     * 职位类别 ID
      *
      * <p>示例值：6890840777044265230
      */
@@ -70,8 +68,7 @@ public class JobDetailType {
 
   public static class Builder {
     /**
-     * 职位类别
-     * ID，详情请查看：[获取职位类别列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_type/list)
+     * 职位类别 ID
      *
      * <p>示例值：6890840777044265230
      */
@@ -85,8 +82,7 @@ public class JobDetailType {
     private I18n name;
 
     /**
-     * 职位类别
-     * ID，详情请查看：[获取职位类别列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_type/list)
+     * 职位类别 ID
      *
      * <p>示例值：6890840777044265230
      *

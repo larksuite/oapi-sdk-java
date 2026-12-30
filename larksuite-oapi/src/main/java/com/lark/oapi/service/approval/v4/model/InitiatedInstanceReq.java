@@ -73,6 +73,15 @@ public class InitiatedInstanceReq {
   private String endTimestamp;
 
   /**
+   * 搜索关键词
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("keyword")
+  private String keyword;
+
+  /**
    * 此次调用中使用的用户ID的类型
    *
    * <p>示例值：
@@ -129,6 +138,14 @@ public class InitiatedInstanceReq {
     this.endTimestamp = endTimestamp;
   }
 
+  public String getKeyword() {
+    return this.keyword;
+  }
+
+  public void setKeyword(String keyword) {
+    this.keyword = keyword;
+  }
+
   public String getUserIdType() {
     return this.userIdType;
   }
@@ -178,6 +195,12 @@ public class InitiatedInstanceReq {
      */
     this.endTimestamp = builder.endTimestamp;
     /**
+     * 搜索关键词
+     *
+     * <p>示例值：
+     */
+    this.keyword = builder.keyword;
+    /**
      * 此次调用中使用的用户ID的类型
      *
      * <p>示例值：
@@ -195,6 +218,7 @@ public class InitiatedInstanceReq {
     // Code，与返回值的definition_code对应，与其他接口中approval_code为同一概念，可使用返回值中内容（即从返回内容中获取到，用于做过滤）
     private String startTimestamp; // 按发起时间查询单据，时间范围的开始区间时间戳，精确到秒
     private String endTimestamp; // 按发起时间查询单据，时间范围的结束区间时间戳，精确到秒
+    private String keyword; // 搜索关键词
     private String userIdType; // 此次调用中使用的用户ID的类型
 
     /**
@@ -286,6 +310,19 @@ public class InitiatedInstanceReq {
      */
     public Builder endTimestamp(String endTimestamp) {
       this.endTimestamp = endTimestamp;
+      return this;
+    }
+
+    /**
+     * 搜索关键词
+     *
+     * <p>示例值：
+     *
+     * @param keyword
+     * @return
+     */
+    public Builder keyword(String keyword) {
+      this.keyword = keyword;
       return this;
     }
 

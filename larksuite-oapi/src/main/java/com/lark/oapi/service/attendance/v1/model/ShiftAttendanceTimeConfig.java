@@ -18,7 +18,7 @@ import com.lark.oapi.service.attendance.v1.enums.*;
 
 public class ShiftAttendanceTimeConfig {
   /**
-   * 应出勤时长，单位为分钟。
+   * 应出勤时长，单位为天。
    *
    * <p>示例值：1
    */
@@ -26,7 +26,7 @@ public class ShiftAttendanceTimeConfig {
   private Double attendanceTime;
 
   /**
-   * 上半天应出勤时长，单位为分钟。
+   * 上半天应出勤时长，单位为天。
    *
    * <p>示例值：1
    */
@@ -34,7 +34,7 @@ public class ShiftAttendanceTimeConfig {
   private Double onAttendanceTime;
 
   /**
-   * 下半天应出勤时长，单位为分钟。
+   * 下半天应出勤时长，单位为天。
    *
    * <p>示例值：1
    */
@@ -70,19 +70,19 @@ public class ShiftAttendanceTimeConfig {
 
   public ShiftAttendanceTimeConfig(Builder builder) {
     /**
-     * 应出勤时长，单位为分钟。
+     * 应出勤时长，单位为天。
      *
      * <p>示例值：1
      */
     this.attendanceTime = builder.attendanceTime;
     /**
-     * 上半天应出勤时长，单位为分钟。
+     * 上半天应出勤时长，单位为天。
      *
      * <p>示例值：1
      */
     this.onAttendanceTime = builder.onAttendanceTime;
     /**
-     * 下半天应出勤时长，单位为分钟。
+     * 下半天应出勤时长，单位为天。
      *
      * <p>示例值：1
      */
@@ -91,28 +91,28 @@ public class ShiftAttendanceTimeConfig {
 
   public static class Builder {
     /**
-     * 应出勤时长，单位为分钟。
+     * 应出勤时长，单位为天。
      *
      * <p>示例值：1
      */
     private Double attendanceTime;
 
     /**
-     * 上半天应出勤时长，单位为分钟。
+     * 上半天应出勤时长，单位为天。
      *
      * <p>示例值：1
      */
     private Double onAttendanceTime;
 
     /**
-     * 下半天应出勤时长，单位为分钟。
+     * 下半天应出勤时长，单位为天。
      *
      * <p>示例值：1
      */
     private Double offAttendanceTime;
 
     /**
-     * 应出勤时长，单位为分钟。
+     * 应出勤时长，单位为天。
      *
      * <p>示例值：1
      *
@@ -125,7 +125,7 @@ public class ShiftAttendanceTimeConfig {
     }
 
     /**
-     * 上半天应出勤时长，单位为分钟。
+     * 上半天应出勤时长，单位为天。
      *
      * <p>示例值：1
      *
@@ -138,7 +138,7 @@ public class ShiftAttendanceTimeConfig {
     }
 
     /**
-     * 下半天应出勤时长，单位为分钟。
+     * 下半天应出勤时长，单位为天。
      *
      * <p>示例值：1
      *

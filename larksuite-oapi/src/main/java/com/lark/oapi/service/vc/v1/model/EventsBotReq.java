@@ -37,7 +37,7 @@ public class EventsBotReq {
   private String pageToken;
 
   /**
-   * 待查询历史信息的起始时间
+   * 待查询历史信息的起始时间，为秒级 Unix 时间戳字符串（10 位）。不传入时不限制查询的起始时间；同时传入 end_time 时，start_time 不得晚于 end_time。
    *
    * <p>示例值：1609296809
    */
@@ -46,9 +46,9 @@ public class EventsBotReq {
   private String startTime;
 
   /**
-   * 待查询历史信息的结束时间
+   * 待查询历史信息的结束时间，为秒级 Unix 时间戳字符串（10 位）。不传入时不限制查询的结束时间；同时传入 start_time 时，end_time 不得早于 start_time。
    *
-   * <p>示例值：160929690
+   * <p>示例值：1609297809
    */
   @Query
   @SerializedName("end_time")
@@ -137,15 +137,15 @@ public class EventsBotReq {
      */
     this.pageToken = builder.pageToken;
     /**
-     * 待查询历史信息的起始时间
+     * 待查询历史信息的起始时间，为秒级 Unix 时间戳字符串（10 位）。不传入时不限制查询的起始时间；同时传入 end_time 时，start_time 不得晚于 end_time。
      *
      * <p>示例值：1609296809
      */
     this.startTime = builder.startTime;
     /**
-     * 待查询历史信息的结束时间
+     * 待查询历史信息的结束时间，为秒级 Unix 时间戳字符串（10 位）。不传入时不限制查询的结束时间；同时传入 start_time 时，end_time 不得早于 start_time。
      *
-     * <p>示例值：160929690
+     * <p>示例值：1609297809
      */
     this.endTime = builder.endTime;
     /**
@@ -165,8 +165,12 @@ public class EventsBotReq {
   public static class Builder {
     private String meetingId; // 会议唯一标识，可通过创建会议接口或会议列表查询接口获取。
     private String pageToken; // 分页标记，用于获取下一页数据。首次查询无需传入，后续查询需传入上一页返回的 `page_token` 值。
-    private String startTime; // 待查询历史信息的起始时间
-    private String endTime; // 待查询历史信息的结束时间
+    private String
+        startTime; // 待查询历史信息的起始时间，为秒级 Unix 时间戳字符串（10 位）。不传入时不限制查询的起始时间；同时传入 end_time 时，start_time
+    // 不得晚于 end_time。
+    private String
+        endTime; // 待查询历史信息的结束时间，为秒级 Unix 时间戳字符串（10 位）。不传入时不限制查询的结束时间；同时传入 start_time 时，end_time
+    // 不得早于 start_time。
     private Integer pageSize; // 分页大小
     private String userIdType; // 此次调用中使用的用户ID的类型
 
@@ -197,7 +201,7 @@ public class EventsBotReq {
     }
 
     /**
-     * 待查询历史信息的起始时间
+     * 待查询历史信息的起始时间，为秒级 Unix 时间戳字符串（10 位）。不传入时不限制查询的起始时间；同时传入 end_time 时，start_time 不得晚于 end_time。
      *
      * <p>示例值：1609296809
      *
@@ -210,9 +214,9 @@ public class EventsBotReq {
     }
 
     /**
-     * 待查询历史信息的结束时间
+     * 待查询历史信息的结束时间，为秒级 Unix 时间戳字符串（10 位）。不传入时不限制查询的结束时间；同时传入 start_time 时，end_time 不得早于 start_time。
      *
-     * <p>示例值：160929690
+     * <p>示例值：1609297809
      *
      * @param endTime
      * @return

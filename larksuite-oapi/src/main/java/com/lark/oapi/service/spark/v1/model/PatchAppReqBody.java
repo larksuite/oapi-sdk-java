@@ -41,6 +41,14 @@ public class PatchAppReqBody {
   @SerializedName("icon_url")
   private String iconUrl;
 
+  /**
+   * 应用运行页品牌标识状态，只允许 open（展示妙搭品牌标识）或 close（隐藏）。免费版应用关闭时请求被拒绝
+   *
+   * <p>示例值：close
+   */
+  @SerializedName("badge_status")
+  private String badgeStatus;
+
   public String getName() {
     return this.name;
   }
@@ -65,6 +73,14 @@ public class PatchAppReqBody {
     this.iconUrl = iconUrl;
   }
 
+  public String getBadgeStatus() {
+    return this.badgeStatus;
+  }
+
+  public void setBadgeStatus(String badgeStatus) {
+    this.badgeStatus = badgeStatus;
+  }
+
   // builder 开始
   public PatchAppReqBody() {}
 
@@ -87,6 +103,12 @@ public class PatchAppReqBody {
      * <p>示例值：https://example.com/app-icons/customer-service.png
      */
     this.iconUrl = builder.iconUrl;
+    /**
+     * 应用运行页品牌标识状态，只允许 open（展示妙搭品牌标识）或 close（隐藏）。免费版应用关闭时请求被拒绝
+     *
+     * <p>示例值：close
+     */
+    this.badgeStatus = builder.badgeStatus;
   }
 
   public static class Builder {
@@ -110,6 +132,13 @@ public class PatchAppReqBody {
      * <p>示例值：https://example.com/app-icons/customer-service.png
      */
     private String iconUrl;
+
+    /**
+     * 应用运行页品牌标识状态，只允许 open（展示妙搭品牌标识）或 close（隐藏）。免费版应用关闭时请求被拒绝
+     *
+     * <p>示例值：close
+     */
+    private String badgeStatus;
 
     /**
      * 应用名称，用于在管理后台和前端展示，支持中英文，长度不超过64字符
@@ -147,6 +176,19 @@ public class PatchAppReqBody {
      */
     public Builder iconUrl(String iconUrl) {
       this.iconUrl = iconUrl;
+      return this;
+    }
+
+    /**
+     * 应用运行页品牌标识状态，只允许 open（展示妙搭品牌标识）或 close（隐藏）。免费版应用关闭时请求被拒绝
+     *
+     * <p>示例值：close
+     *
+     * @param badgeStatus
+     * @return
+     */
+    public Builder badgeStatus(String badgeStatus) {
+      this.badgeStatus = badgeStatus;
       return this;
     }
 

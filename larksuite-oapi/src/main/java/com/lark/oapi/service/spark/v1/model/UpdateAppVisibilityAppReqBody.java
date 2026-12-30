@@ -65,6 +65,14 @@ public class UpdateAppVisibilityAppReqBody {
   @SerializedName("scope")
   private String scope;
 
+  /**
+   * 谁可以添加、移除可访问用户；0 为可访问用户，1 为可开发用户，2 为可管理用户。未传保留原值。
+   *
+   * <p>示例值：0
+   */
+  @SerializedName("share_scope_type")
+  private Integer shareScopeType;
+
   public String[] getUsers() {
     return this.users;
   }
@@ -113,6 +121,14 @@ public class UpdateAppVisibilityAppReqBody {
     this.scope = scope;
   }
 
+  public Integer getShareScopeType() {
+    return this.shareScopeType;
+  }
+
+  public void setShareScopeType(Integer shareScopeType) {
+    this.shareScopeType = shareScopeType;
+  }
+
   // builder 开始
   public UpdateAppVisibilityAppReqBody() {}
 
@@ -153,6 +169,12 @@ public class UpdateAppVisibilityAppReqBody {
      * <p>示例值：Range
      */
     this.scope = builder.scope;
+    /**
+     * 谁可以添加、移除可访问用户；0 为可访问用户，1 为可开发用户，2 为可管理用户。未传保留原值。
+     *
+     * <p>示例值：0
+     */
+    this.shareScopeType = builder.shareScopeType;
   }
 
   public static class Builder {
@@ -197,6 +219,13 @@ public class UpdateAppVisibilityAppReqBody {
      * <p>示例值：Range
      */
     private String scope;
+
+    /**
+     * 谁可以添加、移除可访问用户；0 为可访问用户，1 为可开发用户，2 为可管理用户。未传保留原值。
+     *
+     * <p>示例值：0
+     */
+    private Integer shareScopeType;
 
     /**
      * 仅 Scope = Range 时生效，授权用户 open_id 列表
@@ -273,6 +302,35 @@ public class UpdateAppVisibilityAppReqBody {
      */
     public Builder scope(String scope) {
       this.scope = scope;
+      return this;
+    }
+
+    /**
+     * 谁可以添加、移除可访问用户；0 为可访问用户，1 为可开发用户，2 为可管理用户。未传保留原值。
+     *
+     * <p>示例值：0
+     *
+     * @param shareScopeType
+     * @return
+     */
+    public Builder shareScopeType(Integer shareScopeType) {
+      this.shareScopeType = shareScopeType;
+      return this;
+    }
+
+    /**
+     * 谁可以添加、移除可访问用户；0 为可访问用户，1 为可开发用户，2 为可管理用户。未传保留原值。
+     *
+     * <p>示例值：0
+     *
+     * @param shareScopeType {@link
+     *     com.lark.oapi.service.spark.v1.enums.UpdateAppVisibilityAppShareScopeTypeEnum}
+     * @return
+     */
+    public Builder shareScopeType(
+        com.lark.oapi.service.spark.v1.enums.UpdateAppVisibilityAppShareScopeTypeEnum
+            shareScopeType) {
+      this.shareScopeType = shareScopeType.getValue();
       return this;
     }
 

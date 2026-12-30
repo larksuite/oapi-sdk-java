@@ -57,6 +57,22 @@ public class UserSearchFilter {
   @SerializedName("user_ids")
   private String[] userIds;
 
+  /**
+   * 是否包含Agent Employee员工（默认只搜真人，设置为true时同时搜真人和Agent Employee）
+   *
+   * <p>示例值：
+   */
+  @SerializedName("is_need_agent")
+  private Boolean isNeedAgent;
+
+  /**
+   * 是否仅搜索Agent Employee员工，设置为true时只搜Agent Employee员工
+   *
+   * <p>示例值：
+   */
+  @SerializedName("only_agent")
+  private Boolean onlyAgent;
+
   public Boolean getIsResigned() {
     return this.isResigned;
   }
@@ -97,6 +113,22 @@ public class UserSearchFilter {
     this.userIds = userIds;
   }
 
+  public Boolean getIsNeedAgent() {
+    return this.isNeedAgent;
+  }
+
+  public void setIsNeedAgent(Boolean isNeedAgent) {
+    this.isNeedAgent = isNeedAgent;
+  }
+
+  public Boolean getOnlyAgent() {
+    return this.onlyAgent;
+  }
+
+  public void setOnlyAgent(Boolean onlyAgent) {
+    this.onlyAgent = onlyAgent;
+  }
+
   // builder 开始
   public UserSearchFilter() {}
 
@@ -131,6 +163,18 @@ public class UserSearchFilter {
      * <p>示例值：
      */
     this.userIds = builder.userIds;
+    /**
+     * 是否包含Agent Employee员工（默认只搜真人，设置为true时同时搜真人和Agent Employee）
+     *
+     * <p>示例值：
+     */
+    this.isNeedAgent = builder.isNeedAgent;
+    /**
+     * 是否仅搜索Agent Employee员工，设置为true时只搜Agent Employee员工
+     *
+     * <p>示例值：
+     */
+    this.onlyAgent = builder.onlyAgent;
   }
 
   public static class Builder {
@@ -168,6 +212,20 @@ public class UserSearchFilter {
      * <p>示例值：
      */
     private String[] userIds;
+
+    /**
+     * 是否包含Agent Employee员工（默认只搜真人，设置为true时同时搜真人和Agent Employee）
+     *
+     * <p>示例值：
+     */
+    private Boolean isNeedAgent;
+
+    /**
+     * 是否仅搜索Agent Employee员工，设置为true时只搜Agent Employee员工
+     *
+     * <p>示例值：
+     */
+    private Boolean onlyAgent;
 
     /**
      * 是否离职（默认在职+离职且聊过天，设置true，仅搜离职且聊过天）
@@ -231,6 +289,32 @@ public class UserSearchFilter {
      */
     public Builder userIds(String[] userIds) {
       this.userIds = userIds;
+      return this;
+    }
+
+    /**
+     * 是否包含Agent Employee员工（默认只搜真人，设置为true时同时搜真人和Agent Employee）
+     *
+     * <p>示例值：
+     *
+     * @param isNeedAgent
+     * @return
+     */
+    public Builder isNeedAgent(Boolean isNeedAgent) {
+      this.isNeedAgent = isNeedAgent;
+      return this;
+    }
+
+    /**
+     * 是否仅搜索Agent Employee员工，设置为true时只搜Agent Employee员工
+     *
+     * <p>示例值：
+     *
+     * @param onlyAgent
+     * @return
+     */
+    public Builder onlyAgent(Boolean onlyAgent) {
+      this.onlyAgent = onlyAgent;
       return this;
     }
 

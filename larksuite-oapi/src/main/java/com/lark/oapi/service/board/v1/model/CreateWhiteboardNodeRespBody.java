@@ -32,6 +32,14 @@ public class CreateWhiteboardNodeRespBody {
   @SerializedName("client_token")
   private String clientToken;
 
+  /**
+   * 本次更新写入前的画板版本号
+   *
+   * <p>示例值：10
+   */
+  @SerializedName("previous_revision")
+  private String previousRevision;
+
   public String[] getIds() {
     return this.ids;
   }
@@ -46,5 +54,13 @@ public class CreateWhiteboardNodeRespBody {
 
   public void setClientToken(String clientToken) {
     this.clientToken = clientToken;
+  }
+
+  public String getPreviousRevision() {
+    return this.previousRevision;
+  }
+
+  public void setPreviousRevision(String previousRevision) {
+    this.previousRevision = previousRevision;
   }
 }

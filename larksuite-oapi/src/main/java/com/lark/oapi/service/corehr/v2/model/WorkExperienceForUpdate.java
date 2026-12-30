@@ -17,27 +17,51 @@ import com.google.gson.annotations.SerializedName;
 import com.lark.oapi.service.corehr.v2.enums.*;
 
 public class WorkExperienceForUpdate {
-  /** 示例值： */
+  /**
+   * 公司名称
+   *
+   * <p>示例值：猎豹
+   */
   @SerializedName("company_name")
   private String companyName;
 
-  /** 示例值： */
+  /**
+   * 开始时间
+   *
+   * <p>示例值：2015-02-01
+   */
   @SerializedName("start_time")
   private String startTime;
 
-  /** 示例值： */
+  /**
+   * 结束时间
+   *
+   * <p>示例值：2017-02-01
+   */
   @SerializedName("end_time")
   private String endTime;
 
-  /** 示例值： */
+  /**
+   * 岗位
+   *
+   * <p>示例值：产品经理
+   */
   @SerializedName("job_title")
   private String jobTitle;
 
-  /** 示例值： */
+  /**
+   * 工作描述
+   *
+   * <p>示例值：app
+   */
   @SerializedName("description")
   private String description;
 
-  /** 示例值： */
+  /**
+   * 部门
+   *
+   * <p>示例值：部门名称
+   */
   @SerializedName("department")
   private String department;
 
@@ -109,17 +133,41 @@ public class WorkExperienceForUpdate {
   public WorkExperienceForUpdate() {}
 
   public WorkExperienceForUpdate(Builder builder) {
-    /** 示例值： */
+    /**
+     * 公司名称
+     *
+     * <p>示例值：猎豹
+     */
     this.companyName = builder.companyName;
-    /** 示例值： */
+    /**
+     * 开始时间
+     *
+     * <p>示例值：2015-02-01
+     */
     this.startTime = builder.startTime;
-    /** 示例值： */
+    /**
+     * 结束时间
+     *
+     * <p>示例值：2017-02-01
+     */
     this.endTime = builder.endTime;
-    /** 示例值： */
+    /**
+     * 岗位
+     *
+     * <p>示例值：产品经理
+     */
     this.jobTitle = builder.jobTitle;
-    /** 示例值： */
+    /**
+     * 工作描述
+     *
+     * <p>示例值：app
+     */
     this.description = builder.description;
-    /** 示例值： */
+    /**
+     * 部门
+     *
+     * <p>示例值：部门名称
+     */
     this.department = builder.department;
     /**
      * 自定义字段
@@ -130,22 +178,46 @@ public class WorkExperienceForUpdate {
   }
 
   public static class Builder {
-    /** 示例值： */
+    /**
+     * 公司名称
+     *
+     * <p>示例值：猎豹
+     */
     private String companyName;
 
-    /** 示例值： */
+    /**
+     * 开始时间
+     *
+     * <p>示例值：2015-02-01
+     */
     private String startTime;
 
-    /** 示例值： */
+    /**
+     * 结束时间
+     *
+     * <p>示例值：2017-02-01
+     */
     private String endTime;
 
-    /** 示例值： */
+    /**
+     * 岗位
+     *
+     * <p>示例值：产品经理
+     */
     private String jobTitle;
 
-    /** 示例值： */
+    /**
+     * 工作描述
+     *
+     * <p>示例值：app
+     */
     private String description;
 
-    /** 示例值： */
+    /**
+     * 部门
+     *
+     * <p>示例值：部门名称
+     */
     private String department;
 
     /**
@@ -156,7 +228,9 @@ public class WorkExperienceForUpdate {
     private ObjectFieldData[] customFields;
 
     /**
-     * 示例值：
+     * 公司名称
+     *
+     * <p>示例值：猎豹
      *
      * @param companyName
      * @return
@@ -167,7 +241,9 @@ public class WorkExperienceForUpdate {
     }
 
     /**
-     * 示例值：
+     * 开始时间
+     *
+     * <p>示例值：2015-02-01
      *
      * @param startTime
      * @return
@@ -178,7 +254,9 @@ public class WorkExperienceForUpdate {
     }
 
     /**
-     * 示例值：
+     * 结束时间
+     *
+     * <p>示例值：2017-02-01
      *
      * @param endTime
      * @return
@@ -189,7 +267,9 @@ public class WorkExperienceForUpdate {
     }
 
     /**
-     * 示例值：
+     * 岗位
+     *
+     * <p>示例值：产品经理
      *
      * @param jobTitle
      * @return
@@ -200,7 +280,9 @@ public class WorkExperienceForUpdate {
     }
 
     /**
-     * 示例值：
+     * 工作描述
+     *
+     * <p>示例值：app
      *
      * @param description
      * @return
@@ -211,7 +293,9 @@ public class WorkExperienceForUpdate {
     }
 
     /**
-     * 示例值：
+     * 部门
+     *
+     * <p>示例值：部门名称
      *
      * @param department
      * @return

@@ -94,8 +94,16 @@ public class LumpSumPaymentDetailForCreate {
    *
    * <p>示例值：0
    */
-  @SerializedName("is_not_issued_due_to_offboardings")
-  private Integer isNotIssuedDueToOffboardings;
+  @SerializedName("is_not_issued_due_to_offboarding")
+  private Integer isNotIssuedDueToOffboarding;
+
+  /**
+   * 发放次序
+   *
+   * <p>示例值：1
+   */
+  @SerializedName("issuance_index")
+  private Integer issuanceIndex;
 
   public String getIssuanceAmount() {
     return this.issuanceAmount;
@@ -169,12 +177,20 @@ public class LumpSumPaymentDetailForCreate {
     this.detailReferencePeriodEndDate = detailReferencePeriodEndDate;
   }
 
-  public Integer getIsNotIssuedDueToOffboardings() {
-    return this.isNotIssuedDueToOffboardings;
+  public Integer getIsNotIssuedDueToOffboarding() {
+    return this.isNotIssuedDueToOffboarding;
   }
 
-  public void setIsNotIssuedDueToOffboardings(Integer isNotIssuedDueToOffboardings) {
-    this.isNotIssuedDueToOffboardings = isNotIssuedDueToOffboardings;
+  public void setIsNotIssuedDueToOffboarding(Integer isNotIssuedDueToOffboarding) {
+    this.isNotIssuedDueToOffboarding = isNotIssuedDueToOffboarding;
+  }
+
+  public Integer getIssuanceIndex() {
+    return this.issuanceIndex;
+  }
+
+  public void setIssuanceIndex(Integer issuanceIndex) {
+    this.issuanceIndex = issuanceIndex;
   }
 
   // builder 开始
@@ -240,7 +256,13 @@ public class LumpSumPaymentDetailForCreate {
      *
      * <p>示例值：0
      */
-    this.isNotIssuedDueToOffboardings = builder.isNotIssuedDueToOffboardings;
+    this.isNotIssuedDueToOffboarding = builder.isNotIssuedDueToOffboarding;
+    /**
+     * 发放次序
+     *
+     * <p>示例值：1
+     */
+    this.issuanceIndex = builder.issuanceIndex;
   }
 
   public static class Builder {
@@ -312,7 +334,14 @@ public class LumpSumPaymentDetailForCreate {
      *
      * <p>示例值：0
      */
-    private Integer isNotIssuedDueToOffboardings;
+    private Integer isNotIssuedDueToOffboarding;
+
+    /**
+     * 发放次序
+     *
+     * <p>示例值：1
+     */
+    private Integer issuanceIndex;
 
     /**
      * 一次性支付明细发放金额，可转数字的字符串，单位为入参中 currency_id 给定的币种
@@ -468,11 +497,24 @@ public class LumpSumPaymentDetailForCreate {
      *
      * <p>示例值：0
      *
-     * @param isNotIssuedDueToOffboardings
+     * @param isNotIssuedDueToOffboarding
      * @return
      */
-    public Builder isNotIssuedDueToOffboardings(Integer isNotIssuedDueToOffboardings) {
-      this.isNotIssuedDueToOffboardings = isNotIssuedDueToOffboardings;
+    public Builder isNotIssuedDueToOffboarding(Integer isNotIssuedDueToOffboarding) {
+      this.isNotIssuedDueToOffboarding = isNotIssuedDueToOffboarding;
+      return this;
+    }
+
+    /**
+     * 发放次序
+     *
+     * <p>示例值：1
+     *
+     * @param issuanceIndex
+     * @return
+     */
+    public Builder issuanceIndex(Integer issuanceIndex) {
+      this.issuanceIndex = issuanceIndex;
       return this;
     }
 

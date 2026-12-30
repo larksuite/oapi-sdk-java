@@ -25,7 +25,7 @@ public class TerminateApplicationReqBody {
   private Integer terminationType;
 
   /**
-   * 终止的具体原因的id列表
+   * 终止的具体原因的id列表，可通过[获取终止投递原因](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/termination_reason/list)接口获取
    *
    * <p>示例值：
    */
@@ -172,7 +172,7 @@ public class TerminateApplicationReqBody {
      */
     this.terminationType = builder.terminationType;
     /**
-     * 终止的具体原因的id列表
+     * 终止的具体原因的id列表，可通过[获取终止投递原因](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/termination_reason/list)接口获取
      *
      * <p>示例值：
      */
@@ -231,7 +231,7 @@ public class TerminateApplicationReqBody {
     private Integer terminationType;
 
     /**
-     * 终止的具体原因的id列表
+     * 终止的具体原因的id列表，可通过[获取终止投递原因](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/termination_reason/list)接口获取
      *
      * <p>示例值：
      */
@@ -300,7 +300,7 @@ public class TerminateApplicationReqBody {
     }
 
     /**
-     * 终止的具体原因的id列表
+     * 终止的具体原因的id列表，可通过[获取终止投递原因](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/termination_reason/list)接口获取
      *
      * <p>示例值：
      *

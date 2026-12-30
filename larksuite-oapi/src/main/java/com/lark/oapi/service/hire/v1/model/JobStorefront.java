@@ -17,8 +17,7 @@ import com.google.gson.annotations.SerializedName;
 
 public class JobStorefront {
   /**
-   * 门店
-   * ID，详情请查看：[获取门店信息列表](https://open.larkoffice.com/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/store/list)
+   * 门店ID
    *
    * <p>示例值：6960663240925956547
    */
@@ -66,7 +65,7 @@ public class JobStorefront {
   private JobUserInfo manager;
 
   /**
-   * 创建时间，毫秒时间戳
+   * 创建时间，毫秒级时间戳
    *
    * <p>示例值：1622484739955
    */
@@ -150,8 +149,7 @@ public class JobStorefront {
 
   public JobStorefront(Builder builder) {
     /**
-     * 门店
-     * ID，详情请查看：[获取门店信息列表](https://open.larkoffice.com/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/store/list)
+     * 门店ID
      *
      * <p>示例值：6960663240925956547
      */
@@ -187,7 +185,7 @@ public class JobStorefront {
      */
     this.manager = builder.manager;
     /**
-     * 创建时间，毫秒时间戳
+     * 创建时间，毫秒级时间戳
      *
      * <p>示例值：1622484739955
      */
@@ -202,8 +200,7 @@ public class JobStorefront {
 
   public static class Builder {
     /**
-     * 门店
-     * ID，详情请查看：[获取门店信息列表](https://open.larkoffice.com/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/store/list)
+     * 门店ID
      *
      * <p>示例值：6960663240925956547
      */
@@ -245,7 +242,7 @@ public class JobStorefront {
     private JobUserInfo manager;
 
     /**
-     * 创建时间，毫秒时间戳
+     * 创建时间，毫秒级时间戳
      *
      * <p>示例值：1622484739955
      */
@@ -259,8 +256,7 @@ public class JobStorefront {
     private I18n remark;
 
     /**
-     * 门店
-     * ID，详情请查看：[获取门店信息列表](https://open.larkoffice.com/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/store/list)
+     * 门店ID
      *
      * <p>示例值：6960663240925956547
      *
@@ -338,7 +334,7 @@ public class JobStorefront {
     }
 
     /**
-     * 创建时间，毫秒时间戳
+     * 创建时间，毫秒级时间戳
      *
      * <p>示例值：1622484739955
      *

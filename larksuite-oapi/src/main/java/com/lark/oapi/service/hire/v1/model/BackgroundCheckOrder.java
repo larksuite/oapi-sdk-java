@@ -200,6 +200,54 @@ public class BackgroundCheckOrder {
   @SerializedName("remark")
   private String remark;
 
+  /**
+   * 预计入职时间，Unix 毫秒时间戳
+   *
+   * <p>示例值：1767225600000
+   */
+  @SerializedName("expected_entry_time")
+  private Long expectedEntryTime;
+
+  /**
+   * 附件简历 ID
+   *
+   * <p>示例值：6985833807195212076
+   */
+  @SerializedName("attachment_resume_id")
+  private String attachmentResumeId;
+
+  /**
+   * 入职后办公地区 code，可为 Country、State 或 City
+   *
+   * <p>示例值：CN_1
+   */
+  @SerializedName("office_location_code")
+  private String officeLocationCode;
+
+  /**
+   * 创建人信息，包含标识及当前用户有权查看的名称。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("creator")
+  private JobUserInfo creator;
+
+  /**
+   * 候选人时区
+   *
+   * <p>示例值：
+   */
+  @SerializedName("location")
+  private CodeNameObject location;
+
+  /**
+   * 候选人时区
+   *
+   * <p>示例值：
+   */
+  @SerializedName("office_location")
+  private CodeNameObject officeLocation;
+
   public String getOrderId() {
     return this.orderId;
   }
@@ -384,6 +432,54 @@ public class BackgroundCheckOrder {
     this.remark = remark;
   }
 
+  public Long getExpectedEntryTime() {
+    return this.expectedEntryTime;
+  }
+
+  public void setExpectedEntryTime(Long expectedEntryTime) {
+    this.expectedEntryTime = expectedEntryTime;
+  }
+
+  public String getAttachmentResumeId() {
+    return this.attachmentResumeId;
+  }
+
+  public void setAttachmentResumeId(String attachmentResumeId) {
+    this.attachmentResumeId = attachmentResumeId;
+  }
+
+  public String getOfficeLocationCode() {
+    return this.officeLocationCode;
+  }
+
+  public void setOfficeLocationCode(String officeLocationCode) {
+    this.officeLocationCode = officeLocationCode;
+  }
+
+  public JobUserInfo getCreator() {
+    return this.creator;
+  }
+
+  public void setCreator(JobUserInfo creator) {
+    this.creator = creator;
+  }
+
+  public CodeNameObject getLocation() {
+    return this.location;
+  }
+
+  public void setLocation(CodeNameObject location) {
+    this.location = location;
+  }
+
+  public CodeNameObject getOfficeLocation() {
+    return this.officeLocation;
+  }
+
+  public void setOfficeLocation(CodeNameObject officeLocation) {
+    this.officeLocation = officeLocation;
+  }
+
   // builder 开始
   public BackgroundCheckOrder() {}
 
@@ -526,6 +622,42 @@ public class BackgroundCheckOrder {
      * <p>示例值：候选人很优秀
      */
     this.remark = builder.remark;
+    /**
+     * 预计入职时间，Unix 毫秒时间戳
+     *
+     * <p>示例值：1767225600000
+     */
+    this.expectedEntryTime = builder.expectedEntryTime;
+    /**
+     * 附件简历 ID
+     *
+     * <p>示例值：6985833807195212076
+     */
+    this.attachmentResumeId = builder.attachmentResumeId;
+    /**
+     * 入职后办公地区 code，可为 Country、State 或 City
+     *
+     * <p>示例值：CN_1
+     */
+    this.officeLocationCode = builder.officeLocationCode;
+    /**
+     * 创建人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    this.creator = builder.creator;
+    /**
+     * 候选人时区
+     *
+     * <p>示例值：
+     */
+    this.location = builder.location;
+    /**
+     * 候选人时区
+     *
+     * <p>示例值：
+     */
+    this.officeLocation = builder.officeLocation;
   }
 
   public static class Builder {
@@ -689,6 +821,48 @@ public class BackgroundCheckOrder {
      * <p>示例值：候选人很优秀
      */
     private String remark;
+
+    /**
+     * 预计入职时间，Unix 毫秒时间戳
+     *
+     * <p>示例值：1767225600000
+     */
+    private Long expectedEntryTime;
+
+    /**
+     * 附件简历 ID
+     *
+     * <p>示例值：6985833807195212076
+     */
+    private String attachmentResumeId;
+
+    /**
+     * 入职后办公地区 code，可为 Country、State 或 City
+     *
+     * <p>示例值：CN_1
+     */
+    private String officeLocationCode;
+
+    /**
+     * 创建人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    private JobUserInfo creator;
+
+    /**
+     * 候选人时区
+     *
+     * <p>示例值：
+     */
+    private CodeNameObject location;
+
+    /**
+     * 候选人时区
+     *
+     * <p>示例值：
+     */
+    private CodeNameObject officeLocation;
 
     /**
      * 背调订单 ID
@@ -986,6 +1160,84 @@ public class BackgroundCheckOrder {
      */
     public Builder remark(String remark) {
       this.remark = remark;
+      return this;
+    }
+
+    /**
+     * 预计入职时间，Unix 毫秒时间戳
+     *
+     * <p>示例值：1767225600000
+     *
+     * @param expectedEntryTime
+     * @return
+     */
+    public Builder expectedEntryTime(Long expectedEntryTime) {
+      this.expectedEntryTime = expectedEntryTime;
+      return this;
+    }
+
+    /**
+     * 附件简历 ID
+     *
+     * <p>示例值：6985833807195212076
+     *
+     * @param attachmentResumeId
+     * @return
+     */
+    public Builder attachmentResumeId(String attachmentResumeId) {
+      this.attachmentResumeId = attachmentResumeId;
+      return this;
+    }
+
+    /**
+     * 入职后办公地区 code，可为 Country、State 或 City
+     *
+     * <p>示例值：CN_1
+     *
+     * @param officeLocationCode
+     * @return
+     */
+    public Builder officeLocationCode(String officeLocationCode) {
+      this.officeLocationCode = officeLocationCode;
+      return this;
+    }
+
+    /**
+     * 创建人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     *
+     * @param creator
+     * @return
+     */
+    public Builder creator(JobUserInfo creator) {
+      this.creator = creator;
+      return this;
+    }
+
+    /**
+     * 候选人时区
+     *
+     * <p>示例值：
+     *
+     * @param location
+     * @return
+     */
+    public Builder location(CodeNameObject location) {
+      this.location = location;
+      return this;
+    }
+
+    /**
+     * 候选人时区
+     *
+     * <p>示例值：
+     *
+     * @param officeLocation
+     * @return
+     */
+    public Builder officeLocation(CodeNameObject officeLocation) {
+      this.officeLocation = officeLocation;
       return this;
     }
 

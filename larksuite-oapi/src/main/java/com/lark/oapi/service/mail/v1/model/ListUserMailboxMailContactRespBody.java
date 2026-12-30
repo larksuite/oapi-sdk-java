@@ -40,6 +40,14 @@ public class ListUserMailboxMailContactRespBody {
   @SerializedName("has_more")
   private Boolean hasMore;
 
+  /**
+   * 提示信息
+   *
+   * <p>示例值：xxx
+   */
+  @SerializedName("hint")
+  private String hint;
+
   public MailContact[] getItems() {
     return this.items;
   }
@@ -62,5 +70,13 @@ public class ListUserMailboxMailContactRespBody {
 
   public void setHasMore(Boolean hasMore) {
     this.hasMore = hasMore;
+  }
+
+  public String getHint() {
+    return this.hint;
+  }
+
+  public void setHint(String hint) {
+    this.hint = hint;
   }
 }

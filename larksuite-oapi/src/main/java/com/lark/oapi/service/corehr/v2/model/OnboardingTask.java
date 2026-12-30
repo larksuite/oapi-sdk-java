@@ -57,6 +57,14 @@ public class OnboardingTask {
   @SerializedName("current_operators")
   private String[] currentOperators;
 
+  /**
+   * 审批拒绝时的拒绝原因
+   *
+   * <p>示例值：不符合要求，审批拒绝
+   */
+  @SerializedName("rejection_reason")
+  private String rejectionReason;
+
   public String getTaskName() {
     return this.taskName;
   }
@@ -97,6 +105,14 @@ public class OnboardingTask {
     this.currentOperators = currentOperators;
   }
 
+  public String getRejectionReason() {
+    return this.rejectionReason;
+  }
+
+  public void setRejectionReason(String rejectionReason) {
+    this.rejectionReason = rejectionReason;
+  }
+
   // builder 开始
   public OnboardingTask() {}
 
@@ -131,6 +147,12 @@ public class OnboardingTask {
      * <p>示例值：
      */
     this.currentOperators = builder.currentOperators;
+    /**
+     * 审批拒绝时的拒绝原因
+     *
+     * <p>示例值：不符合要求，审批拒绝
+     */
+    this.rejectionReason = builder.rejectionReason;
   }
 
   public static class Builder {
@@ -168,6 +190,13 @@ public class OnboardingTask {
      * <p>示例值：
      */
     private String[] currentOperators;
+
+    /**
+     * 审批拒绝时的拒绝原因
+     *
+     * <p>示例值：不符合要求，审批拒绝
+     */
+    private String rejectionReason;
 
     /**
      * 任务名称
@@ -245,6 +274,19 @@ public class OnboardingTask {
      */
     public Builder currentOperators(String[] currentOperators) {
       this.currentOperators = currentOperators;
+      return this;
+    }
+
+    /**
+     * 审批拒绝时的拒绝原因
+     *
+     * <p>示例值：不符合要求，审批拒绝
+     *
+     * @param rejectionReason
+     * @return
+     */
+    public Builder rejectionReason(String rejectionReason) {
+      this.rejectionReason = rejectionReason;
       return this;
     }
 

@@ -20,7 +20,7 @@ public class DependentForUpdate {
   /**
    * 关系
    *
-   * <p>示例值：
+   * <p>示例值：parent
    */
   @SerializedName("relationship")
   private String relationship;
@@ -28,7 +28,7 @@ public class DependentForUpdate {
   /**
    * 性别
    *
-   * <p>示例值：
+   * <p>示例值：male
    */
   @SerializedName("gender")
   private String gender;
@@ -36,20 +36,23 @@ public class DependentForUpdate {
   /**
    * 生日
    *
-   * <p>示例值：
+   * <p>示例值：2020-01-01
    */
   @SerializedName("date_of_birth")
   private String dateOfBirth;
 
-  /** 示例值： */
+  /**
+   * 证件号码
+   *
+   * <p>示例值：
+   */
   @SerializedName("national_ids")
   private NationalIdForUpdate[] nationalIds;
 
   /**
-   * 配偶工作状态，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * object_api_name：dependent;- custom_api_name：spouses_working_status
+   * 配偶工作状态
    *
-   * <p>示例值：
+   * <p>示例值：working
    */
   @SerializedName("spouses_working_status")
   private String spousesWorkingStatus;
@@ -57,7 +60,7 @@ public class DependentForUpdate {
   /**
    * 包含家属医疗保险
    *
-   * <p>示例值：
+   * <p>示例值：true
    */
   @SerializedName("is_this_person_covered_by_health_insurance")
   private Boolean isThisPersonCoveredByHealthInsurance;
@@ -65,7 +68,7 @@ public class DependentForUpdate {
   /**
    * 允许家属抵扣税款
    *
-   * <p>示例值：
+   * <p>示例值：false
    */
   @SerializedName("is_this_person_allowed_for_tax_deduction")
   private Boolean isThisPersonAllowedForTaxDeduction;
@@ -73,7 +76,7 @@ public class DependentForUpdate {
   /**
    * 家庭成员姓名
    *
-   * <p>示例值：
+   * <p>示例值：王冰
    */
   @SerializedName("dependent_name")
   private String dependentName;
@@ -81,7 +84,7 @@ public class DependentForUpdate {
   /**
    * 工作单位
    *
-   * <p>示例值：
+   * <p>示例值：海淀区交警大队
    */
   @SerializedName("employer")
   private String employer;
@@ -89,7 +92,7 @@ public class DependentForUpdate {
   /**
    * 岗位
    *
-   * <p>示例值：
+   * <p>示例值：保安
    */
   @SerializedName("job")
   private String job;
@@ -390,58 +393,61 @@ public class DependentForUpdate {
     /**
      * 关系
      *
-     * <p>示例值：
+     * <p>示例值：parent
      */
     this.relationship = builder.relationship;
     /**
      * 性别
      *
-     * <p>示例值：
+     * <p>示例值：male
      */
     this.gender = builder.gender;
     /**
      * 生日
      *
-     * <p>示例值：
+     * <p>示例值：2020-01-01
      */
     this.dateOfBirth = builder.dateOfBirth;
-    /** 示例值： */
-    this.nationalIds = builder.nationalIds;
     /**
-     * 配偶工作状态，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：dependent;- custom_api_name：spouses_working_status
+     * 证件号码
      *
      * <p>示例值：
+     */
+    this.nationalIds = builder.nationalIds;
+    /**
+     * 配偶工作状态
+     *
+     * <p>示例值：working
      */
     this.spousesWorkingStatus = builder.spousesWorkingStatus;
     /**
      * 包含家属医疗保险
      *
-     * <p>示例值：
+     * <p>示例值：true
      */
     this.isThisPersonCoveredByHealthInsurance = builder.isThisPersonCoveredByHealthInsurance;
     /**
      * 允许家属抵扣税款
      *
-     * <p>示例值：
+     * <p>示例值：false
      */
     this.isThisPersonAllowedForTaxDeduction = builder.isThisPersonAllowedForTaxDeduction;
     /**
      * 家庭成员姓名
      *
-     * <p>示例值：
+     * <p>示例值：王冰
      */
     this.dependentName = builder.dependentName;
     /**
      * 工作单位
      *
-     * <p>示例值：
+     * <p>示例值：海淀区交警大队
      */
     this.employer = builder.employer;
     /**
      * 岗位
      *
-     * <p>示例值：
+     * <p>示例值：保安
      */
     this.job = builder.job;
     /**
@@ -528,67 +534,70 @@ public class DependentForUpdate {
     /**
      * 关系
      *
-     * <p>示例值：
+     * <p>示例值：parent
      */
     private String relationship;
 
     /**
      * 性别
      *
-     * <p>示例值：
+     * <p>示例值：male
      */
     private String gender;
 
     /**
      * 生日
      *
-     * <p>示例值：
+     * <p>示例值：2020-01-01
      */
     private String dateOfBirth;
 
-    /** 示例值： */
+    /**
+     * 证件号码
+     *
+     * <p>示例值：
+     */
     private NationalIdForUpdate[] nationalIds;
 
     /**
-     * 配偶工作状态，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：dependent;- custom_api_name：spouses_working_status
+     * 配偶工作状态
      *
-     * <p>示例值：
+     * <p>示例值：working
      */
     private String spousesWorkingStatus;
 
     /**
      * 包含家属医疗保险
      *
-     * <p>示例值：
+     * <p>示例值：true
      */
     private Boolean isThisPersonCoveredByHealthInsurance;
 
     /**
      * 允许家属抵扣税款
      *
-     * <p>示例值：
+     * <p>示例值：false
      */
     private Boolean isThisPersonAllowedForTaxDeduction;
 
     /**
      * 家庭成员姓名
      *
-     * <p>示例值：
+     * <p>示例值：王冰
      */
     private String dependentName;
 
     /**
      * 工作单位
      *
-     * <p>示例值：
+     * <p>示例值：海淀区交警大队
      */
     private String employer;
 
     /**
      * 岗位
      *
-     * <p>示例值：
+     * <p>示例值：保安
      */
     private String job;
 
@@ -686,7 +695,7 @@ public class DependentForUpdate {
     /**
      * 关系
      *
-     * <p>示例值：
+     * <p>示例值：parent
      *
      * @param relationship
      * @return
@@ -699,7 +708,7 @@ public class DependentForUpdate {
     /**
      * 性别
      *
-     * <p>示例值：
+     * <p>示例值：male
      *
      * @param gender
      * @return
@@ -712,7 +721,7 @@ public class DependentForUpdate {
     /**
      * 生日
      *
-     * <p>示例值：
+     * <p>示例值：2020-01-01
      *
      * @param dateOfBirth
      * @return
@@ -723,7 +732,9 @@ public class DependentForUpdate {
     }
 
     /**
-     * 示例值：
+     * 证件号码
+     *
+     * <p>示例值：
      *
      * @param nationalIds
      * @return
@@ -734,10 +745,9 @@ public class DependentForUpdate {
     }
 
     /**
-     * 配偶工作状态，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：dependent;- custom_api_name：spouses_working_status
+     * 配偶工作状态
      *
-     * <p>示例值：
+     * <p>示例值：working
      *
      * @param spousesWorkingStatus
      * @return
@@ -750,7 +760,7 @@ public class DependentForUpdate {
     /**
      * 包含家属医疗保险
      *
-     * <p>示例值：
+     * <p>示例值：true
      *
      * @param isThisPersonCoveredByHealthInsurance
      * @return
@@ -764,7 +774,7 @@ public class DependentForUpdate {
     /**
      * 允许家属抵扣税款
      *
-     * <p>示例值：
+     * <p>示例值：false
      *
      * @param isThisPersonAllowedForTaxDeduction
      * @return
@@ -777,7 +787,7 @@ public class DependentForUpdate {
     /**
      * 家庭成员姓名
      *
-     * <p>示例值：
+     * <p>示例值：王冰
      *
      * @param dependentName
      * @return
@@ -790,7 +800,7 @@ public class DependentForUpdate {
     /**
      * 工作单位
      *
-     * <p>示例值：
+     * <p>示例值：海淀区交警大队
      *
      * @param employer
      * @return
@@ -803,7 +813,7 @@ public class DependentForUpdate {
     /**
      * 岗位
      *
-     * <p>示例值：
+     * <p>示例值：保安
      *
      * @param job
      * @return

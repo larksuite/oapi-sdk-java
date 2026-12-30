@@ -336,7 +336,7 @@ public class Category {
   }
 
   /**
-   * ，list all categories
+   * 获取全部知识库分类 - meta，该接口用于获取服务台知识库所有分类
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=category&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=category&version=v1</a>
@@ -384,7 +384,7 @@ public class Category {
   }
 
   /**
-   * ，list all categories
+   * 获取全部知识库分类 - meta，该接口用于获取服务台知识库所有分类
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=category&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=list&project=helpdesk&resource=category&version=v1</a>

@@ -18,40 +18,48 @@ import com.lark.oapi.service.corehr.v2.enums.*;
 
 public class BankAccountForUpdate {
   /**
-   * 银行名称
+   * 银行名称：- 当填入 bank_id 时，自动填入 bank 的名称 - 未填入 bank_id ，取传入的银行名称
    *
-   * <p>示例值：
+   * <p>示例值：中国农业银行
    */
   @SerializedName("bank_name")
   private String bankName;
 
   /**
-   * 支行名称
+   * 支行名称，仅当支行为手动输入时该字段才需要填入
    *
-   * <p>示例值：
+   * <p>示例值：中国农业银行支行
    */
   @SerializedName("branch_name")
   private String branchName;
 
-  /** 示例值：62312xxxx0001223 */
+  /**
+   * 银行账号
+   *
+   * <p>示例值：6231200000001223
+   */
   @SerializedName("bank_account_number")
   private String bankAccountNumber;
 
-  /** 示例值： */
+  /**
+   * 开户人姓名
+   *
+   * <p>示例值：孟十五
+   */
   @SerializedName("account_holder")
   private String accountHolder;
 
   /**
-   * 国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
+   * 国家/地区 ID，详细信息可通过【查询国家/地区信息】接口查询获得
    *
-   * <p>示例值：
+   * <p>示例值：6862995745889322510
    */
   @SerializedName("country_region_id")
   private String countryRegionId;
 
   /**
-   * 银行卡用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * custom_api_name：bank_account_usage;- object_api_name：bank_account
+   * 银行卡用途，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name =
+   * "bank_account_usage"
    *
    * <p>示例值：
    */
@@ -59,10 +67,10 @@ public class BankAccountForUpdate {
   private String[] bankAccountUsages;
 
   /**
-   * 银行卡类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * custom_api_name：bank_account_type;- object_api_name：bank_account
+   * 银行卡类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name =
+   * "bank_account_type"
    *
-   * <p>示例值：
+   * <p>示例值：checking
    */
   @SerializedName("bank_account_type")
   private String bankAccountType;
@@ -144,39 +152,47 @@ public class BankAccountForUpdate {
 
   public BankAccountForUpdate(Builder builder) {
     /**
-     * 银行名称
+     * 银行名称：- 当填入 bank_id 时，自动填入 bank 的名称 - 未填入 bank_id ，取传入的银行名称
      *
-     * <p>示例值：
+     * <p>示例值：中国农业银行
      */
     this.bankName = builder.bankName;
     /**
-     * 支行名称
+     * 支行名称，仅当支行为手动输入时该字段才需要填入
      *
-     * <p>示例值：
+     * <p>示例值：中国农业银行支行
      */
     this.branchName = builder.branchName;
-    /** 示例值：62312xxxx0001223 */
+    /**
+     * 银行账号
+     *
+     * <p>示例值：6231200000001223
+     */
     this.bankAccountNumber = builder.bankAccountNumber;
-    /** 示例值： */
+    /**
+     * 开户人姓名
+     *
+     * <p>示例值：孟十五
+     */
     this.accountHolder = builder.accountHolder;
     /**
-     * 国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
+     * 国家/地区 ID，详细信息可通过【查询国家/地区信息】接口查询获得
      *
-     * <p>示例值：
+     * <p>示例值：6862995745889322510
      */
     this.countryRegionId = builder.countryRegionId;
     /**
-     * 银行卡用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * custom_api_name：bank_account_usage;- object_api_name：bank_account
+     * 银行卡用途，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name =
+     * "bank_account_usage"
      *
      * <p>示例值：
      */
     this.bankAccountUsages = builder.bankAccountUsages;
     /**
-     * 银行卡类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * custom_api_name：bank_account_type;- object_api_name：bank_account
+     * 银行卡类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name =
+     * "bank_account_type"
      *
-     * <p>示例值：
+     * <p>示例值：checking
      */
     this.bankAccountType = builder.bankAccountType;
     /**
@@ -189,45 +205,53 @@ public class BankAccountForUpdate {
 
   public static class Builder {
     /**
-     * 银行名称
+     * 银行名称：- 当填入 bank_id 时，自动填入 bank 的名称 - 未填入 bank_id ，取传入的银行名称
      *
-     * <p>示例值：
+     * <p>示例值：中国农业银行
      */
     private String bankName;
 
     /**
-     * 支行名称
+     * 支行名称，仅当支行为手动输入时该字段才需要填入
      *
-     * <p>示例值：
+     * <p>示例值：中国农业银行支行
      */
     private String branchName;
 
-    /** 示例值：62312xxxx0001223 */
+    /**
+     * 银行账号
+     *
+     * <p>示例值：6231200000001223
+     */
     private String bankAccountNumber;
 
-    /** 示例值： */
+    /**
+     * 开户人姓名
+     *
+     * <p>示例值：孟十五
+     */
     private String accountHolder;
 
     /**
-     * 国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
+     * 国家/地区 ID，详细信息可通过【查询国家/地区信息】接口查询获得
      *
-     * <p>示例值：
+     * <p>示例值：6862995745889322510
      */
     private String countryRegionId;
 
     /**
-     * 银行卡用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * custom_api_name：bank_account_usage;- object_api_name：bank_account
+     * 银行卡用途，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name =
+     * "bank_account_usage"
      *
      * <p>示例值：
      */
     private String[] bankAccountUsages;
 
     /**
-     * 银行卡类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * custom_api_name：bank_account_type;- object_api_name：bank_account
+     * 银行卡类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name =
+     * "bank_account_type"
      *
-     * <p>示例值：
+     * <p>示例值：checking
      */
     private String bankAccountType;
 
@@ -239,9 +263,9 @@ public class BankAccountForUpdate {
     private ObjectFieldData[] customFields;
 
     /**
-     * 银行名称
+     * 银行名称：- 当填入 bank_id 时，自动填入 bank 的名称 - 未填入 bank_id ，取传入的银行名称
      *
-     * <p>示例值：
+     * <p>示例值：中国农业银行
      *
      * @param bankName
      * @return
@@ -252,9 +276,9 @@ public class BankAccountForUpdate {
     }
 
     /**
-     * 支行名称
+     * 支行名称，仅当支行为手动输入时该字段才需要填入
      *
-     * <p>示例值：
+     * <p>示例值：中国农业银行支行
      *
      * @param branchName
      * @return
@@ -265,7 +289,9 @@ public class BankAccountForUpdate {
     }
 
     /**
-     * 示例值：62312xxxx0001223
+     * 银行账号
+     *
+     * <p>示例值：6231200000001223
      *
      * @param bankAccountNumber
      * @return
@@ -276,7 +302,9 @@ public class BankAccountForUpdate {
     }
 
     /**
-     * 示例值：
+     * 开户人姓名
+     *
+     * <p>示例值：孟十五
      *
      * @param accountHolder
      * @return
@@ -287,9 +315,9 @@ public class BankAccountForUpdate {
     }
 
     /**
-     * 国家/地区，可以通过[查询国家/地区信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/basic_info-country_region/search)接口获取
+     * 国家/地区 ID，详细信息可通过【查询国家/地区信息】接口查询获得
      *
-     * <p>示例值：
+     * <p>示例值：6862995745889322510
      *
      * @param countryRegionId
      * @return
@@ -300,8 +328,8 @@ public class BankAccountForUpdate {
     }
 
     /**
-     * 银行卡用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * custom_api_name：bank_account_usage;- object_api_name：bank_account
+     * 银行卡用途，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name =
+     * "bank_account_usage"
      *
      * <p>示例值：
      *
@@ -314,10 +342,10 @@ public class BankAccountForUpdate {
     }
 
     /**
-     * 银行卡类型，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * custom_api_name：bank_account_type;- object_api_name：bank_account
+     * 银行卡类型，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "bank_account" - custom_api_name =
+     * "bank_account_type"
      *
-     * <p>示例值：
+     * <p>示例值：checking
      *
      * @param bankAccountType
      * @return

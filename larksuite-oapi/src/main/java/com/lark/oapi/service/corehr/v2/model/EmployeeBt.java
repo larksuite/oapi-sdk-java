@@ -681,6 +681,33 @@ public class EmployeeBt {
   @SerializedName("all_position_ids")
   private String[] allPositionIds;
 
+  /**
+   * 是否异地缴纳社保
+   *
+   * <p>示例值：true
+   */
+  @SerializedName("whether_to_pay_social_security_elsewhere")
+  private Boolean whetherToPaySocialSecurityElsewhere;
+
+  /**
+   * 虚线上级的雇佣 ID列表 - 类型与 user_id_type 一致 -
+   * 可通过[批量查询员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/batch_get)
+   * 或
+   * [搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取详细信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("dotted_line_manager_id_list")
+  private String[] dottedLineManagerIdList;
+
+  /**
+   * 虚线上级的雇佣信息列表
+   *
+   * <p>示例值：
+   */
+  @SerializedName("dotted_line_managers")
+  private BasicEmployee[] dottedLineManagers;
+
   public String getEmploymentId() {
     return this.employmentId;
   }
@@ -1299,6 +1326,30 @@ public class EmployeeBt {
     this.allPositionIds = allPositionIds;
   }
 
+  public Boolean getWhetherToPaySocialSecurityElsewhere() {
+    return this.whetherToPaySocialSecurityElsewhere;
+  }
+
+  public void setWhetherToPaySocialSecurityElsewhere(Boolean whetherToPaySocialSecurityElsewhere) {
+    this.whetherToPaySocialSecurityElsewhere = whetherToPaySocialSecurityElsewhere;
+  }
+
+  public String[] getDottedLineManagerIdList() {
+    return this.dottedLineManagerIdList;
+  }
+
+  public void setDottedLineManagerIdList(String[] dottedLineManagerIdList) {
+    this.dottedLineManagerIdList = dottedLineManagerIdList;
+  }
+
+  public BasicEmployee[] getDottedLineManagers() {
+    return this.dottedLineManagers;
+  }
+
+  public void setDottedLineManagers(BasicEmployee[] dottedLineManagers) {
+    this.dottedLineManagers = dottedLineManagers;
+  }
+
   // builder 开始
   public EmployeeBt() {}
 
@@ -1813,6 +1864,27 @@ public class EmployeeBt {
      * <p>示例值：
      */
     this.allPositionIds = builder.allPositionIds;
+    /**
+     * 是否异地缴纳社保
+     *
+     * <p>示例值：true
+     */
+    this.whetherToPaySocialSecurityElsewhere = builder.whetherToPaySocialSecurityElsewhere;
+    /**
+     * 虚线上级的雇佣 ID列表 - 类型与 user_id_type 一致 -
+     * 可通过[批量查询员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/batch_get)
+     * 或
+     * [搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取详细信息
+     *
+     * <p>示例值：
+     */
+    this.dottedLineManagerIdList = builder.dottedLineManagerIdList;
+    /**
+     * 虚线上级的雇佣信息列表
+     *
+     * <p>示例值：
+     */
+    this.dottedLineManagers = builder.dottedLineManagers;
   }
 
   public static class Builder {
@@ -2402,6 +2474,30 @@ public class EmployeeBt {
      * <p>示例值：
      */
     private String[] allPositionIds;
+
+    /**
+     * 是否异地缴纳社保
+     *
+     * <p>示例值：true
+     */
+    private Boolean whetherToPaySocialSecurityElsewhere;
+
+    /**
+     * 虚线上级的雇佣 ID列表 - 类型与 user_id_type 一致 -
+     * 可通过[批量查询员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/batch_get)
+     * 或
+     * [搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取详细信息
+     *
+     * <p>示例值：
+     */
+    private String[] dottedLineManagerIdList;
+
+    /**
+     * 虚线上级的雇佣信息列表
+     *
+     * <p>示例值：
+     */
+    private BasicEmployee[] dottedLineManagers;
 
     /**
      * 雇佣 ID;- 类型与 user_id_type 一致
@@ -3451,6 +3547,49 @@ public class EmployeeBt {
      */
     public Builder allPositionIds(String[] allPositionIds) {
       this.allPositionIds = allPositionIds;
+      return this;
+    }
+
+    /**
+     * 是否异地缴纳社保
+     *
+     * <p>示例值：true
+     *
+     * @param whetherToPaySocialSecurityElsewhere
+     * @return
+     */
+    public Builder whetherToPaySocialSecurityElsewhere(
+        Boolean whetherToPaySocialSecurityElsewhere) {
+      this.whetherToPaySocialSecurityElsewhere = whetherToPaySocialSecurityElsewhere;
+      return this;
+    }
+
+    /**
+     * 虚线上级的雇佣 ID列表 - 类型与 user_id_type 一致 -
+     * 可通过[批量查询员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/batch_get)
+     * 或
+     * [搜索员工信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/search)获取详细信息
+     *
+     * <p>示例值：
+     *
+     * @param dottedLineManagerIdList
+     * @return
+     */
+    public Builder dottedLineManagerIdList(String[] dottedLineManagerIdList) {
+      this.dottedLineManagerIdList = dottedLineManagerIdList;
+      return this;
+    }
+
+    /**
+     * 虚线上级的雇佣信息列表
+     *
+     * <p>示例值：
+     *
+     * @param dottedLineManagers
+     * @return
+     */
+    public Builder dottedLineManagers(BasicEmployee[] dottedLineManagers) {
+      this.dottedLineManagers = dottedLineManagers;
       return this;
     }
 

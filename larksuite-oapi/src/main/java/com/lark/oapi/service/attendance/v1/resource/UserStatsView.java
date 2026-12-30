@@ -60,7 +60,7 @@ public class UserStatsView {
             reqOptions,
             "POST",
             "/open-apis/attendance/v1/user_stats_views/query",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
             req);
 
     // 反序列化
@@ -106,7 +106,7 @@ public class UserStatsView {
             reqOptions,
             "POST",
             "/open-apis/attendance/v1/user_stats_views/query",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
             req);
 
     // 反序列化
@@ -157,7 +157,7 @@ public class UserStatsView {
             reqOptions,
             "PUT",
             "/open-apis/attendance/v1/user_stats_views/:user_stats_view_id",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
             req);
 
     // 反序列化
@@ -205,7 +205,7 @@ public class UserStatsView {
             reqOptions,
             "PUT",
             "/open-apis/attendance/v1/user_stats_views/:user_stats_view_id",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
             req);
 
     // 反序列化

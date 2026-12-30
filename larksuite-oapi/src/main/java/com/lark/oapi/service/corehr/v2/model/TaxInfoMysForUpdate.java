@@ -18,7 +18,7 @@ import com.lark.oapi.service.corehr.v2.enums.*;
 
 public class TaxInfoMysForUpdate {
   /**
-   * epf_ee_tp3
+   * 员工就业公积金
    *
    * <p>示例值：1.1
    */
@@ -26,7 +26,7 @@ public class TaxInfoMysForUpdate {
   private String epfEeTp3;
 
   /**
-   * fresh_graduate
+   * 应届毕业生
    *
    * <p>示例值：true
    */
@@ -34,7 +34,7 @@ public class TaxInfoMysForUpdate {
   private Boolean freshGraduate;
 
   /**
-   * monthly_gross
+   * 每月总收入
    *
    * <p>示例值：1.1
    */
@@ -42,7 +42,7 @@ public class TaxInfoMysForUpdate {
   private String monthlyGross;
 
   /**
-   * mtd
+   * 每月减税
    *
    * <p>示例值：1.1
    */
@@ -50,7 +50,7 @@ public class TaxInfoMysForUpdate {
   private String mtd;
 
   /**
-   * previous_income_in_the_current_year
+   * 本年度在马来西亚已有工作收入
    *
    * <p>示例值：true
    */
@@ -58,7 +58,7 @@ public class TaxInfoMysForUpdate {
   private Boolean previousIncomeInTheCurrentYear;
 
   /**
-   * socso
+   * 社会保险金缴款
    *
    * <p>示例值：1.1
    */
@@ -66,7 +66,7 @@ public class TaxInfoMysForUpdate {
   private String socso;
 
   /**
-   * tax_relief_1
+   * 税收减免一
    *
    * <p>示例值：1.1
    */
@@ -74,7 +74,7 @@ public class TaxInfoMysForUpdate {
   private String taxRelief1;
 
   /**
-   * tax_relief_2
+   * 税收减免二
    *
    * <p>示例值：1.1
    */
@@ -82,7 +82,7 @@ public class TaxInfoMysForUpdate {
   private String taxRelief2;
 
   /**
-   * tax_relief_3
+   * 税收减免三
    *
    * <p>示例值：1.1
    */
@@ -90,7 +90,7 @@ public class TaxInfoMysForUpdate {
   private String taxRelief3;
 
   /**
-   * tax_relief_4
+   * 税收减免四
    *
    * <p>示例值：1.1
    */
@@ -98,12 +98,36 @@ public class TaxInfoMysForUpdate {
   private String taxRelief4;
 
   /**
-   * tax_relief_5
+   * 税收减免五
    *
    * <p>示例值：1.1
    */
   @SerializedName("tax_relief_5")
   private String taxRelief5;
+
+  /**
+   * 累计 SKBBK 金额
+   *
+   * <p>示例值：example
+   */
+  @SerializedName("accumulated_skbbk")
+  private String accumulatedSkbbk;
+
+  /**
+   * ID
+   *
+   * <p>示例值：wk_id_xxx
+   */
+  @SerializedName("wk_id")
+  private String wkId;
+
+  /**
+   * custom_fields
+   *
+   * <p>示例值：
+   */
+  @SerializedName("custom_fields")
+  private ObjectFieldData[] customFields;
 
   public String getEpfEeTp3() {
     return this.epfEeTp3;
@@ -193,158 +217,221 @@ public class TaxInfoMysForUpdate {
     this.taxRelief5 = taxRelief5;
   }
 
+  public String getAccumulatedSkbbk() {
+    return this.accumulatedSkbbk;
+  }
+
+  public void setAccumulatedSkbbk(String accumulatedSkbbk) {
+    this.accumulatedSkbbk = accumulatedSkbbk;
+  }
+
+  public String getWkId() {
+    return this.wkId;
+  }
+
+  public void setWkId(String wkId) {
+    this.wkId = wkId;
+  }
+
+  public ObjectFieldData[] getCustomFields() {
+    return this.customFields;
+  }
+
+  public void setCustomFields(ObjectFieldData[] customFields) {
+    this.customFields = customFields;
+  }
+
   // builder 开始
   public TaxInfoMysForUpdate() {}
 
   public TaxInfoMysForUpdate(Builder builder) {
     /**
-     * epf_ee_tp3
+     * 员工就业公积金
      *
      * <p>示例值：1.1
      */
     this.epfEeTp3 = builder.epfEeTp3;
     /**
-     * fresh_graduate
+     * 应届毕业生
      *
      * <p>示例值：true
      */
     this.freshGraduate = builder.freshGraduate;
     /**
-     * monthly_gross
+     * 每月总收入
      *
      * <p>示例值：1.1
      */
     this.monthlyGross = builder.monthlyGross;
     /**
-     * mtd
+     * 每月减税
      *
      * <p>示例值：1.1
      */
     this.mtd = builder.mtd;
     /**
-     * previous_income_in_the_current_year
+     * 本年度在马来西亚已有工作收入
      *
      * <p>示例值：true
      */
     this.previousIncomeInTheCurrentYear = builder.previousIncomeInTheCurrentYear;
     /**
-     * socso
+     * 社会保险金缴款
      *
      * <p>示例值：1.1
      */
     this.socso = builder.socso;
     /**
-     * tax_relief_1
+     * 税收减免一
      *
      * <p>示例值：1.1
      */
     this.taxRelief1 = builder.taxRelief1;
     /**
-     * tax_relief_2
+     * 税收减免二
      *
      * <p>示例值：1.1
      */
     this.taxRelief2 = builder.taxRelief2;
     /**
-     * tax_relief_3
+     * 税收减免三
      *
      * <p>示例值：1.1
      */
     this.taxRelief3 = builder.taxRelief3;
     /**
-     * tax_relief_4
+     * 税收减免四
      *
      * <p>示例值：1.1
      */
     this.taxRelief4 = builder.taxRelief4;
     /**
-     * tax_relief_5
+     * 税收减免五
      *
      * <p>示例值：1.1
      */
     this.taxRelief5 = builder.taxRelief5;
+    /**
+     * 累计 SKBBK 金额
+     *
+     * <p>示例值：example
+     */
+    this.accumulatedSkbbk = builder.accumulatedSkbbk;
+    /**
+     * ID
+     *
+     * <p>示例值：wk_id_xxx
+     */
+    this.wkId = builder.wkId;
+    /**
+     * custom_fields
+     *
+     * <p>示例值：
+     */
+    this.customFields = builder.customFields;
   }
 
   public static class Builder {
     /**
-     * epf_ee_tp3
+     * 员工就业公积金
      *
      * <p>示例值：1.1
      */
     private String epfEeTp3;
 
     /**
-     * fresh_graduate
+     * 应届毕业生
      *
      * <p>示例值：true
      */
     private Boolean freshGraduate;
 
     /**
-     * monthly_gross
+     * 每月总收入
      *
      * <p>示例值：1.1
      */
     private String monthlyGross;
 
     /**
-     * mtd
+     * 每月减税
      *
      * <p>示例值：1.1
      */
     private String mtd;
 
     /**
-     * previous_income_in_the_current_year
+     * 本年度在马来西亚已有工作收入
      *
      * <p>示例值：true
      */
     private Boolean previousIncomeInTheCurrentYear;
 
     /**
-     * socso
+     * 社会保险金缴款
      *
      * <p>示例值：1.1
      */
     private String socso;
 
     /**
-     * tax_relief_1
+     * 税收减免一
      *
      * <p>示例值：1.1
      */
     private String taxRelief1;
 
     /**
-     * tax_relief_2
+     * 税收减免二
      *
      * <p>示例值：1.1
      */
     private String taxRelief2;
 
     /**
-     * tax_relief_3
+     * 税收减免三
      *
      * <p>示例值：1.1
      */
     private String taxRelief3;
 
     /**
-     * tax_relief_4
+     * 税收减免四
      *
      * <p>示例值：1.1
      */
     private String taxRelief4;
 
     /**
-     * tax_relief_5
+     * 税收减免五
      *
      * <p>示例值：1.1
      */
     private String taxRelief5;
 
     /**
-     * epf_ee_tp3
+     * 累计 SKBBK 金额
+     *
+     * <p>示例值：example
+     */
+    private String accumulatedSkbbk;
+
+    /**
+     * ID
+     *
+     * <p>示例值：wk_id_xxx
+     */
+    private String wkId;
+
+    /**
+     * custom_fields
+     *
+     * <p>示例值：
+     */
+    private ObjectFieldData[] customFields;
+
+    /**
+     * 员工就业公积金
      *
      * <p>示例值：1.1
      *
@@ -357,7 +444,7 @@ public class TaxInfoMysForUpdate {
     }
 
     /**
-     * fresh_graduate
+     * 应届毕业生
      *
      * <p>示例值：true
      *
@@ -370,7 +457,7 @@ public class TaxInfoMysForUpdate {
     }
 
     /**
-     * monthly_gross
+     * 每月总收入
      *
      * <p>示例值：1.1
      *
@@ -383,7 +470,7 @@ public class TaxInfoMysForUpdate {
     }
 
     /**
-     * mtd
+     * 每月减税
      *
      * <p>示例值：1.1
      *
@@ -396,7 +483,7 @@ public class TaxInfoMysForUpdate {
     }
 
     /**
-     * previous_income_in_the_current_year
+     * 本年度在马来西亚已有工作收入
      *
      * <p>示例值：true
      *
@@ -409,7 +496,7 @@ public class TaxInfoMysForUpdate {
     }
 
     /**
-     * socso
+     * 社会保险金缴款
      *
      * <p>示例值：1.1
      *
@@ -422,7 +509,7 @@ public class TaxInfoMysForUpdate {
     }
 
     /**
-     * tax_relief_1
+     * 税收减免一
      *
      * <p>示例值：1.1
      *
@@ -435,7 +522,7 @@ public class TaxInfoMysForUpdate {
     }
 
     /**
-     * tax_relief_2
+     * 税收减免二
      *
      * <p>示例值：1.1
      *
@@ -448,7 +535,7 @@ public class TaxInfoMysForUpdate {
     }
 
     /**
-     * tax_relief_3
+     * 税收减免三
      *
      * <p>示例值：1.1
      *
@@ -461,7 +548,7 @@ public class TaxInfoMysForUpdate {
     }
 
     /**
-     * tax_relief_4
+     * 税收减免四
      *
      * <p>示例值：1.1
      *
@@ -474,7 +561,7 @@ public class TaxInfoMysForUpdate {
     }
 
     /**
-     * tax_relief_5
+     * 税收减免五
      *
      * <p>示例值：1.1
      *
@@ -483,6 +570,45 @@ public class TaxInfoMysForUpdate {
      */
     public Builder taxRelief5(String taxRelief5) {
       this.taxRelief5 = taxRelief5;
+      return this;
+    }
+
+    /**
+     * 累计 SKBBK 金额
+     *
+     * <p>示例值：example
+     *
+     * @param accumulatedSkbbk
+     * @return
+     */
+    public Builder accumulatedSkbbk(String accumulatedSkbbk) {
+      this.accumulatedSkbbk = accumulatedSkbbk;
+      return this;
+    }
+
+    /**
+     * ID
+     *
+     * <p>示例值：wk_id_xxx
+     *
+     * @param wkId
+     * @return
+     */
+    public Builder wkId(String wkId) {
+      this.wkId = wkId;
+      return this;
+    }
+
+    /**
+     * custom_fields
+     *
+     * <p>示例值：
+     *
+     * @param customFields
+     * @return
+     */
+    public Builder customFields(ObjectFieldData[] customFields) {
+      this.customFields = customFields;
       return this;
     }
 

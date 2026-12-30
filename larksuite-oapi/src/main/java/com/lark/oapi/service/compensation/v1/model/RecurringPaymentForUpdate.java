@@ -84,6 +84,14 @@ public class RecurringPaymentForUpdate {
   @SerializedName("issuance_country_region_id")
   private String issuanceCountryRegionId;
 
+  /**
+   * 实际停发日期
+   *
+   * <p>示例值：2025-03-20
+   */
+  @SerializedName("actual_suspension_date")
+  private String actualSuspensionDate;
+
   public String getId() {
     return this.id;
   }
@@ -148,6 +156,14 @@ public class RecurringPaymentForUpdate {
     this.issuanceCountryRegionId = issuanceCountryRegionId;
   }
 
+  public String getActualSuspensionDate() {
+    return this.actualSuspensionDate;
+  }
+
+  public void setActualSuspensionDate(String actualSuspensionDate) {
+    this.actualSuspensionDate = actualSuspensionDate;
+  }
+
   // builder 开始
   public RecurringPaymentForUpdate() {}
 
@@ -203,6 +219,12 @@ public class RecurringPaymentForUpdate {
      * <p>示例值：6862995745046267400
      */
     this.issuanceCountryRegionId = builder.issuanceCountryRegionId;
+    /**
+     * 实际停发日期
+     *
+     * <p>示例值：2025-03-20
+     */
+    this.actualSuspensionDate = builder.actualSuspensionDate;
   }
 
   public static class Builder {
@@ -264,6 +286,13 @@ public class RecurringPaymentForUpdate {
      * <p>示例值：6862995745046267400
      */
     private String issuanceCountryRegionId;
+
+    /**
+     * 实际停发日期
+     *
+     * <p>示例值：2025-03-20
+     */
+    private String actualSuspensionDate;
 
     /**
      * 经常性支付记录id
@@ -385,6 +414,19 @@ public class RecurringPaymentForUpdate {
      */
     public Builder issuanceCountryRegionId(String issuanceCountryRegionId) {
       this.issuanceCountryRegionId = issuanceCountryRegionId;
+      return this;
+    }
+
+    /**
+     * 实际停发日期
+     *
+     * <p>示例值：2025-03-20
+     *
+     * @param actualSuspensionDate
+     * @return
+     */
+    public Builder actualSuspensionDate(String actualSuspensionDate) {
+      this.actualSuspensionDate = actualSuspensionDate;
       return this;
     }
 

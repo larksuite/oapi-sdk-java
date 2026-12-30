@@ -33,6 +33,14 @@ public class WorkEmailCheckResult {
   @SerializedName("success")
   private Boolean success;
 
+  /**
+   * 校验结果码
+   *
+   * <p>示例值：1
+   */
+  @SerializedName("code")
+  private Integer code;
+
   public String getWorkEmail() {
     return this.workEmail;
   }
@@ -47,6 +55,14 @@ public class WorkEmailCheckResult {
 
   public void setSuccess(Boolean success) {
     this.success = success;
+  }
+
+  public Integer getCode() {
+    return this.code;
+  }
+
+  public void setCode(Integer code) {
+    this.code = code;
   }
 
   // builder 开始
@@ -65,6 +81,12 @@ public class WorkEmailCheckResult {
      * <p>示例值：true
      */
     this.success = builder.success;
+    /**
+     * 校验结果码
+     *
+     * <p>示例值：1
+     */
+    this.code = builder.code;
   }
 
   public static class Builder {
@@ -81,6 +103,13 @@ public class WorkEmailCheckResult {
      * <p>示例值：true
      */
     private Boolean success;
+
+    /**
+     * 校验结果码
+     *
+     * <p>示例值：1
+     */
+    private Integer code;
 
     /**
      * 工作邮箱，入参相同值
@@ -105,6 +134,19 @@ public class WorkEmailCheckResult {
      */
     public Builder success(Boolean success) {
       this.success = success;
+      return this;
+    }
+
+    /**
+     * 校验结果码
+     *
+     * <p>示例值：1
+     *
+     * @param code
+     * @return
+     */
+    public Builder code(Integer code) {
+      this.code = code;
       return this;
     }
 

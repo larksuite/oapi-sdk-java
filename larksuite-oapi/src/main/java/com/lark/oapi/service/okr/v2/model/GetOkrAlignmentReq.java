@@ -37,6 +37,15 @@ public class GetOkrAlignmentReq {
   @SerializedName("department_id_type")
   private String departmentIdType;
 
+  /**
+   * 是否优先返回草稿态
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("prefer_draft")
+  private Boolean preferDraft;
+
   public String getUserIdType() {
     return this.userIdType;
   }
@@ -51,6 +60,14 @@ public class GetOkrAlignmentReq {
 
   public void setDepartmentIdType(String departmentIdType) {
     this.departmentIdType = departmentIdType;
+  }
+
+  public Boolean getPreferDraft() {
+    return this.preferDraft;
+  }
+
+  public void setPreferDraft(Boolean preferDraft) {
+    this.preferDraft = preferDraft;
   }
 
   /**
@@ -87,6 +104,12 @@ public class GetOkrAlignmentReq {
      */
     this.departmentIdType = builder.departmentIdType;
     /**
+     * 是否优先返回草稿态
+     *
+     * <p>示例值：
+     */
+    this.preferDraft = builder.preferDraft;
+    /**
      * 对齐 ID。获取方式：调用「获取目标的对齐信息」接口获取。
      *
      * <p>示例值：7342342398472398473
@@ -97,6 +120,7 @@ public class GetOkrAlignmentReq {
   public static class Builder {
     private String userIdType; // 此次调用中使用的用户 ID 的类型
     private String departmentIdType; // 此次调用中使用的部门 ID 的类型
+    private Boolean preferDraft; // 是否优先返回草稿态
 
     /**
      * 此次调用中使用的用户 ID 的类型
@@ -150,6 +174,19 @@ public class GetOkrAlignmentReq {
     public Builder departmentIdType(
         com.lark.oapi.service.okr.v2.enums.GetOkrAlignmentDepartmentIdTypeEnum departmentIdType) {
       this.departmentIdType = departmentIdType.getValue();
+      return this;
+    }
+
+    /**
+     * 是否优先返回草稿态
+     *
+     * <p>示例值：
+     *
+     * @param preferDraft
+     * @return
+     */
+    public Builder preferDraft(Boolean preferDraft) {
+      this.preferDraft = preferDraft;
       return this;
     }
 

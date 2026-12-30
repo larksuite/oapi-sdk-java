@@ -20,7 +20,7 @@ public class File {
   /**
    * 上传文件ID
    *
-   * <p>示例值：6655aa1b2ec326f983b91f9d_f9974583040c4b05ae71f92f5df16bbc
+   * <p>示例值：150018109586e8ea745e47ae8feb3722dbe1d03a181336393633393133303431393831343930373235150200
    */
   @SerializedName("id")
   private String id;
@@ -56,7 +56,7 @@ public class File {
     /**
      * 上传文件ID
      *
-     * <p>示例值：6655aa1b2ec326f983b91f9d_f9974583040c4b05ae71f92f5df16bbc
+     * <p>示例值：150018109586e8ea745e47ae8feb3722dbe1d03a181336393633393133303431393831343930373235150200
      */
     this.id = builder.id;
     /**
@@ -71,7 +71,7 @@ public class File {
     /**
      * 上传文件ID
      *
-     * <p>示例值：6655aa1b2ec326f983b91f9d_f9974583040c4b05ae71f92f5df16bbc
+     * <p>示例值：150018109586e8ea745e47ae8feb3722dbe1d03a181336393633393133303431393831343930373235150200
      */
     private String id;
 
@@ -85,7 +85,7 @@ public class File {
     /**
      * 上传文件ID
      *
-     * <p>示例值：6655aa1b2ec326f983b91f9d_f9974583040c4b05ae71f92f5df16bbc
+     * <p>示例值：150018109586e8ea745e47ae8feb3722dbe1d03a181336393633393133303431393831343930373235150200
      *
      * @param id
      * @return

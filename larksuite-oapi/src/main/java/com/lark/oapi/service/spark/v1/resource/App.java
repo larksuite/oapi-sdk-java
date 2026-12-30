@@ -23,6 +23,7 @@ import com.lark.oapi.core.utils.Sets;
 import com.lark.oapi.core.utils.UnmarshalRespUtil;
 import com.lark.oapi.service.spark.v1.model.*;
 import java.io.*;
+import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -114,6 +115,135 @@ public class App {
           String.format(
               "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
               "/open-apis/spark/v1/apps",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 导出妙搭应用代码包，导出妙搭应用的代码快照，以 zip 压缩包的二进制流形式直接返回，调用方可直接落盘为 `.zip` 文件。;;按应用类型，导出内容有所不同：;;| 应用类型 | 导出内容
+   * |;| --- | --- |;| 全栈应用、前端应用等（代码托管在妙搭代码仓库） | 代码仓库中某次提交的快照。定位优先级：`release_id` > `checkpoint_id` >
+   * 默认分支最新提交。**不包含**沙箱中尚未保存为检查点的改动 |;| 静态 HTML 应用、豆包网页应用（仅托管构建产物） | 最近一次发布成功版本的构建产物（非原始源码），忽略
+   * `checkpoint_id` 与 `release_id`。应用从未发布成功时无法导出 |
+   *
+   * <p>- 本接口成功时返回 zip 二进制流，**不是** JSON 结构；失败时返回对应的 HTTP 状态码与纯文本错误信息，详见下方「响应」与「错误码」。;- 导出的压缩包大小上限为
+   * 50 MB，超出时返回 HTTP 413。;;- `app_id` 与 `meta_token` 必须且只能传一个；`checkpoint_id` 与 `release_id`
+   * 最多传一个。;- 使用 `user_access_token` 调用时，当前用户需为应用协作者且拥有下载权限（可在妙搭应用详情页设置）；使用 `tenant_access_token`
+   * 调用时，仅校验应用归属于当前租户。 ;
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=export&project=spark&resource=app&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=export&project=spark&resource=app&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/ExportAppSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/ExportAppSample.java</a>
+   * ;
+   */
+  public ExportAppResp export(ExportAppReq req, RequestOptions reqOptions) throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+    reqOptions.setSupportDownLoad(true);
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/spark/v1/apps/export",
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
+            req);
+
+    if (httpResponse.getStatusCode() == 200) {
+      ExportAppResp resp = new ExportAppResp();
+      resp.setRawResponse(httpResponse);
+      ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+      outputStream.write(httpResponse.getBody());
+      resp.setData(outputStream);
+      resp.setFileName(httpResponse.getFileName());
+      return resp;
+    }
+    // 反序列化
+    ExportAppResp resp = UnmarshalRespUtil.unmarshalResp(httpResponse, ExportAppResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/spark/v1/apps/export",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 导出妙搭应用代码包，导出妙搭应用的代码快照，以 zip 压缩包的二进制流形式直接返回，调用方可直接落盘为 `.zip` 文件。;;按应用类型，导出内容有所不同：;;| 应用类型 | 导出内容
+   * |;| --- | --- |;| 全栈应用、前端应用等（代码托管在妙搭代码仓库） | 代码仓库中某次提交的快照。定位优先级：`release_id` > `checkpoint_id` >
+   * 默认分支最新提交。**不包含**沙箱中尚未保存为检查点的改动 |;| 静态 HTML 应用、豆包网页应用（仅托管构建产物） | 最近一次发布成功版本的构建产物（非原始源码），忽略
+   * `checkpoint_id` 与 `release_id`。应用从未发布成功时无法导出 |
+   *
+   * <p>- 本接口成功时返回 zip 二进制流，**不是** JSON 结构；失败时返回对应的 HTTP 状态码与纯文本错误信息，详见下方「响应」与「错误码」。;- 导出的压缩包大小上限为
+   * 50 MB，超出时返回 HTTP 413。;;- `app_id` 与 `meta_token` 必须且只能传一个；`checkpoint_id` 与 `release_id`
+   * 最多传一个。;- 使用 `user_access_token` 调用时，当前用户需为应用协作者且拥有下载权限（可在妙搭应用详情页设置）；使用 `tenant_access_token`
+   * 调用时，仅校验应用归属于当前租户。 ;
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=export&project=spark&resource=app&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=export&project=spark&resource=app&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/ExportAppSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/ExportAppSample.java</a>
+   * ;
+   */
+  public ExportAppResp export(ExportAppReq req) throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+    reqOptions.setSupportDownLoad(true);
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/spark/v1/apps/export",
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
+            req);
+
+    // 下载请求，返回流
+    if (httpResponse.getStatusCode() == 200) {
+      ExportAppResp resp = new ExportAppResp();
+      resp.setRawResponse(httpResponse);
+      ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+      outputStream.write(httpResponse.getBody());
+      resp.setData(outputStream);
+      resp.setFileName(httpResponse.getFileName());
+      return resp;
+    }
+    // 反序列化
+    ExportAppResp resp = UnmarshalRespUtil.unmarshalResp(httpResponse, ExportAppResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/spark/v1/apps/export",
               Jsons.DEFAULT.toJson(req),
               Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
               httpResponse.getStatusCode(),
@@ -340,7 +470,7 @@ public class App {
             reqOptions,
             "GET",
             "/open-apis/spark/v1/apps",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -385,7 +515,7 @@ public class App {
             reqOptions,
             "GET",
             "/open-apis/spark/v1/apps",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -395,6 +525,198 @@ public class App {
           String.format(
               "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
               "/open-apis/spark/v1/apps",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 获取妙搭应用运营数据总览，获取妙搭应用运营数据总览
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_analytics_overview&project=spark&resource=app&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_analytics_overview&project=spark&resource=app&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/OpenApiAnalyticsOverviewAppSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/OpenApiAnalyticsOverviewAppSample.java</a>
+   * ;
+   */
+  public OpenApiAnalyticsOverviewAppResp openApiAnalyticsOverview(
+      OpenApiAnalyticsOverviewAppReq req, RequestOptions reqOptions) throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "GET",
+            "/open-apis/spark/v1/apps/:app_id/analytics/overview",
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
+            req);
+
+    // 反序列化
+    OpenApiAnalyticsOverviewAppResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, OpenApiAnalyticsOverviewAppResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/spark/v1/apps/:app_id/analytics/overview",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 获取妙搭应用运营数据总览，获取妙搭应用运营数据总览
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_analytics_overview&project=spark&resource=app&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_analytics_overview&project=spark&resource=app&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/OpenApiAnalyticsOverviewAppSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/OpenApiAnalyticsOverviewAppSample.java</a>
+   * ;
+   */
+  public OpenApiAnalyticsOverviewAppResp openApiAnalyticsOverview(
+      OpenApiAnalyticsOverviewAppReq req) throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "GET",
+            "/open-apis/spark/v1/apps/:app_id/analytics/overview",
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
+            req);
+
+    // 反序列化
+    OpenApiAnalyticsOverviewAppResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, OpenApiAnalyticsOverviewAppResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/spark/v1/apps/:app_id/analytics/overview",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 获取妙搭应用消耗 AI 额度，获取妙搭应用消耗 AI 额度
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_credit_usage&project=spark&resource=app&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_credit_usage&project=spark&resource=app&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/OpenApiCreditUsageAppSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/OpenApiCreditUsageAppSample.java</a>
+   * ;
+   */
+  public OpenApiCreditUsageAppResp openApiCreditUsage(
+      OpenApiCreditUsageAppReq req, RequestOptions reqOptions) throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "GET",
+            "/open-apis/spark/v1/apps/:app_id/credit_usage",
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
+            req);
+
+    // 反序列化
+    OpenApiCreditUsageAppResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, OpenApiCreditUsageAppResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/spark/v1/apps/:app_id/credit_usage",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 获取妙搭应用消耗 AI 额度，获取妙搭应用消耗 AI 额度
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_credit_usage&project=spark&resource=app&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=open_api_credit_usage&project=spark&resource=app&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/OpenApiCreditUsageAppSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/OpenApiCreditUsageAppSample.java</a>
+   * ;
+   */
+  public OpenApiCreditUsageAppResp openApiCreditUsage(OpenApiCreditUsageAppReq req)
+      throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "GET",
+            "/open-apis/spark/v1/apps/:app_id/credit_usage",
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
+            req);
+
+    // 反序列化
+    OpenApiCreditUsageAppResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, OpenApiCreditUsageAppResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/spark/v1/apps/:app_id/credit_usage",
               Jsons.DEFAULT.toJson(req),
               Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
               httpResponse.getStatusCode(),
@@ -487,6 +809,195 @@ public class App {
           String.format(
               "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
               "/open-apis/spark/v1/apps/:app_id",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 获取妙搭应用运营数据趋势;，获取妙搭应用运营数据趋势;
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query_analytics_data&project=spark&resource=app&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query_analytics_data&project=spark&resource=app&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/QueryAnalyticsDataAppSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/QueryAnalyticsDataAppSample.java</a>
+   * ;
+   */
+  public QueryAnalyticsDataAppResp queryAnalyticsData(
+      QueryAnalyticsDataAppReq req, RequestOptions reqOptions) throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/spark/v1/apps/:app_id/query_analytics_data",
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
+            req);
+
+    // 反序列化
+    QueryAnalyticsDataAppResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, QueryAnalyticsDataAppResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/spark/v1/apps/:app_id/query_analytics_data",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 获取妙搭应用运营数据趋势;，获取妙搭应用运营数据趋势;
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query_analytics_data&project=spark&resource=app&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=query_analytics_data&project=spark&resource=app&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/QueryAnalyticsDataAppSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/QueryAnalyticsDataAppSample.java</a>
+   * ;
+   */
+  public QueryAnalyticsDataAppResp queryAnalyticsData(QueryAnalyticsDataAppReq req)
+      throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/spark/v1/apps/:app_id/query_analytics_data",
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
+            req);
+
+    // 反序列化
+    QueryAnalyticsDataAppResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, QueryAnalyticsDataAppResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/spark/v1/apps/:app_id/query_analytics_data",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 查询应用日志，查询指定应用的日志，支持按环境、时间范围、日志级别和关键词筛选。
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=search_logs&project=spark&resource=app&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=search_logs&project=spark&resource=app&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/SearchLogsAppSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/SearchLogsAppSample.java</a>
+   * ;
+   */
+  public SearchLogsAppResp searchLogs(SearchLogsAppReq req, RequestOptions reqOptions)
+      throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/spark/v1/apps/:app_id/search_logs",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    SearchLogsAppResp resp = UnmarshalRespUtil.unmarshalResp(httpResponse, SearchLogsAppResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/spark/v1/apps/:app_id/search_logs",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 查询应用日志，查询指定应用的日志，支持按环境、时间范围、日志级别和关键词筛选。
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=search_logs&project=spark&resource=app&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=search_logs&project=spark&resource=app&version=v1</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/SearchLogsAppSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/sparkv1/SearchLogsAppSample.java</a>
+   * ;
+   */
+  public SearchLogsAppResp searchLogs(SearchLogsAppReq req) throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/spark/v1/apps/:app_id/search_logs",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    SearchLogsAppResp resp = UnmarshalRespUtil.unmarshalResp(httpResponse, SearchLogsAppResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/spark/v1/apps/:app_id/search_logs",
               Jsons.DEFAULT.toJson(req),
               Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
               httpResponse.getStatusCode(),

@@ -38,6 +38,8 @@ public class CostAllocation {
   /**
    * 查询成本分摊，查询成本分摊
    *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_query&project=corehr&resource=cost_allocation&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_query&project=corehr&resource=cost_allocation&version=v2</a>
    * ;
@@ -87,6 +89,8 @@ public class CostAllocation {
   /**
    * 查询成本分摊，查询成本分摊
    *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_query&project=corehr&resource=cost_allocation&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=batch_query&project=corehr&resource=cost_allocation&version=v2</a>
    * ;
@@ -132,6 +136,8 @@ public class CostAllocation {
 
   /**
    * 创建成本分摊，创建成本分摊
+   *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create_version&project=corehr&resource=cost_allocation&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create_version&project=corehr&resource=cost_allocation&version=v2</a>
@@ -182,6 +188,8 @@ public class CostAllocation {
   /**
    * 创建成本分摊，创建成本分摊
    *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create_version&project=corehr&resource=cost_allocation&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create_version&project=corehr&resource=cost_allocation&version=v2</a>
    * ;
@@ -228,6 +236,8 @@ public class CostAllocation {
 
   /**
    * 删除成本分摊，删除成本分摊
+   *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=remove_version&project=corehr&resource=cost_allocation&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=remove_version&project=corehr&resource=cost_allocation&version=v2</a>
@@ -278,6 +288,8 @@ public class CostAllocation {
   /**
    * 删除成本分摊，删除成本分摊
    *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=remove_version&project=corehr&resource=cost_allocation&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=remove_version&project=corehr&resource=cost_allocation&version=v2</a>
    * ;
@@ -324,6 +336,8 @@ public class CostAllocation {
 
   /**
    * 更新成本分摊，更新成本分摊
+   *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_version&project=corehr&resource=cost_allocation&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_version&project=corehr&resource=cost_allocation&version=v2</a>
@@ -373,6 +387,8 @@ public class CostAllocation {
 
   /**
    * 更新成本分摊，更新成本分摊
+   *
+   * <p>新版成本中心灰度功能，如需申请请联系客户服务的同学申请 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_version&project=corehr&resource=cost_allocation&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=update_version&project=corehr&resource=cost_allocation&version=v2</a>

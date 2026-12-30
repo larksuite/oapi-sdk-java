@@ -18,7 +18,7 @@ import com.lark.oapi.core.annotation.Query;
 
 public class ListJobProcessReq {
   /**
-   * 分页大小, 不能超过 100
+   * 分页大小;;;**默认值**：10
    *
    * <p>示例值：10
    */
@@ -29,7 +29,7 @@ public class ListJobProcessReq {
   /**
    * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
    *
-   * <p>示例值：1
+   * <p>示例值：7342029494511126794
    */
   @Query
   @SerializedName("page_token")
@@ -56,7 +56,7 @@ public class ListJobProcessReq {
 
   public ListJobProcessReq(Builder builder) {
     /**
-     * 分页大小, 不能超过 100
+     * 分页大小;;;**默认值**：10
      *
      * <p>示例值：10
      */
@@ -64,20 +64,20 @@ public class ListJobProcessReq {
     /**
      * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
      *
-     * <p>示例值：1
+     * <p>示例值：7342029494511126794
      */
     this.pageToken = builder.pageToken;
   }
 
   public static class Builder {
-    private Integer pageSize; // 分页大小, 不能超过 100
+    private Integer pageSize; // 分页大小;;;**默认值**：10
     private String
         pageToken; // 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token
 
     // 获取查询结果
 
     /**
-     * 分页大小, 不能超过 100
+     * 分页大小;;;**默认值**：10
      *
      * <p>示例值：10
      *
@@ -92,7 +92,7 @@ public class ListJobProcessReq {
     /**
      * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
      *
-     * <p>示例值：1
+     * <p>示例值：7342029494511126794
      *
      * @param pageToken
      * @return

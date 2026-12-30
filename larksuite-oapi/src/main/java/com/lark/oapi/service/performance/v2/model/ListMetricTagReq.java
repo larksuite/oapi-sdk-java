@@ -28,7 +28,7 @@ public class ListMetricTagReq {
   private Integer pageSize;
 
   /**
-   * 分页 Token
+   * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
    *
    * <p>示例值：
    */
@@ -80,7 +80,7 @@ public class ListMetricTagReq {
      */
     this.pageSize = builder.pageSize;
     /**
-     * 分页 Token
+     * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
      *
      * <p>示例值：
      */
@@ -95,7 +95,9 @@ public class ListMetricTagReq {
 
   public static class Builder {
     private Integer pageSize; // 分页大小;;;**默认值**：20
-    private String pageToken; // 分页 Token
+    private String
+        pageToken; // 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token
+    // 获取查询结果
     private String[] tagIds; // 指标标签 ID 列表，传此参数时不进行分页，不传时分页返回所有数据。
 
     /**
@@ -112,7 +114,7 @@ public class ListMetricTagReq {
     }
 
     /**
-     * 分页 Token
+     * 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该 page_token 获取查询结果
      *
      * <p>示例值：
      *

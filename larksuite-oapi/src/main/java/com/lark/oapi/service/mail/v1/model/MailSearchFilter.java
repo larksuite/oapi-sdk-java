@@ -99,6 +99,14 @@ public class MailSearchFilter {
   @SerializedName("create_time")
   private TimeRange createTime;
 
+  /**
+   * 返回体中是否包含AppLink
+   *
+   * <p>示例值：true
+   */
+  @SerializedName("include_app_link")
+  private Boolean includeAppLink;
+
   public String[] getFrom() {
     return this.from;
   }
@@ -179,6 +187,14 @@ public class MailSearchFilter {
     this.createTime = createTime;
   }
 
+  public Boolean getIncludeAppLink() {
+    return this.includeAppLink;
+  }
+
+  public void setIncludeAppLink(Boolean includeAppLink) {
+    this.includeAppLink = includeAppLink;
+  }
+
   // builder 开始
   public MailSearchFilter() {}
 
@@ -245,6 +261,12 @@ public class MailSearchFilter {
      * <p>示例值：
      */
     this.createTime = builder.createTime;
+    /**
+     * 返回体中是否包含AppLink
+     *
+     * <p>示例值：true
+     */
+    this.includeAppLink = builder.includeAppLink;
   }
 
   public static class Builder {
@@ -319,6 +341,13 @@ public class MailSearchFilter {
      * <p>示例值：
      */
     private TimeRange createTime;
+
+    /**
+     * 返回体中是否包含AppLink
+     *
+     * <p>示例值：true
+     */
+    private Boolean includeAppLink;
 
     /**
      * 发件人姓名或邮箱地址筛选，仅返回来自该发件人的邮件
@@ -449,6 +478,19 @@ public class MailSearchFilter {
      */
     public Builder createTime(TimeRange createTime) {
       this.createTime = createTime;
+      return this;
+    }
+
+    /**
+     * 返回体中是否包含AppLink
+     *
+     * <p>示例值：true
+     *
+     * @param includeAppLink
+     * @return
+     */
+    public Builder includeAppLink(Boolean includeAppLink) {
+      this.includeAppLink = includeAppLink;
       return this;
     }
 

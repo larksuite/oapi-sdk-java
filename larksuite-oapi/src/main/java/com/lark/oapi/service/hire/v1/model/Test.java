@@ -178,6 +178,14 @@ public class Test {
   @SerializedName("created_at")
   private String createdAt;
 
+  /**
+   * 阅卷任务 ID。使用用户访问凭证（`user_access_token`）查询笔试时可返回。更换阅卷人时，须同时使用同一条记录的笔试 ID。
+   *
+   * <p>示例值：7700000000000000001
+   */
+  @SerializedName("reviewer_assignment_id")
+  private String reviewerAssignmentId;
+
   public String getTestId() {
     return this.testId;
   }
@@ -338,6 +346,14 @@ public class Test {
     this.createdAt = createdAt;
   }
 
+  public String getReviewerAssignmentId() {
+    return this.reviewerAssignmentId;
+  }
+
+  public void setReviewerAssignmentId(String reviewerAssignmentId) {
+    this.reviewerAssignmentId = reviewerAssignmentId;
+  }
+
   // builder 开始
   public Test() {}
 
@@ -465,6 +481,12 @@ public class Test {
      * <p>示例值：1608725989000
      */
     this.createdAt = builder.createdAt;
+    /**
+     * 阅卷任务 ID。使用用户访问凭证（`user_access_token`）查询笔试时可返回。更换阅卷人时，须同时使用同一条记录的笔试 ID。
+     *
+     * <p>示例值：7700000000000000001
+     */
+    this.reviewerAssignmentId = builder.reviewerAssignmentId;
   }
 
   public static class Builder {
@@ -610,6 +632,13 @@ public class Test {
      * <p>示例值：1608725989000
      */
     private String createdAt;
+
+    /**
+     * 阅卷任务 ID。使用用户访问凭证（`user_access_token`）查询笔试时可返回。更换阅卷人时，须同时使用同一条记录的笔试 ID。
+     *
+     * <p>示例值：7700000000000000001
+     */
+    private String reviewerAssignmentId;
 
     /**
      * 笔试 ID
@@ -871,6 +900,19 @@ public class Test {
      */
     public Builder createdAt(String createdAt) {
       this.createdAt = createdAt;
+      return this;
+    }
+
+    /**
+     * 阅卷任务 ID。使用用户访问凭证（`user_access_token`）查询笔试时可返回。更换阅卷人时，须同时使用同一条记录的笔试 ID。
+     *
+     * <p>示例值：7700000000000000001
+     *
+     * @param reviewerAssignmentId
+     * @return
+     */
+    public Builder reviewerAssignmentId(String reviewerAssignmentId) {
+      this.reviewerAssignmentId = reviewerAssignmentId;
       return this;
     }
 

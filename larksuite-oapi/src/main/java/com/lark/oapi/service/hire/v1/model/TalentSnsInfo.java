@@ -25,7 +25,7 @@ public class TalentSnsInfo {
   private String id;
 
   /**
-   * SNS名称
+   * 社交平台
    *
    * <p>示例值：1
    */
@@ -35,7 +35,7 @@ public class TalentSnsInfo {
   /**
    * URL/ID
    *
-   * <p>示例值：
+   * <p>示例值：www.test.com
    */
   @SerializedName("link")
   private String link;
@@ -91,7 +91,7 @@ public class TalentSnsInfo {
      */
     this.id = builder.id;
     /**
-     * SNS名称
+     * 社交平台
      *
      * <p>示例值：1
      */
@@ -99,7 +99,7 @@ public class TalentSnsInfo {
     /**
      * URL/ID
      *
-     * <p>示例值：
+     * <p>示例值：www.test.com
      */
     this.link = builder.link;
     /**
@@ -119,7 +119,7 @@ public class TalentSnsInfo {
     private String id;
 
     /**
-     * SNS名称
+     * 社交平台
      *
      * <p>示例值：1
      */
@@ -128,7 +128,7 @@ public class TalentSnsInfo {
     /**
      * URL/ID
      *
-     * <p>示例值：
+     * <p>示例值：www.test.com
      */
     private String link;
 
@@ -153,7 +153,7 @@ public class TalentSnsInfo {
     }
 
     /**
-     * SNS名称
+     * 社交平台
      *
      * <p>示例值：1
      *
@@ -168,7 +168,7 @@ public class TalentSnsInfo {
     /**
      * URL/ID
      *
-     * <p>示例值：
+     * <p>示例值：www.test.com
      *
      * @param link
      * @return

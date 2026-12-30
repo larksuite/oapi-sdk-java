@@ -20,7 +20,7 @@ public class AiUsageLog {
   /**
    * 实体类型
    *
-   * <p>示例值：
+   * <p>示例值：2
    */
   @SerializedName("entity_type")
   private Integer entityType;
@@ -33,7 +33,11 @@ public class AiUsageLog {
   @SerializedName("entity_id")
   private String entityId;
 
-  /** 示例值： */
+  /**
+   * 用量记录关联的部门 ID。
+   *
+   * <p>示例值：1
+   */
   @SerializedName("department_id")
   private String departmentId;
 
@@ -61,11 +65,19 @@ public class AiUsageLog {
   @SerializedName("scenarios")
   private BizTypeGroup[] scenarios;
 
-  /** 示例值： */
+  /**
+   * 本条用量记录消耗的额度类型。
+   *
+   * <p>示例值：1
+   */
   @SerializedName("feature_key")
   private Integer featureKey;
 
-  /** 示例值： */
+  /**
+   * 本条记录的用量类型，例如企业付费或免费试用。
+   *
+   * <p>示例值：1
+   */
   @SerializedName("usage_type")
   private Integer usageType;
 
@@ -92,6 +104,14 @@ public class AiUsageLog {
    */
   @SerializedName("descriptions")
   private AiUsageNote[] descriptions;
+
+  /**
+   * 日志id
+   *
+   * <p>示例值：123
+   */
+  @SerializedName("id")
+  private String id;
 
   public Integer getEntityType() {
     return this.entityType;
@@ -181,6 +201,14 @@ public class AiUsageLog {
     this.descriptions = descriptions;
   }
 
+  public String getId() {
+    return this.id;
+  }
+
+  public void setId(String id) {
+    this.id = id;
+  }
+
   // builder 开始
   public AiUsageLog() {}
 
@@ -188,7 +216,7 @@ public class AiUsageLog {
     /**
      * 实体类型
      *
-     * <p>示例值：
+     * <p>示例值：2
      */
     this.entityType = builder.entityType;
     /**
@@ -197,7 +225,11 @@ public class AiUsageLog {
      * <p>示例值：1
      */
     this.entityId = builder.entityId;
-    /** 示例值： */
+    /**
+     * 用量记录关联的部门 ID。
+     *
+     * <p>示例值：1
+     */
     this.departmentId = builder.departmentId;
     /**
      * 消耗时间，毫秒
@@ -217,9 +249,17 @@ public class AiUsageLog {
      * <p>示例值：
      */
     this.scenarios = builder.scenarios;
-    /** 示例值： */
+    /**
+     * 本条用量记录消耗的额度类型。
+     *
+     * <p>示例值：1
+     */
     this.featureKey = builder.featureKey;
-    /** 示例值： */
+    /**
+     * 本条记录的用量类型，例如企业付费或免费试用。
+     *
+     * <p>示例值：1
+     */
     this.usageType = builder.usageType;
     /**
      * 使用量
@@ -239,13 +279,19 @@ public class AiUsageLog {
      * <p>示例值：
      */
     this.descriptions = builder.descriptions;
+    /**
+     * 日志id
+     *
+     * <p>示例值：123
+     */
+    this.id = builder.id;
   }
 
   public static class Builder {
     /**
      * 实体类型
      *
-     * <p>示例值：
+     * <p>示例值：2
      */
     private Integer entityType;
 
@@ -256,7 +302,11 @@ public class AiUsageLog {
      */
     private String entityId;
 
-    /** 示例值： */
+    /**
+     * 用量记录关联的部门 ID。
+     *
+     * <p>示例值：1
+     */
     private String departmentId;
 
     /**
@@ -280,10 +330,18 @@ public class AiUsageLog {
      */
     private BizTypeGroup[] scenarios;
 
-    /** 示例值： */
+    /**
+     * 本条用量记录消耗的额度类型。
+     *
+     * <p>示例值：1
+     */
     private Integer featureKey;
 
-    /** 示例值： */
+    /**
+     * 本条记录的用量类型，例如企业付费或免费试用。
+     *
+     * <p>示例值：1
+     */
     private Integer usageType;
 
     /**
@@ -308,9 +366,16 @@ public class AiUsageLog {
     private AiUsageNote[] descriptions;
 
     /**
+     * 日志id
+     *
+     * <p>示例值：123
+     */
+    private String id;
+
+    /**
      * 实体类型
      *
-     * <p>示例值：
+     * <p>示例值：2
      *
      * @param entityType
      * @return
@@ -323,7 +388,7 @@ public class AiUsageLog {
     /**
      * 实体类型
      *
-     * <p>示例值：
+     * <p>示例值：2
      *
      * @param entityType {@link com.lark.oapi.service.admin.v1.enums.AiUsageLogEntityTypeEnum}
      * @return
@@ -348,7 +413,9 @@ public class AiUsageLog {
     }
 
     /**
-     * 示例值：
+     * 用量记录关联的部门 ID。
+     *
+     * <p>示例值：1
      *
      * @param departmentId
      * @return
@@ -398,7 +465,9 @@ public class AiUsageLog {
     }
 
     /**
-     * 示例值：
+     * 本条用量记录消耗的额度类型。
+     *
+     * <p>示例值：1
      *
      * @param featureKey
      * @return
@@ -409,7 +478,9 @@ public class AiUsageLog {
     }
 
     /**
-     * 示例值：
+     * 本条用量记录消耗的额度类型。
+     *
+     * <p>示例值：1
      *
      * @param featureKey {@link
      *     com.lark.oapi.service.admin.v1.enums.AiUsageLogAiUsageFeatureKeyEnum}
@@ -422,7 +493,9 @@ public class AiUsageLog {
     }
 
     /**
-     * 示例值：
+     * 本条记录的用量类型，例如企业付费或免费试用。
+     *
+     * <p>示例值：1
      *
      * @param usageType
      * @return
@@ -433,7 +506,9 @@ public class AiUsageLog {
     }
 
     /**
-     * 示例值：
+     * 本条记录的用量类型，例如企业付费或免费试用。
+     *
+     * <p>示例值：1
      *
      * @param usageType {@link com.lark.oapi.service.admin.v1.enums.AiUsageLogAiUsageUsageTypeEnum}
      * @return
@@ -480,6 +555,19 @@ public class AiUsageLog {
      */
     public Builder descriptions(AiUsageNote[] descriptions) {
       this.descriptions = descriptions;
+      return this;
+    }
+
+    /**
+     * 日志id
+     *
+     * <p>示例值：123
+     *
+     * @param id
+     * @return
+     */
+    public Builder id(String id) {
+      this.id = id;
       return this;
     }
 

@@ -193,6 +193,22 @@ public class SeverancePay {
   @SerializedName("custom_fields")
   private CustomFieldData[] customFields;
 
+  /**
+   * 签署文件 ID 列表，重签场景可能包含多个文件 ID
+   *
+   * <p>示例值：
+   */
+  @SerializedName("signature_file_ids")
+  private String[] signatureFileIds;
+
+  /**
+   * 从一级离职原因到当前 reason 末级的 APIName 列表
+   *
+   * <p>示例值：
+   */
+  @SerializedName("reason_chain")
+  private String[] reasonChain;
+
   public String getSeverancePayId() {
     return this.severancePayId;
   }
@@ -369,6 +385,22 @@ public class SeverancePay {
     this.customFields = customFields;
   }
 
+  public String[] getSignatureFileIds() {
+    return this.signatureFileIds;
+  }
+
+  public void setSignatureFileIds(String[] signatureFileIds) {
+    this.signatureFileIds = signatureFileIds;
+  }
+
+  public String[] getReasonChain() {
+    return this.reasonChain;
+  }
+
+  public void setReasonChain(String[] reasonChain) {
+    this.reasonChain = reasonChain;
+  }
+
   // builder 开始
   public SeverancePay() {}
 
@@ -505,6 +537,18 @@ public class SeverancePay {
      * <p>示例值：
      */
     this.customFields = builder.customFields;
+    /**
+     * 签署文件 ID 列表，重签场景可能包含多个文件 ID
+     *
+     * <p>示例值：
+     */
+    this.signatureFileIds = builder.signatureFileIds;
+    /**
+     * 从一级离职原因到当前 reason 末级的 APIName 列表
+     *
+     * <p>示例值：
+     */
+    this.reasonChain = builder.reasonChain;
   }
 
   public static class Builder {
@@ -661,6 +705,20 @@ public class SeverancePay {
      * <p>示例值：
      */
     private CustomFieldData[] customFields;
+
+    /**
+     * 签署文件 ID 列表，重签场景可能包含多个文件 ID
+     *
+     * <p>示例值：
+     */
+    private String[] signatureFileIds;
+
+    /**
+     * 从一级离职原因到当前 reason 末级的 APIName 列表
+     *
+     * <p>示例值：
+     */
+    private String[] reasonChain;
 
     /**
      * 补偿金/被动解除业务单 ID
@@ -945,6 +1003,32 @@ public class SeverancePay {
      */
     public Builder customFields(CustomFieldData[] customFields) {
       this.customFields = customFields;
+      return this;
+    }
+
+    /**
+     * 签署文件 ID 列表，重签场景可能包含多个文件 ID
+     *
+     * <p>示例值：
+     *
+     * @param signatureFileIds
+     * @return
+     */
+    public Builder signatureFileIds(String[] signatureFileIds) {
+      this.signatureFileIds = signatureFileIds;
+      return this;
+    }
+
+    /**
+     * 从一级离职原因到当前 reason 末级的 APIName 列表
+     *
+     * <p>示例值：
+     *
+     * @param reasonChain
+     * @return
+     */
+    public Builder reasonChain(String[] reasonChain) {
+      this.reasonChain = reasonChain;
       return this;
     }
 

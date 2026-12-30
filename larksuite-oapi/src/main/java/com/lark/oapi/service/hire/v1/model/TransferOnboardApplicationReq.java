@@ -29,9 +29,10 @@ public class TransferOnboardApplicationReq {
   private String userIdType;
 
   /**
-   * 此次调用中使用的部门 ID 的类型
+   * 指定查询结果中的部门 ID 类型。关于部门 ID
+   * 的详细介绍，可参见[部门资源介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/field-overview)。
    *
-   * <p>示例值：
+   * <p>示例值：department_id
    */
   @Query
   @SerializedName("department_id_type")
@@ -40,7 +41,7 @@ public class TransferOnboardApplicationReq {
   /**
    * 此次调用中使用的「职级 ID」的类型
    *
-   * <p>示例值：
+   * <p>示例值：job_level_id
    */
   @Query
   @SerializedName("job_level_id_type")
@@ -49,7 +50,7 @@ public class TransferOnboardApplicationReq {
   /**
    * 此次调用中使用的「序列 ID」的类型
    *
-   * <p>示例值：
+   * <p>示例值：job_family_id
    */
   @Query
   @SerializedName("job_family_id_type")
@@ -58,7 +59,7 @@ public class TransferOnboardApplicationReq {
   /**
    * 此次调用中使用的「人员类型 ID」的类型
    *
-   * <p>示例值：
+   * <p>示例值：employee_type_enum_id
    */
   @Query
   @SerializedName("employee_type_id_type")
@@ -105,9 +106,11 @@ public class TransferOnboardApplicationReq {
   }
 
   /**
-   * 投递ID
+   * 投递ID，可通过接口
+   * [获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)
+   * 获取
    *
-   * <p>示例值：12312312312
+   * <p>示例值：7073372582620416300
    */
   @Path
   @SerializedName("application_id")
@@ -142,33 +145,36 @@ public class TransferOnboardApplicationReq {
      */
     this.userIdType = builder.userIdType;
     /**
-     * 此次调用中使用的部门 ID 的类型
+     * 指定查询结果中的部门 ID 类型。关于部门 ID
+     * 的详细介绍，可参见[部门资源介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/field-overview)。
      *
-     * <p>示例值：
+     * <p>示例值：department_id
      */
     this.departmentIdType = builder.departmentIdType;
     /**
      * 此次调用中使用的「职级 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值：job_level_id
      */
     this.jobLevelIdType = builder.jobLevelIdType;
     /**
      * 此次调用中使用的「序列 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值：job_family_id
      */
     this.jobFamilyIdType = builder.jobFamilyIdType;
     /**
      * 此次调用中使用的「人员类型 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值：employee_type_enum_id
      */
     this.employeeTypeIdType = builder.employeeTypeIdType;
     /**
-     * 投递ID
+     * 投递ID，可通过接口
+     * [获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)
+     * 获取
      *
-     * <p>示例值：12312312312
+     * <p>示例值：7073372582620416300
      */
     this.applicationId = builder.applicationId;
     this.body = builder.body;
@@ -176,7 +182,8 @@ public class TransferOnboardApplicationReq {
 
   public static class Builder {
     private String userIdType; // 用户 ID 类型
-    private String departmentIdType; // 此次调用中使用的部门 ID 的类型
+    private String departmentIdType; // 指定查询结果中的部门 ID 类型。关于部门 ID
+    // 的详细介绍，可参见[部门资源介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/field-overview)。
     private String jobLevelIdType; // 此次调用中使用的「职级 ID」的类型
     private String jobFamilyIdType; // 此次调用中使用的「序列 ID」的类型
     private String employeeTypeIdType; // 此次调用中使用的「人员类型 ID」的类型
@@ -195,9 +202,10 @@ public class TransferOnboardApplicationReq {
     }
 
     /**
-     * 此次调用中使用的部门 ID 的类型
+     * 指定查询结果中的部门 ID 类型。关于部门 ID
+     * 的详细介绍，可参见[部门资源介绍](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/field-overview)。
      *
-     * <p>示例值：
+     * <p>示例值：department_id
      *
      * @param departmentIdType
      * @return
@@ -210,7 +218,7 @@ public class TransferOnboardApplicationReq {
     /**
      * 此次调用中使用的「职级 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值：job_level_id
      *
      * @param jobLevelIdType
      * @return
@@ -223,7 +231,7 @@ public class TransferOnboardApplicationReq {
     /**
      * 此次调用中使用的「序列 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值：job_family_id
      *
      * @param jobFamilyIdType
      * @return
@@ -236,7 +244,7 @@ public class TransferOnboardApplicationReq {
     /**
      * 此次调用中使用的「人员类型 ID」的类型
      *
-     * <p>示例值：
+     * <p>示例值：employee_type_enum_id
      *
      * @param employeeTypeIdType
      * @return
@@ -246,12 +254,16 @@ public class TransferOnboardApplicationReq {
       return this;
     }
 
-    private String applicationId; // 投递ID
+    private String applicationId; // 投递ID，可通过接口
+
+    // [获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list) 获取
 
     /**
-     * 投递ID
+     * 投递ID，可通过接口
+     * [获取投递列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/application/list)
+     * 获取
      *
-     * <p>示例值：12312312312
+     * <p>示例值：7073372582620416300
      *
      * @param applicationId
      * @return

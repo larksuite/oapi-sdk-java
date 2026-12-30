@@ -41,6 +41,14 @@ public class CreateOkrObjectiveKeyResultReqBody {
   @SerializedName("score")
   private Double score;
 
+  /**
+   * 是否为创建草稿关键结果
+   *
+   * <p>示例值：
+   */
+  @SerializedName("apply_to_draft")
+  private Boolean applyToDraft;
+
   public ContentBlock getContent() {
     return this.content;
   }
@@ -65,6 +73,14 @@ public class CreateOkrObjectiveKeyResultReqBody {
     this.score = score;
   }
 
+  public Boolean getApplyToDraft() {
+    return this.applyToDraft;
+  }
+
+  public void setApplyToDraft(Boolean applyToDraft) {
+    this.applyToDraft = applyToDraft;
+  }
+
   // builder 开始
   public CreateOkrObjectiveKeyResultReqBody() {}
 
@@ -87,6 +103,12 @@ public class CreateOkrObjectiveKeyResultReqBody {
      * <p>示例值：0.5
      */
     this.score = builder.score;
+    /**
+     * 是否为创建草稿关键结果
+     *
+     * <p>示例值：
+     */
+    this.applyToDraft = builder.applyToDraft;
   }
 
   public static class Builder {
@@ -110,6 +132,13 @@ public class CreateOkrObjectiveKeyResultReqBody {
      * <p>示例值：0.5
      */
     private Double score;
+
+    /**
+     * 是否为创建草稿关键结果
+     *
+     * <p>示例值：
+     */
+    private Boolean applyToDraft;
 
     /**
      * 关键结果的内容
@@ -147,6 +176,19 @@ public class CreateOkrObjectiveKeyResultReqBody {
      */
     public Builder score(Double score) {
       this.score = score;
+      return this;
+    }
+
+    /**
+     * 是否为创建草稿关键结果
+     *
+     * <p>示例值：
+     *
+     * @param applyToDraft
+     * @return
+     */
+    public Builder applyToDraft(Boolean applyToDraft) {
+      this.applyToDraft = applyToDraft;
       return this;
     }
 

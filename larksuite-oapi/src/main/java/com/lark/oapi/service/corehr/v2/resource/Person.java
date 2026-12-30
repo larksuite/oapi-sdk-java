@@ -38,6 +38,10 @@ public class Person {
   /**
    * 创建个人信息，创建员工的个人信息，包括姓名、个人电话、邮箱、联系地址、政治面貌、户口信息等
    *
+   * <p>-
+   * 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;-
+   * 非必填字段，不传时默认为空 ;
+   *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=corehr&resource=person&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=corehr&resource=person&version=v2</a>
    * ;
@@ -84,6 +88,10 @@ public class Person {
 
   /**
    * 创建个人信息，创建员工的个人信息，包括姓名、个人电话、邮箱、联系地址、政治面貌、户口信息等
+   *
+   * <p>-
+   * 该接口已不再维护，推荐使用[添加人员](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/corehr-v2/employee/create);;-
+   * 非必填字段，不传时默认为空 ;
    *
    * <p>官网API文档链接:<a
    * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=corehr&resource=person&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=create&project=corehr&resource=person&version=v2</a>

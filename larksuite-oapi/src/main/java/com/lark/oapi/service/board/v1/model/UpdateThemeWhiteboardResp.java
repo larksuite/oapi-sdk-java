@@ -14,6 +14,5 @@
 package com.lark.oapi.service.board.v1.model;
 
 import com.lark.oapi.core.response.BaseResponse;
-import com.lark.oapi.core.response.EmptyData;
 
-public class UpdateThemeWhiteboardResp extends BaseResponse<EmptyData> {}
+public class UpdateThemeWhiteboardResp extends BaseResponse<UpdateThemeWhiteboardRespBody> {}

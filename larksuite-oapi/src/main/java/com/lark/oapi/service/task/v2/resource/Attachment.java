@@ -62,7 +62,7 @@ public class Attachment {
             reqOptions,
             "DELETE",
             "/open-apis/task/v2/attachments/:attachment_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -110,7 +110,7 @@ public class Attachment {
             reqOptions,
             "DELETE",
             "/open-apis/task/v2/attachments/:attachment_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -160,7 +160,7 @@ public class Attachment {
             reqOptions,
             "GET",
             "/open-apis/task/v2/attachments/:attachment_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -207,7 +207,7 @@ public class Attachment {
             reqOptions,
             "GET",
             "/open-apis/task/v2/attachments/:attachment_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -257,7 +257,7 @@ public class Attachment {
             reqOptions,
             "GET",
             "/open-apis/task/v2/attachments",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -305,7 +305,7 @@ public class Attachment {
             reqOptions,
             "GET",
             "/open-apis/task/v2/attachments",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -358,7 +358,7 @@ public class Attachment {
             reqOptions,
             "POST",
             "/open-apis/task/v2/attachments/upload",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -408,7 +408,7 @@ public class Attachment {
             reqOptions,
             "POST",
             "/open-apis/task/v2/attachments/upload",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

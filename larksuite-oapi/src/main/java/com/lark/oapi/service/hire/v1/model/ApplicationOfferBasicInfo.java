@@ -216,6 +216,190 @@ public class ApplicationOfferBasicInfo {
   @SerializedName("pathway_id")
   private String pathwayId;
 
+  /**
+   * 职位负责人部门
+   *
+   * <p>示例值：
+   */
+  @SerializedName("department")
+  private BasicDepartmentInfo department;
+
+  /**
+   * 负责人信息，包含标识及当前用户有权查看的名称。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("owner")
+  private JobUserInfo owner;
+
+  /**
+   * 创建人信息，包含标识及当前用户有权查看的名称。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("creator")
+  private JobUserInfo creator;
+
+  /**
+   * 直属上级信息，包含标识及当前用户有权查看的名称。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("leader")
+  private JobUserInfo leader;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("position")
+  private IdNameObject position;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("employment_job")
+  private IdNameObject employmentJob;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("employee_subtype")
+  private IdNameObject employeeSubtype;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("job_grade")
+  private IdNameObject jobGrade;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("pathway")
+  private IdNameObject pathway;
+
+  /**
+   * 已保存的公司主体 ID。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("company_main_body_id")
+  private String companyMainBodyId;
+
+  /**
+   * 已保存的人员子类型 ID。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("employee_subtype_id")
+  private String employeeSubtypeId;
+
+  /**
+   * 已保存的合同类型 ID。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("contract_type_id")
+  private String contractTypeId;
+
+  /**
+   * 已保存的合同期限类型 ID。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("contract_term_type_id")
+  private String contractTermTypeId;
+
+  /**
+   * 已保存的社保城市 ID。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("social_security_city_id")
+  private String socialSecurityCityId;
+
+  /**
+   * 已保存的公积金城市 ID。
+   *
+   * <p>示例值：1234567890123456789
+   */
+  @SerializedName("provident_fund_city_id")
+  private String providentFundCityId;
+
+  /**
+   * 已保存的成本中心 ID 和分摊比例，以及可读名称。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("cost_centers")
+  private OfferCostCenterAllocation[] costCenters;
+
+  /**
+   * Offer 中保存的国籍代码。
+   *
+   * <p>示例值：CN_183
+   */
+  @SerializedName("nationality_code")
+  private String nationalityCode;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("company_main_body")
+  private IdNameObject companyMainBody;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("contract_type")
+  private IdNameObject contractType;
+
+  /**
+   * 阶段信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("contract_term_type")
+  private IdNameObject contractTermType;
+
+  /**
+   * 社保城市的 ID 和名称。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("social_security_city")
+  private OfferWorkforceCity socialSecurityCity;
+
+  /**
+   * 公积金城市的 ID 和名称。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("provident_fund_city")
+  private OfferWorkforceCity providentFundCity;
+
+  /**
+   * 已保存国籍的代码和名称。
+   *
+   * <p>示例值：
+   */
+  @SerializedName("nationality")
+  private OfferNationality nationality;
+
   public Integer getOfferType() {
     return this.offerType;
   }
@@ -416,6 +600,190 @@ public class ApplicationOfferBasicInfo {
     this.pathwayId = pathwayId;
   }
 
+  public BasicDepartmentInfo getDepartment() {
+    return this.department;
+  }
+
+  public void setDepartment(BasicDepartmentInfo department) {
+    this.department = department;
+  }
+
+  public JobUserInfo getOwner() {
+    return this.owner;
+  }
+
+  public void setOwner(JobUserInfo owner) {
+    this.owner = owner;
+  }
+
+  public JobUserInfo getCreator() {
+    return this.creator;
+  }
+
+  public void setCreator(JobUserInfo creator) {
+    this.creator = creator;
+  }
+
+  public JobUserInfo getLeader() {
+    return this.leader;
+  }
+
+  public void setLeader(JobUserInfo leader) {
+    this.leader = leader;
+  }
+
+  public IdNameObject getPosition() {
+    return this.position;
+  }
+
+  public void setPosition(IdNameObject position) {
+    this.position = position;
+  }
+
+  public IdNameObject getEmploymentJob() {
+    return this.employmentJob;
+  }
+
+  public void setEmploymentJob(IdNameObject employmentJob) {
+    this.employmentJob = employmentJob;
+  }
+
+  public IdNameObject getEmployeeSubtype() {
+    return this.employeeSubtype;
+  }
+
+  public void setEmployeeSubtype(IdNameObject employeeSubtype) {
+    this.employeeSubtype = employeeSubtype;
+  }
+
+  public IdNameObject getJobGrade() {
+    return this.jobGrade;
+  }
+
+  public void setJobGrade(IdNameObject jobGrade) {
+    this.jobGrade = jobGrade;
+  }
+
+  public IdNameObject getPathway() {
+    return this.pathway;
+  }
+
+  public void setPathway(IdNameObject pathway) {
+    this.pathway = pathway;
+  }
+
+  public String getCompanyMainBodyId() {
+    return this.companyMainBodyId;
+  }
+
+  public void setCompanyMainBodyId(String companyMainBodyId) {
+    this.companyMainBodyId = companyMainBodyId;
+  }
+
+  public String getEmployeeSubtypeId() {
+    return this.employeeSubtypeId;
+  }
+
+  public void setEmployeeSubtypeId(String employeeSubtypeId) {
+    this.employeeSubtypeId = employeeSubtypeId;
+  }
+
+  public String getContractTypeId() {
+    return this.contractTypeId;
+  }
+
+  public void setContractTypeId(String contractTypeId) {
+    this.contractTypeId = contractTypeId;
+  }
+
+  public String getContractTermTypeId() {
+    return this.contractTermTypeId;
+  }
+
+  public void setContractTermTypeId(String contractTermTypeId) {
+    this.contractTermTypeId = contractTermTypeId;
+  }
+
+  public String getSocialSecurityCityId() {
+    return this.socialSecurityCityId;
+  }
+
+  public void setSocialSecurityCityId(String socialSecurityCityId) {
+    this.socialSecurityCityId = socialSecurityCityId;
+  }
+
+  public String getProvidentFundCityId() {
+    return this.providentFundCityId;
+  }
+
+  public void setProvidentFundCityId(String providentFundCityId) {
+    this.providentFundCityId = providentFundCityId;
+  }
+
+  public OfferCostCenterAllocation[] getCostCenters() {
+    return this.costCenters;
+  }
+
+  public void setCostCenters(OfferCostCenterAllocation[] costCenters) {
+    this.costCenters = costCenters;
+  }
+
+  public String getNationalityCode() {
+    return this.nationalityCode;
+  }
+
+  public void setNationalityCode(String nationalityCode) {
+    this.nationalityCode = nationalityCode;
+  }
+
+  public IdNameObject getCompanyMainBody() {
+    return this.companyMainBody;
+  }
+
+  public void setCompanyMainBody(IdNameObject companyMainBody) {
+    this.companyMainBody = companyMainBody;
+  }
+
+  public IdNameObject getContractType() {
+    return this.contractType;
+  }
+
+  public void setContractType(IdNameObject contractType) {
+    this.contractType = contractType;
+  }
+
+  public IdNameObject getContractTermType() {
+    return this.contractTermType;
+  }
+
+  public void setContractTermType(IdNameObject contractTermType) {
+    this.contractTermType = contractTermType;
+  }
+
+  public OfferWorkforceCity getSocialSecurityCity() {
+    return this.socialSecurityCity;
+  }
+
+  public void setSocialSecurityCity(OfferWorkforceCity socialSecurityCity) {
+    this.socialSecurityCity = socialSecurityCity;
+  }
+
+  public OfferWorkforceCity getProvidentFundCity() {
+    return this.providentFundCity;
+  }
+
+  public void setProvidentFundCity(OfferWorkforceCity providentFundCity) {
+    this.providentFundCity = providentFundCity;
+  }
+
+  public OfferNationality getNationality() {
+    return this.nationality;
+  }
+
+  public void setNationality(OfferNationality nationality) {
+    this.nationality = nationality;
+  }
+
   // builder 开始
   public ApplicationOfferBasicInfo() {}
 
@@ -570,6 +938,144 @@ public class ApplicationOfferBasicInfo {
      * <p>示例值：123456
      */
     this.pathwayId = builder.pathwayId;
+    /**
+     * 职位负责人部门
+     *
+     * <p>示例值：
+     */
+    this.department = builder.department;
+    /**
+     * 负责人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    this.owner = builder.owner;
+    /**
+     * 创建人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    this.creator = builder.creator;
+    /**
+     * 直属上级信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    this.leader = builder.leader;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.position = builder.position;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.employmentJob = builder.employmentJob;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.employeeSubtype = builder.employeeSubtype;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.jobGrade = builder.jobGrade;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.pathway = builder.pathway;
+    /**
+     * 已保存的公司主体 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.companyMainBodyId = builder.companyMainBodyId;
+    /**
+     * 已保存的人员子类型 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.employeeSubtypeId = builder.employeeSubtypeId;
+    /**
+     * 已保存的合同类型 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.contractTypeId = builder.contractTypeId;
+    /**
+     * 已保存的合同期限类型 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.contractTermTypeId = builder.contractTermTypeId;
+    /**
+     * 已保存的社保城市 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.socialSecurityCityId = builder.socialSecurityCityId;
+    /**
+     * 已保存的公积金城市 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    this.providentFundCityId = builder.providentFundCityId;
+    /**
+     * 已保存的成本中心 ID 和分摊比例，以及可读名称。
+     *
+     * <p>示例值：
+     */
+    this.costCenters = builder.costCenters;
+    /**
+     * Offer 中保存的国籍代码。
+     *
+     * <p>示例值：CN_183
+     */
+    this.nationalityCode = builder.nationalityCode;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.companyMainBody = builder.companyMainBody;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.contractType = builder.contractType;
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    this.contractTermType = builder.contractTermType;
+    /**
+     * 社保城市的 ID 和名称。
+     *
+     * <p>示例值：
+     */
+    this.socialSecurityCity = builder.socialSecurityCity;
+    /**
+     * 公积金城市的 ID 和名称。
+     *
+     * <p>示例值：
+     */
+    this.providentFundCity = builder.providentFundCity;
+    /**
+     * 已保存国籍的代码和名称。
+     *
+     * <p>示例值：
+     */
+    this.nationality = builder.nationality;
   }
 
   public static class Builder {
@@ -747,6 +1253,167 @@ public class ApplicationOfferBasicInfo {
      * <p>示例值：123456
      */
     private String pathwayId;
+
+    /**
+     * 职位负责人部门
+     *
+     * <p>示例值：
+     */
+    private BasicDepartmentInfo department;
+
+    /**
+     * 负责人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    private JobUserInfo owner;
+
+    /**
+     * 创建人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    private JobUserInfo creator;
+
+    /**
+     * 直属上级信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     */
+    private JobUserInfo leader;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject position;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject employmentJob;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject employeeSubtype;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject jobGrade;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject pathway;
+
+    /**
+     * 已保存的公司主体 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String companyMainBodyId;
+
+    /**
+     * 已保存的人员子类型 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String employeeSubtypeId;
+
+    /**
+     * 已保存的合同类型 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String contractTypeId;
+
+    /**
+     * 已保存的合同期限类型 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String contractTermTypeId;
+
+    /**
+     * 已保存的社保城市 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String socialSecurityCityId;
+
+    /**
+     * 已保存的公积金城市 ID。
+     *
+     * <p>示例值：1234567890123456789
+     */
+    private String providentFundCityId;
+
+    /**
+     * 已保存的成本中心 ID 和分摊比例，以及可读名称。
+     *
+     * <p>示例值：
+     */
+    private OfferCostCenterAllocation[] costCenters;
+
+    /**
+     * Offer 中保存的国籍代码。
+     *
+     * <p>示例值：CN_183
+     */
+    private String nationalityCode;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject companyMainBody;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject contractType;
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     */
+    private IdNameObject contractTermType;
+
+    /**
+     * 社保城市的 ID 和名称。
+     *
+     * <p>示例值：
+     */
+    private OfferWorkforceCity socialSecurityCity;
+
+    /**
+     * 公积金城市的 ID 和名称。
+     *
+     * <p>示例值：
+     */
+    private OfferWorkforceCity providentFundCity;
+
+    /**
+     * 已保存国籍的代码和名称。
+     *
+     * <p>示例值：
+     */
+    private OfferNationality nationality;
 
     /**
      * Offer类型 1=Social, 2=Campus, 3=Intern, 4=InternTransfer
@@ -1070,6 +1737,305 @@ public class ApplicationOfferBasicInfo {
      */
     public Builder pathwayId(String pathwayId) {
       this.pathwayId = pathwayId;
+      return this;
+    }
+
+    /**
+     * 职位负责人部门
+     *
+     * <p>示例值：
+     *
+     * @param department
+     * @return
+     */
+    public Builder department(BasicDepartmentInfo department) {
+      this.department = department;
+      return this;
+    }
+
+    /**
+     * 负责人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     *
+     * @param owner
+     * @return
+     */
+    public Builder owner(JobUserInfo owner) {
+      this.owner = owner;
+      return this;
+    }
+
+    /**
+     * 创建人信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     *
+     * @param creator
+     * @return
+     */
+    public Builder creator(JobUserInfo creator) {
+      this.creator = creator;
+      return this;
+    }
+
+    /**
+     * 直属上级信息，包含标识及当前用户有权查看的名称。
+     *
+     * <p>示例值：
+     *
+     * @param leader
+     * @return
+     */
+    public Builder leader(JobUserInfo leader) {
+      this.leader = leader;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param position
+     * @return
+     */
+    public Builder position(IdNameObject position) {
+      this.position = position;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param employmentJob
+     * @return
+     */
+    public Builder employmentJob(IdNameObject employmentJob) {
+      this.employmentJob = employmentJob;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param employeeSubtype
+     * @return
+     */
+    public Builder employeeSubtype(IdNameObject employeeSubtype) {
+      this.employeeSubtype = employeeSubtype;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param jobGrade
+     * @return
+     */
+    public Builder jobGrade(IdNameObject jobGrade) {
+      this.jobGrade = jobGrade;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param pathway
+     * @return
+     */
+    public Builder pathway(IdNameObject pathway) {
+      this.pathway = pathway;
+      return this;
+    }
+
+    /**
+     * 已保存的公司主体 ID。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param companyMainBodyId
+     * @return
+     */
+    public Builder companyMainBodyId(String companyMainBodyId) {
+      this.companyMainBodyId = companyMainBodyId;
+      return this;
+    }
+
+    /**
+     * 已保存的人员子类型 ID。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param employeeSubtypeId
+     * @return
+     */
+    public Builder employeeSubtypeId(String employeeSubtypeId) {
+      this.employeeSubtypeId = employeeSubtypeId;
+      return this;
+    }
+
+    /**
+     * 已保存的合同类型 ID。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param contractTypeId
+     * @return
+     */
+    public Builder contractTypeId(String contractTypeId) {
+      this.contractTypeId = contractTypeId;
+      return this;
+    }
+
+    /**
+     * 已保存的合同期限类型 ID。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param contractTermTypeId
+     * @return
+     */
+    public Builder contractTermTypeId(String contractTermTypeId) {
+      this.contractTermTypeId = contractTermTypeId;
+      return this;
+    }
+
+    /**
+     * 已保存的社保城市 ID。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param socialSecurityCityId
+     * @return
+     */
+    public Builder socialSecurityCityId(String socialSecurityCityId) {
+      this.socialSecurityCityId = socialSecurityCityId;
+      return this;
+    }
+
+    /**
+     * 已保存的公积金城市 ID。
+     *
+     * <p>示例值：1234567890123456789
+     *
+     * @param providentFundCityId
+     * @return
+     */
+    public Builder providentFundCityId(String providentFundCityId) {
+      this.providentFundCityId = providentFundCityId;
+      return this;
+    }
+
+    /**
+     * 已保存的成本中心 ID 和分摊比例，以及可读名称。
+     *
+     * <p>示例值：
+     *
+     * @param costCenters
+     * @return
+     */
+    public Builder costCenters(OfferCostCenterAllocation[] costCenters) {
+      this.costCenters = costCenters;
+      return this;
+    }
+
+    /**
+     * Offer 中保存的国籍代码。
+     *
+     * <p>示例值：CN_183
+     *
+     * @param nationalityCode
+     * @return
+     */
+    public Builder nationalityCode(String nationalityCode) {
+      this.nationalityCode = nationalityCode;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param companyMainBody
+     * @return
+     */
+    public Builder companyMainBody(IdNameObject companyMainBody) {
+      this.companyMainBody = companyMainBody;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param contractType
+     * @return
+     */
+    public Builder contractType(IdNameObject contractType) {
+      this.contractType = contractType;
+      return this;
+    }
+
+    /**
+     * 阶段信息
+     *
+     * <p>示例值：
+     *
+     * @param contractTermType
+     * @return
+     */
+    public Builder contractTermType(IdNameObject contractTermType) {
+      this.contractTermType = contractTermType;
+      return this;
+    }
+
+    /**
+     * 社保城市的 ID 和名称。
+     *
+     * <p>示例值：
+     *
+     * @param socialSecurityCity
+     * @return
+     */
+    public Builder socialSecurityCity(OfferWorkforceCity socialSecurityCity) {
+      this.socialSecurityCity = socialSecurityCity;
+      return this;
+    }
+
+    /**
+     * 公积金城市的 ID 和名称。
+     *
+     * <p>示例值：
+     *
+     * @param providentFundCity
+     * @return
+     */
+    public Builder providentFundCity(OfferWorkforceCity providentFundCity) {
+      this.providentFundCity = providentFundCity;
+      return this;
+    }
+
+    /**
+     * 已保存国籍的代码和名称。
+     *
+     * <p>示例值：
+     *
+     * @param nationality
+     * @return
+     */
+    public Builder nationality(OfferNationality nationality) {
+      this.nationality = nationality;
       return this;
     }
 

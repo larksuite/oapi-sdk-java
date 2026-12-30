@@ -13,65 +13,62 @@
 
 package com.lark.oapi.service.helpdesk.v1.model;
 
-import com.lark.oapi.core.response.EmptyData;
-import com.lark.oapi.service.helpdesk.v1.enums.*;
 import com.google.gson.annotations.SerializedName;
-import com.lark.oapi.core.annotation.Body;
-import com.lark.oapi.core.annotation.Path;
 import com.lark.oapi.core.annotation.Query;
-
-import java.io.ByteArrayOutputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-
-import com.lark.oapi.core.utils.Strings;
-import com.lark.oapi.core.response.BaseResponse;
+import com.lark.oapi.service.helpdesk.v1.enums.*;
 
 public class ListAgentSkillReq {
-    @Body
-    private ListAgentSkillReqBody body;
+  /**
+   * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+   *
+   * <p>示例值：123456789
+   */
+  @Query
+  @SerializedName("helpdesk_id")
+  private String helpdeskId;
 
-    // builder 开始
-    public ListAgentSkillReq() {
+  public String getHelpdeskId() {
+    return this.helpdeskId;
+  }
+
+  public void setHelpdeskId(String helpdeskId) {
+    this.helpdeskId = helpdeskId;
+  }
+
+  // builder 开始
+  public ListAgentSkillReq() {}
+
+  public ListAgentSkillReq(Builder builder) {
+    /**
+     * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+     *
+     * <p>示例值：123456789
+     */
+    this.helpdeskId = builder.helpdeskId;
+  }
+
+  public static class Builder {
+    private String helpdeskId; // 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+
+    /**
+     * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+     *
+     * <p>示例值：123456789
+     *
+     * @param helpdeskId
+     * @return
+     */
+    public Builder helpdeskId(String helpdeskId) {
+      this.helpdeskId = helpdeskId;
+      return this;
     }
 
-    public ListAgentSkillReq(Builder builder) {
-        this.body = builder.body;
+    public ListAgentSkillReq build() {
+      return new ListAgentSkillReq(this);
     }
+  }
 
-    public static Builder newBuilder() {
-        return new Builder();
-    }
-
-    public ListAgentSkillReqBody getListAgentSkillReqBody() {
-        return this.body;
-    }
-
-    public void setListAgentSkillReqBody(ListAgentSkillReqBody body) {
-        this.body = body;
-    }
-
-    public static class Builder {
-
-        private ListAgentSkillReqBody body;
-
-        public ListAgentSkillReqBody getListAgentSkillReqBody() {
-            return this.body;
-        }
-
-        /**
-         * body
-         *
-         * @param body
-         * @return
-         */
-        public Builder listAgentSkillReqBody(ListAgentSkillReqBody body) {
-            this.body = body;
-            return this;
-        }
-
-        public ListAgentSkillReq build() {
-            return new ListAgentSkillReq(this);
-        }
-    }
+  public static Builder newBuilder() {
+    return new Builder();
+  }
 }

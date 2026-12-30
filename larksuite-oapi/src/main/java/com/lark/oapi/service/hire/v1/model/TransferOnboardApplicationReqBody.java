@@ -17,23 +17,25 @@ import com.google.gson.annotations.SerializedName;
 
 public class TransferOnboardApplicationReqBody {
   /**
-   * 实际入职时间
+   * 实际入职时间，毫秒时间戳（int64类型），不能晚于当前时间，不传则默认为当前时间
    *
    * <p>示例值：1616428800000
    */
   @SerializedName("actual_onboard_time")
-  private Integer actualOnboardTime;
+  private Long actualOnboardTime;
 
   /**
-   * 预期转正时间
+   * 预期转正时间，毫秒时间戳（int64类型），不传则默认为0
    *
    * <p>示例值：1616428800000
    */
   @SerializedName("expected_conversion_time")
-  private Integer expectedConversionTime;
+  private Long expectedConversionTime;
 
   /**
-   * 招聘需求 ID
+   * 招聘需求 ID，可通过接口
+   * [获取招聘需求列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list)
+   * 获取。是否必须传入取决于管理员在系统后台「招聘需求关联设置」的配置。入职完成后招聘需求的「已入职」人数会加1
    *
    * <p>示例值：6960663240925956402
    */
@@ -41,23 +43,26 @@ public class TransferOnboardApplicationReqBody {
   private String jobRequirementId;
 
   /**
-   * 操作人 UserID
+   * 操作人ID，与入参 `user_id_type` 类型一致
    *
-   * <p>示例值：ou-xxx
+   * <p>示例值：7326856229396906012
    */
   @SerializedName("operator_id")
   private String operatorId;
 
   /**
-   * 办公地点
+   * 候选人办公地点
+   * ID，将用于候选人内推奖规则判断，数据源可通过接口[获取地址列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/list);获取
    *
-   * <p>示例值：C20
+   * <p>示例值：CT_2
    */
   @SerializedName("onboard_city_code")
   private String onboardCityCode;
 
   /**
-   * 入职部门
+   * 候选人入职部门 ID
+   * ，将用于候选人内推奖规则判断，可通过接口[搜索部门](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/search)获取，与入参
+   * `department_id_type ` 类型一致;
    *
    * <p>示例值：6966123381141866028
    */
@@ -65,50 +70,50 @@ public class TransferOnboardApplicationReqBody {
   private String department;
 
   /**
-   * 直属上级
+   * 候选人直属上级 UserID ，将用于候选人内推奖规则判断，与入参 `user_id_type` 类型一致
    *
-   * <p>示例值：ou-xxx
+   * <p>示例值：7326856229396906012
    */
   @SerializedName("leader")
   private String leader;
 
   /**
-   * 序列
+   * 候选人序列 ID ，将用于候选人内推奖规则判断，与入参 `job_family_id_type ` 类型一致
    *
-   * <p>示例值：6501
+   * <p>示例值：7006234385490345986
    */
   @SerializedName("sequence")
   private String sequence;
 
   /**
-   * 职级
+   * 候选人职级 ID ，将用于候选人内推奖规则判断，与入参 `job_level_id_type ` 类型一致
    *
-   * <p>示例值：6301
+   * <p>示例值：6937934036379650311
    */
   @SerializedName("level")
   private String level;
 
   /**
-   * 入职员工类型
+   * 候选人入职人员类型 ID，将用于候选人内推奖规则判断，与入参 `employee_type_id_type ` 类型一致
    *
-   * <p>示例值：1
+   * <p>示例值：cSbrHjS5Ogiwq0Zu-cKz1g==
    */
   @SerializedName("employee_type")
   private String employeeType;
 
-  public Integer getActualOnboardTime() {
+  public Long getActualOnboardTime() {
     return this.actualOnboardTime;
   }
 
-  public void setActualOnboardTime(Integer actualOnboardTime) {
+  public void setActualOnboardTime(Long actualOnboardTime) {
     this.actualOnboardTime = actualOnboardTime;
   }
 
-  public Integer getExpectedConversionTime() {
+  public Long getExpectedConversionTime() {
     return this.expectedConversionTime;
   }
 
-  public void setExpectedConversionTime(Integer expectedConversionTime) {
+  public void setExpectedConversionTime(Long expectedConversionTime) {
     this.expectedConversionTime = expectedConversionTime;
   }
 
@@ -181,166 +186,178 @@ public class TransferOnboardApplicationReqBody {
 
   public TransferOnboardApplicationReqBody(Builder builder) {
     /**
-     * 实际入职时间
+     * 实际入职时间，毫秒时间戳（int64类型），不能晚于当前时间，不传则默认为当前时间
      *
      * <p>示例值：1616428800000
      */
     this.actualOnboardTime = builder.actualOnboardTime;
     /**
-     * 预期转正时间
+     * 预期转正时间，毫秒时间戳（int64类型），不传则默认为0
      *
      * <p>示例值：1616428800000
      */
     this.expectedConversionTime = builder.expectedConversionTime;
     /**
-     * 招聘需求 ID
+     * 招聘需求 ID，可通过接口
+     * [获取招聘需求列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list)
+     * 获取。是否必须传入取决于管理员在系统后台「招聘需求关联设置」的配置。入职完成后招聘需求的「已入职」人数会加1
      *
      * <p>示例值：6960663240925956402
      */
     this.jobRequirementId = builder.jobRequirementId;
     /**
-     * 操作人 UserID
+     * 操作人ID，与入参 `user_id_type` 类型一致
      *
-     * <p>示例值：ou-xxx
+     * <p>示例值：7326856229396906012
      */
     this.operatorId = builder.operatorId;
     /**
-     * 办公地点
+     * 候选人办公地点
+     * ID，将用于候选人内推奖规则判断，数据源可通过接口[获取地址列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/list);获取
      *
-     * <p>示例值：C20
+     * <p>示例值：CT_2
      */
     this.onboardCityCode = builder.onboardCityCode;
     /**
-     * 入职部门
+     * 候选人入职部门 ID
+     * ，将用于候选人内推奖规则判断，可通过接口[搜索部门](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/search)获取，与入参
+     * `department_id_type ` 类型一致;
      *
      * <p>示例值：6966123381141866028
      */
     this.department = builder.department;
     /**
-     * 直属上级
+     * 候选人直属上级 UserID ，将用于候选人内推奖规则判断，与入参 `user_id_type` 类型一致
      *
-     * <p>示例值：ou-xxx
+     * <p>示例值：7326856229396906012
      */
     this.leader = builder.leader;
     /**
-     * 序列
+     * 候选人序列 ID ，将用于候选人内推奖规则判断，与入参 `job_family_id_type ` 类型一致
      *
-     * <p>示例值：6501
+     * <p>示例值：7006234385490345986
      */
     this.sequence = builder.sequence;
     /**
-     * 职级
+     * 候选人职级 ID ，将用于候选人内推奖规则判断，与入参 `job_level_id_type ` 类型一致
      *
-     * <p>示例值：6301
+     * <p>示例值：6937934036379650311
      */
     this.level = builder.level;
     /**
-     * 入职员工类型
+     * 候选人入职人员类型 ID，将用于候选人内推奖规则判断，与入参 `employee_type_id_type ` 类型一致
      *
-     * <p>示例值：1
+     * <p>示例值：cSbrHjS5Ogiwq0Zu-cKz1g==
      */
     this.employeeType = builder.employeeType;
   }
 
   public static class Builder {
     /**
-     * 实际入职时间
+     * 实际入职时间，毫秒时间戳（int64类型），不能晚于当前时间，不传则默认为当前时间
      *
      * <p>示例值：1616428800000
      */
-    private Integer actualOnboardTime;
+    private Long actualOnboardTime;
 
     /**
-     * 预期转正时间
+     * 预期转正时间，毫秒时间戳（int64类型），不传则默认为0
      *
      * <p>示例值：1616428800000
      */
-    private Integer expectedConversionTime;
+    private Long expectedConversionTime;
 
     /**
-     * 招聘需求 ID
+     * 招聘需求 ID，可通过接口
+     * [获取招聘需求列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list)
+     * 获取。是否必须传入取决于管理员在系统后台「招聘需求关联设置」的配置。入职完成后招聘需求的「已入职」人数会加1
      *
      * <p>示例值：6960663240925956402
      */
     private String jobRequirementId;
 
     /**
-     * 操作人 UserID
+     * 操作人ID，与入参 `user_id_type` 类型一致
      *
-     * <p>示例值：ou-xxx
+     * <p>示例值：7326856229396906012
      */
     private String operatorId;
 
     /**
-     * 办公地点
+     * 候选人办公地点
+     * ID，将用于候选人内推奖规则判断，数据源可通过接口[获取地址列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/list);获取
      *
-     * <p>示例值：C20
+     * <p>示例值：CT_2
      */
     private String onboardCityCode;
 
     /**
-     * 入职部门
+     * 候选人入职部门 ID
+     * ，将用于候选人内推奖规则判断，可通过接口[搜索部门](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/search)获取，与入参
+     * `department_id_type ` 类型一致;
      *
      * <p>示例值：6966123381141866028
      */
     private String department;
 
     /**
-     * 直属上级
+     * 候选人直属上级 UserID ，将用于候选人内推奖规则判断，与入参 `user_id_type` 类型一致
      *
-     * <p>示例值：ou-xxx
+     * <p>示例值：7326856229396906012
      */
     private String leader;
 
     /**
-     * 序列
+     * 候选人序列 ID ，将用于候选人内推奖规则判断，与入参 `job_family_id_type ` 类型一致
      *
-     * <p>示例值：6501
+     * <p>示例值：7006234385490345986
      */
     private String sequence;
 
     /**
-     * 职级
+     * 候选人职级 ID ，将用于候选人内推奖规则判断，与入参 `job_level_id_type ` 类型一致
      *
-     * <p>示例值：6301
+     * <p>示例值：6937934036379650311
      */
     private String level;
 
     /**
-     * 入职员工类型
+     * 候选人入职人员类型 ID，将用于候选人内推奖规则判断，与入参 `employee_type_id_type ` 类型一致
      *
-     * <p>示例值：1
+     * <p>示例值：cSbrHjS5Ogiwq0Zu-cKz1g==
      */
     private String employeeType;
 
     /**
-     * 实际入职时间
+     * 实际入职时间，毫秒时间戳（int64类型），不能晚于当前时间，不传则默认为当前时间
      *
      * <p>示例值：1616428800000
      *
      * @param actualOnboardTime
      * @return
      */
-    public Builder actualOnboardTime(Integer actualOnboardTime) {
+    public Builder actualOnboardTime(Long actualOnboardTime) {
       this.actualOnboardTime = actualOnboardTime;
       return this;
     }
 
     /**
-     * 预期转正时间
+     * 预期转正时间，毫秒时间戳（int64类型），不传则默认为0
      *
      * <p>示例值：1616428800000
      *
      * @param expectedConversionTime
      * @return
      */
-    public Builder expectedConversionTime(Integer expectedConversionTime) {
+    public Builder expectedConversionTime(Long expectedConversionTime) {
       this.expectedConversionTime = expectedConversionTime;
       return this;
     }
 
     /**
-     * 招聘需求 ID
+     * 招聘需求 ID，可通过接口
+     * [获取招聘需求列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/job_requirement/list)
+     * 获取。是否必须传入取决于管理员在系统后台「招聘需求关联设置」的配置。入职完成后招聘需求的「已入职」人数会加1
      *
      * <p>示例值：6960663240925956402
      *
@@ -353,9 +370,9 @@ public class TransferOnboardApplicationReqBody {
     }
 
     /**
-     * 操作人 UserID
+     * 操作人ID，与入参 `user_id_type` 类型一致
      *
-     * <p>示例值：ou-xxx
+     * <p>示例值：7326856229396906012
      *
      * @param operatorId
      * @return
@@ -366,9 +383,10 @@ public class TransferOnboardApplicationReqBody {
     }
 
     /**
-     * 办公地点
+     * 候选人办公地点
+     * ID，将用于候选人内推奖规则判断，数据源可通过接口[获取地址列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/location/list);获取
      *
-     * <p>示例值：C20
+     * <p>示例值：CT_2
      *
      * @param onboardCityCode
      * @return
@@ -379,7 +397,9 @@ public class TransferOnboardApplicationReqBody {
     }
 
     /**
-     * 入职部门
+     * 候选人入职部门 ID
+     * ，将用于候选人内推奖规则判断，可通过接口[搜索部门](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/contact-v3/department/search)获取，与入参
+     * `department_id_type ` 类型一致;
      *
      * <p>示例值：6966123381141866028
      *
@@ -392,9 +412,9 @@ public class TransferOnboardApplicationReqBody {
     }
 
     /**
-     * 直属上级
+     * 候选人直属上级 UserID ，将用于候选人内推奖规则判断，与入参 `user_id_type` 类型一致
      *
-     * <p>示例值：ou-xxx
+     * <p>示例值：7326856229396906012
      *
      * @param leader
      * @return
@@ -405,9 +425,9 @@ public class TransferOnboardApplicationReqBody {
     }
 
     /**
-     * 序列
+     * 候选人序列 ID ，将用于候选人内推奖规则判断，与入参 `job_family_id_type ` 类型一致
      *
-     * <p>示例值：6501
+     * <p>示例值：7006234385490345986
      *
      * @param sequence
      * @return
@@ -418,9 +438,9 @@ public class TransferOnboardApplicationReqBody {
     }
 
     /**
-     * 职级
+     * 候选人职级 ID ，将用于候选人内推奖规则判断，与入参 `job_level_id_type ` 类型一致
      *
-     * <p>示例值：6301
+     * <p>示例值：6937934036379650311
      *
      * @param level
      * @return
@@ -431,9 +451,9 @@ public class TransferOnboardApplicationReqBody {
     }
 
     /**
-     * 入职员工类型
+     * 候选人入职人员类型 ID，将用于候选人内推奖规则判断，与入参 `employee_type_id_type ` 类型一致
      *
-     * <p>示例值：1
+     * <p>示例值：cSbrHjS5Ogiwq0Zu-cKz1g==
      *
      * @param employeeType
      * @return

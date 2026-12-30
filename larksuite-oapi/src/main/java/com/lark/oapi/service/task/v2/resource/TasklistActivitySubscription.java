@@ -62,7 +62,7 @@ public class TasklistActivitySubscription {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -111,7 +111,7 @@ public class TasklistActivitySubscription {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -162,7 +162,7 @@ public class TasklistActivitySubscription {
             reqOptions,
             "DELETE",
             "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions/:activity_subscription_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -211,7 +211,7 @@ public class TasklistActivitySubscription {
             reqOptions,
             "DELETE",
             "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions/:activity_subscription_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -262,7 +262,7 @@ public class TasklistActivitySubscription {
             reqOptions,
             "GET",
             "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions/:activity_subscription_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -311,7 +311,7 @@ public class TasklistActivitySubscription {
             reqOptions,
             "GET",
             "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions/:activity_subscription_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -362,7 +362,7 @@ public class TasklistActivitySubscription {
             reqOptions,
             "GET",
             "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -411,7 +411,7 @@ public class TasklistActivitySubscription {
             reqOptions,
             "GET",
             "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -465,7 +465,7 @@ public class TasklistActivitySubscription {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions/:activity_subscription_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -517,7 +517,7 @@ public class TasklistActivitySubscription {
             reqOptions,
             "PATCH",
             "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions/:activity_subscription_guid",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

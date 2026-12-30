@@ -25,6 +25,10 @@ public enum RequestDocDocTypeEnum {
   FOLDER("folder"), // 飞书文件夹
   SYNCEDBLOCK("synced_block"), // 文档同步块
   SLIDES("slides"), // 文档幻灯片
+  APPS("apps"), // 妙搭创意模式应用
+  MIAODAAPPS("miaoda_apps"), // 妙搭应用开发模式应用
+  HTML("html"), // HTML 网页
+  WHITEBOARD("whiteboard"), // 画板
   ;
   private String value;
 

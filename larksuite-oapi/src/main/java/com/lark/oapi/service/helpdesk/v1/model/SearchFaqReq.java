@@ -19,6 +19,15 @@ import com.lark.oapi.service.helpdesk.v1.enums.*;
 
 public class SearchFaqReq {
   /**
+   * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+   *
+   * <p>示例值：123456789
+   */
+  @Query
+  @SerializedName("helpdesk_id")
+  private String helpdeskId;
+
+  /**
    * 搜索query;，query内容如果不是英文，包含中文空格等有两种编码策略：1. url编码 2. base64编码，同时加上base64=true参数
    *
    * <p>示例值：wifi
@@ -53,6 +62,14 @@ public class SearchFaqReq {
   @Query
   @SerializedName("page_size")
   private Integer pageSize;
+
+  public String getHelpdeskId() {
+    return this.helpdeskId;
+  }
+
+  public void setHelpdeskId(String helpdeskId) {
+    this.helpdeskId = helpdeskId;
+  }
 
   public String getQuery() {
     return this.query;
@@ -91,6 +108,12 @@ public class SearchFaqReq {
 
   public SearchFaqReq(Builder builder) {
     /**
+     * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+     *
+     * <p>示例值：123456789
+     */
+    this.helpdeskId = builder.helpdeskId;
+    /**
      * 搜索query;，query内容如果不是英文，包含中文空格等有两种编码策略：1. url编码 2. base64编码，同时加上base64=true参数
      *
      * <p>示例值：wifi
@@ -117,12 +140,26 @@ public class SearchFaqReq {
   }
 
   public static class Builder {
+    private String helpdeskId; // 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
     private String
         query; // 搜索query;，query内容如果不是英文，包含中文空格等有两种编码策略：1. url编码 2. base64编码，同时加上base64=true参数
     private String base64; // 是否转换为base64,输入true表示是，不填写表示否
     private String
         pageToken; // 分页标记，第一次请求不填，表示从头开始遍历；分页查询结果还有更多项时会同时返回新的 page_token，下次遍历可采用该page_token 获取查询结果
     private Integer pageSize; // 分页大小
+
+    /**
+     * 服务台 ID。AAT 调用时指定服务台，原服务台 Token 调用可不传。
+     *
+     * <p>示例值：123456789
+     *
+     * @param helpdeskId
+     * @return
+     */
+    public Builder helpdeskId(String helpdeskId) {
+      this.helpdeskId = helpdeskId;
+      return this;
+    }
 
     /**
      * 搜索query;，query内容如果不是英文，包含中文空格等有两种编码策略：1. url编码 2. base64编码，同时加上base64=true参数

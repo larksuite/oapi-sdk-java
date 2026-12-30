@@ -121,6 +121,14 @@ public class Indicator {
   @SerializedName("unit")
   private IndicatorUnit unit;
 
+  /**
+   * 指标是否来自草稿态
+   *
+   * <p>示例值：
+   */
+  @SerializedName("is_draft")
+  private Boolean isDraft;
+
   public String getId() {
     return this.id;
   }
@@ -225,6 +233,14 @@ public class Indicator {
     this.unit = unit;
   }
 
+  public Boolean getIsDraft() {
+    return this.isDraft;
+  }
+
+  public void setIsDraft(Boolean isDraft) {
+    this.isDraft = isDraft;
+  }
+
   // builder 开始
   public Indicator() {}
 
@@ -307,6 +323,12 @@ public class Indicator {
      * <p>示例值：
      */
     this.unit = builder.unit;
+    /**
+     * 指标是否来自草稿态
+     *
+     * <p>示例值：
+     */
+    this.isDraft = builder.isDraft;
   }
 
   public static class Builder {
@@ -400,6 +422,13 @@ public class Indicator {
      * <p>示例值：
      */
     private IndicatorUnit unit;
+
+    /**
+     * 指标是否来自草稿态
+     *
+     * <p>示例值：
+     */
+    private Boolean isDraft;
 
     /**
      * 指标的 ID
@@ -627,6 +656,19 @@ public class Indicator {
      */
     public Builder unit(IndicatorUnit unit) {
       this.unit = unit;
+      return this;
+    }
+
+    /**
+     * 指标是否来自草稿态
+     *
+     * <p>示例值：
+     *
+     * @param isDraft
+     * @return
+     */
+    public Builder isDraft(Boolean isDraft) {
+      this.isDraft = isDraft;
       return this;
     }
 

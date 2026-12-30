@@ -18,6 +18,7 @@ public enum VisibilityEntityVisibilityEntityTypeEnum {
   UNSPECIFIED(0), // 默认值，非合法定义
   USER(1), // 用户
   DEPARTMENT(2), // 部门
+  CHAT(4), // 群组
   ;
   private Integer value;
 

@@ -82,6 +82,15 @@ public class QuerySignatureFileReq {
   @SerializedName("select_sign_url")
   private Boolean selectSignUrl;
 
+  /**
+   * 是否返回文件使用的字段信息
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("select_using_fields")
+  private Boolean selectUsingFields;
+
   public String getSignatureFileId() {
     return this.signatureFileId;
   }
@@ -136,6 +145,14 @@ public class QuerySignatureFileReq {
 
   public void setSelectSignUrl(Boolean selectSignUrl) {
     this.selectSignUrl = selectSignUrl;
+  }
+
+  public Boolean getSelectUsingFields() {
+    return this.selectUsingFields;
+  }
+
+  public void setSelectUsingFields(Boolean selectUsingFields) {
+    this.selectUsingFields = selectUsingFields;
   }
 
   @Body private QuerySignatureFileReqBody body;
@@ -194,6 +211,12 @@ public class QuerySignatureFileReq {
      * <p>示例值：
      */
     this.selectSignUrl = builder.selectSignUrl;
+    /**
+     * 是否返回文件使用的字段信息
+     *
+     * <p>示例值：
+     */
+    this.selectUsingFields = builder.selectUsingFields;
     this.body = builder.body;
   }
 
@@ -208,6 +231,7 @@ public class QuerySignatureFileReq {
     private String updateTimeEnd; // 更新时间晚于等于某个时间点，按照东八区时区
     private String userIdType; // 用户 ID 类型
     private Boolean selectSignUrl; // 获取文件签署链接
+    private Boolean selectUsingFields; // 是否返回文件使用的字段信息
 
     /**
      * 电子签文件ID，查询结果会返回满足所有筛选条件 signature_file_id 、states、template_ids的文件
@@ -313,6 +337,19 @@ public class QuerySignatureFileReq {
      */
     public Builder selectSignUrl(Boolean selectSignUrl) {
       this.selectSignUrl = selectSignUrl;
+      return this;
+    }
+
+    /**
+     * 是否返回文件使用的字段信息
+     *
+     * <p>示例值：
+     *
+     * @param selectUsingFields
+     * @return
+     */
+    public Builder selectUsingFields(Boolean selectUsingFields) {
+      this.selectUsingFields = selectUsingFields;
       return this;
     }
 

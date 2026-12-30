@@ -59,7 +59,7 @@ public class Verification {
             reqOptions,
             "GET",
             "/open-apis/verification/v1/verification",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             null);
 
     // 反序列化
@@ -103,7 +103,7 @@ public class Verification {
             reqOptions,
             "GET",
             "/open-apis/verification/v1/verification",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             null);
 
     // 反序列化

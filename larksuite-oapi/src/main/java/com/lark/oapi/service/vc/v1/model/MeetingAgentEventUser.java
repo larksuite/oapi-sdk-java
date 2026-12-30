@@ -20,10 +20,10 @@ public class MeetingAgentEventUser {
   /**
    * 用户 ID
    *
-   * <p>示例值：ou_3ec3f6a28a0d08c45d895276e8e5e19b
+   * <p>示例值：
    */
   @SerializedName("id")
-  private String id;
+  private UserId id;
 
   /**
    * 用户类型
@@ -49,11 +49,11 @@ public class MeetingAgentEventUser {
   @SerializedName("user_name")
   private String userName;
 
-  public String getId() {
+  public UserId getId() {
     return this.id;
   }
 
-  public void setId(String id) {
+  public void setId(UserId id) {
     this.id = id;
   }
 
@@ -88,7 +88,7 @@ public class MeetingAgentEventUser {
     /**
      * 用户 ID
      *
-     * <p>示例值：ou_3ec3f6a28a0d08c45d895276e8e5e19b
+     * <p>示例值：
      */
     this.id = builder.id;
     /**
@@ -115,9 +115,9 @@ public class MeetingAgentEventUser {
     /**
      * 用户 ID
      *
-     * <p>示例值：ou_3ec3f6a28a0d08c45d895276e8e5e19b
+     * <p>示例值：
      */
-    private String id;
+    private UserId id;
 
     /**
      * 用户类型
@@ -143,12 +143,12 @@ public class MeetingAgentEventUser {
     /**
      * 用户 ID
      *
-     * <p>示例值：ou_3ec3f6a28a0d08c45d895276e8e5e19b
+     * <p>示例值：
      *
      * @param id
      * @return
      */
-    public Builder id(String id) {
+    public Builder id(UserId id) {
       this.id = id;
       return this;
     }

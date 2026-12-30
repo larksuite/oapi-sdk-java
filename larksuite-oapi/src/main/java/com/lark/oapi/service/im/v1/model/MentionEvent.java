@@ -59,6 +59,14 @@ public class MentionEvent {
   @SerializedName("tenant_key")
   private String tenantKey;
 
+  /**
+   * 被at者是否为agent employee
+   *
+   * <p>示例值：
+   */
+  @SerializedName("is_agent")
+  private Boolean isAgent;
+
   public String getKey() {
     return this.key;
   }
@@ -99,6 +107,14 @@ public class MentionEvent {
     this.tenantKey = tenantKey;
   }
 
+  public Boolean getIsAgent() {
+    return this.isAgent;
+  }
+
+  public void setIsAgent(Boolean isAgent) {
+    this.isAgent = isAgent;
+  }
+
   // builder 开始
   public MentionEvent() {}
 
@@ -135,6 +151,12 @@ public class MentionEvent {
      * <p>示例值：736588c9260f175e
      */
     this.tenantKey = builder.tenantKey;
+    /**
+     * 被at者是否为agent employee
+     *
+     * <p>示例值：
+     */
+    this.isAgent = builder.isAgent;
   }
 
   public static class Builder {
@@ -174,6 +196,13 @@ public class MentionEvent {
      * <p>示例值：736588c9260f175e
      */
     private String tenantKey;
+
+    /**
+     * 被at者是否为agent employee
+     *
+     * <p>示例值：
+     */
+    private Boolean isAgent;
 
     /**
      * 被提及用户序号。例如，第 3 个被 @ 到的成员，取值为 `@_user_3`
@@ -239,6 +268,19 @@ public class MentionEvent {
      */
     public Builder tenantKey(String tenantKey) {
       this.tenantKey = tenantKey;
+      return this;
+    }
+
+    /**
+     * 被at者是否为agent employee
+     *
+     * <p>示例值：
+     *
+     * @param isAgent
+     * @return
+     */
+    public Builder isAgent(Boolean isAgent) {
+      this.isAgent = isAgent;
       return this;
     }
 

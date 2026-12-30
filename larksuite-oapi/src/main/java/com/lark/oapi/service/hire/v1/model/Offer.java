@@ -105,6 +105,14 @@ public class Offer {
   @SerializedName("offer_send_record_list")
   private OfferSendRecord[] offerSendRecordList;
 
+  /**
+   * Offer 使用状态。仅在有权查看且服务返回时提供，缺失不能视为未使用。与录用流程的 offer_status 分开判断。
+   *
+   * <p>示例值：0
+   */
+  @SerializedName("offer_usage_status")
+  private Integer offerUsageStatus;
+
   public String getId() {
     return this.id;
   }
@@ -193,6 +201,14 @@ public class Offer {
     this.offerSendRecordList = offerSendRecordList;
   }
 
+  public Integer getOfferUsageStatus() {
+    return this.offerUsageStatus;
+  }
+
+  public void setOfferUsageStatus(Integer offerUsageStatus) {
+    this.offerUsageStatus = offerUsageStatus;
+  }
+
   // builder 开始
   public Offer() {}
 
@@ -264,6 +280,12 @@ public class Offer {
      * <p>示例值：
      */
     this.offerSendRecordList = builder.offerSendRecordList;
+    /**
+     * Offer 使用状态。仅在有权查看且服务返回时提供，缺失不能视为未使用。与录用流程的 offer_status 分开判断。
+     *
+     * <p>示例值：0
+     */
+    this.offerUsageStatus = builder.offerUsageStatus;
   }
 
   public static class Builder {
@@ -344,6 +366,13 @@ public class Offer {
      * <p>示例值：
      */
     private OfferSendRecord[] offerSendRecordList;
+
+    /**
+     * Offer 使用状态。仅在有权查看且服务返回时提供，缺失不能视为未使用。与录用流程的 offer_status 分开判断。
+     *
+     * <p>示例值：0
+     */
+    private Integer offerUsageStatus;
 
     /**
      * Offer ID
@@ -486,6 +515,19 @@ public class Offer {
      */
     public Builder offerSendRecordList(OfferSendRecord[] offerSendRecordList) {
       this.offerSendRecordList = offerSendRecordList;
+      return this;
+    }
+
+    /**
+     * Offer 使用状态。仅在有权查看且服务返回时提供，缺失不能视为未使用。与录用流程的 offer_status 分开判断。
+     *
+     * <p>示例值：0
+     *
+     * @param offerUsageStatus
+     * @return
+     */
+    public Builder offerUsageStatus(Integer offerUsageStatus) {
+      this.offerUsageStatus = offerUsageStatus;
       return this;
     }
 

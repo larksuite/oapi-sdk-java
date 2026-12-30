@@ -346,7 +346,8 @@ public class AgentSkill {
    * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/helpdeskv1/ListAgentSkillSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/helpdeskv1/ListAgentSkillSample.java</a>
    * ;
    */
-  public ListAgentSkillResp list(RequestOptions reqOptions) throws Exception {
+  public ListAgentSkillResp list(ListAgentSkillReq req, RequestOptions reqOptions)
+      throws Exception {
     // 请求参数选项
     if (reqOptions == null) {
       reqOptions = new RequestOptions();
@@ -361,7 +362,7 @@ public class AgentSkill {
             "GET",
             "/open-apis/helpdesk/v1/agent_skills",
             Sets.newHashSet(AccessTokenType.Tenant),
-            null);
+            req);
 
     // 反序列化
     ListAgentSkillResp resp =
@@ -369,16 +370,18 @@ public class AgentSkill {
     if (resp == null) {
       log.error(
           String.format(
-              "%s,callError,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
               "/open-apis/helpdesk/v1/agent_skills",
+              Jsons.DEFAULT.toJson(req),
               Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
               httpResponse.getStatusCode(),
               new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
-
       throw new IllegalArgumentException("The result returned by the server is illegal");
     }
 
     resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
     return resp;
   }
 
@@ -393,7 +396,7 @@ public class AgentSkill {
    * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/helpdeskv1/ListAgentSkillSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/helpdeskv1/ListAgentSkillSample.java</a>
    * ;
    */
-  public ListAgentSkillResp list() throws Exception {
+  public ListAgentSkillResp list(ListAgentSkillReq req) throws Exception {
     // 请求参数选项
     RequestOptions reqOptions = new RequestOptions();
     reqOptions.setNeedHelpDeskAuth(true);
@@ -406,7 +409,7 @@ public class AgentSkill {
             "GET",
             "/open-apis/helpdesk/v1/agent_skills",
             Sets.newHashSet(AccessTokenType.Tenant),
-            null);
+            req);
 
     // 反序列化
     ListAgentSkillResp resp =
@@ -414,16 +417,18 @@ public class AgentSkill {
     if (resp == null) {
       log.error(
           String.format(
-              "%s,callError,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
               "/open-apis/helpdesk/v1/agent_skills",
+              Jsons.DEFAULT.toJson(req),
               Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
               httpResponse.getStatusCode(),
               new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
-
       throw new IllegalArgumentException("The result returned by the server is illegal");
     }
 
     resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
     return resp;
   }
 

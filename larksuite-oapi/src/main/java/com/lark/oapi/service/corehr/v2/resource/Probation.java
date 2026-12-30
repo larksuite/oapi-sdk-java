@@ -248,7 +248,7 @@ public class Probation {
             reqOptions,
             "POST",
             "/open-apis/corehr/v2/probation/search",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
             req);
 
     // 反序列化
@@ -294,7 +294,7 @@ public class Probation {
             reqOptions,
             "POST",
             "/open-apis/corehr/v2/probation/search",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
             req);
 
     // 反序列化

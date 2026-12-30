@@ -62,7 +62,7 @@ public class CreateEmployeeOptions {
   private Integer dataSource;
 
   /**
-   * 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。当在混合license模式下，此字段为必填。;
+   * 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。;
    * <br>
    * 需要申请以下权限才能写入：;<br>
    * <md-perm name="directory:employee.base.subscription_ids:write" desc="写入员工席位信息"
@@ -176,7 +176,7 @@ public class CreateEmployeeOptions {
      */
     this.dataSource = builder.dataSource;
     /**
-     * 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。当在混合license模式下，此字段为必填。;
+     * 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。;
      * <br>
      * 需要申请以下权限才能写入：;<br>
      * <md-perm name="directory:employee.base.subscription_ids:write" desc="写入员工席位信息"
@@ -234,7 +234,7 @@ public class CreateEmployeeOptions {
     private Integer dataSource;
 
     /**
-     * 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。当在混合license模式下，此字段为必填。;
+     * 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。;
      * <br>
      * 需要申请以下权限才能写入：;<br>
      * <md-perm name="directory:employee.base.subscription_ids:write" desc="写入员工席位信息"
@@ -321,7 +321,7 @@ public class CreateEmployeeOptions {
     }
 
     /**
-     * 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。当在混合license模式下，此字段为必填。;
+     * 分配给员工的席位ID列表。可通过下方接口获取到该租户的可用席位ID，参见[获取席位信息](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/tenant-v2/tenant-product_assign_info/query)。;
      * <br>
      * 需要申请以下权限才能写入：;<br>
      * <md-perm name="directory:employee.base.subscription_ids:write" desc="写入员工席位信息"

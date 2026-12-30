@@ -15,12 +15,13 @@ package com.lark.oapi.service.search.v2.enums;
 
 /**
  * 标注类型，用于指定当前标注的具体形态。;;可选值：;- `1`（QaImage）：内联图片，直接嵌入图片内容的标注;- `2`（QaRef）：引用链接，关联外部资源的标注;-
- * `3`（QaBoard）：内联画板，包含可视化图表的标注
+ * `3`（QaBoard）：内联画板，包含可视化图表的标注;- `4`（QaChat）：会话范围，使用群聊标识限定问答上下文
  */
 public enum AnnotationAnnotationTypeEnum {
   QAIMAGE(1), // 内联图片
   QAREF(2), // 引用链接
   QABOARD(3), // 内联画板
+  QACHAT(4), // 会话信息
   ;
   private Integer value;
 

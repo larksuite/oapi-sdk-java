@@ -238,9 +238,21 @@ public class UpdateJobRequirementReqBody {
   @SerializedName("position_id")
   private String positionId;
 
-  /** 示例值： */
+  /**
+   * 招聘需求修改确认控制
+   *
+   * <p>示例值：
+   */
   @SerializedName("update_option")
   private JobRequirementUpdateOption updateOption;
+
+  /**
+   * 人员子类型 ID，CoreHR WKID；未传不主动修改，空串请求清空
+   *
+   * <p>示例值：7703482335863064108
+   */
+  @SerializedName("employee_subtype_id")
+  private String employeeSubtypeId;
 
   public String getName() {
     return this.name;
@@ -466,6 +478,14 @@ public class UpdateJobRequirementReqBody {
     this.updateOption = updateOption;
   }
 
+  public String getEmployeeSubtypeId() {
+    return this.employeeSubtypeId;
+  }
+
+  public void setEmployeeSubtypeId(String employeeSubtypeId) {
+    this.employeeSubtypeId = employeeSubtypeId;
+  }
+
   // builder 开始
   public UpdateJobRequirementReqBody() {}
 
@@ -638,8 +658,18 @@ public class UpdateJobRequirementReqBody {
      * <p>示例值：7094136522860922111
      */
     this.positionId = builder.positionId;
-    /** 示例值： */
+    /**
+     * 招聘需求修改确认控制
+     *
+     * <p>示例值：
+     */
     this.updateOption = builder.updateOption;
+    /**
+     * 人员子类型 ID，CoreHR WKID；未传不主动修改，空串请求清空
+     *
+     * <p>示例值：7703482335863064108
+     */
+    this.employeeSubtypeId = builder.employeeSubtypeId;
   }
 
   public static class Builder {
@@ -838,8 +868,19 @@ public class UpdateJobRequirementReqBody {
      */
     private String positionId;
 
-    /** 示例值： */
+    /**
+     * 招聘需求修改确认控制
+     *
+     * <p>示例值：
+     */
     private JobRequirementUpdateOption updateOption;
+
+    /**
+     * 人员子类型 ID，CoreHR WKID；未传不主动修改，空串请求清空
+     *
+     * <p>示例值：7703482335863064108
+     */
+    private String employeeSubtypeId;
 
     /**
      * 需求名称
@@ -1199,13 +1240,28 @@ public class UpdateJobRequirementReqBody {
     }
 
     /**
-     * 示例值：
+     * 招聘需求修改确认控制
+     *
+     * <p>示例值：
      *
      * @param updateOption
      * @return
      */
     public Builder updateOption(JobRequirementUpdateOption updateOption) {
       this.updateOption = updateOption;
+      return this;
+    }
+
+    /**
+     * 人员子类型 ID，CoreHR WKID；未传不主动修改，空串请求清空
+     *
+     * <p>示例值：7703482335863064108
+     *
+     * @param employeeSubtypeId
+     * @return
+     */
+    public Builder employeeSubtypeId(String employeeSubtypeId) {
+      this.employeeSubtypeId = employeeSubtypeId;
       return this;
     }
 

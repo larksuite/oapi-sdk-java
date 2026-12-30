@@ -13,11 +13,16 @@
 
 package com.lark.oapi.service.admin.v1.enums;
 
-/** */
+/** 本条用量记录消耗的额度类型。 */
 public enum AiUsageLogAiUsageFeatureKeyEnum {
   GENERALAIQUOTA(1), // 通用额度
   AINOTESQUOTA(2), // 会议会议纪要额度
   FEISHUAILYQUOTA(3), // Aily额度
+  GENERALAIPLANQUOTA(4), // 月度额度
+  DOUBAOTEAMSUBSCRIPTIONQUOTA(5), // 豆包团队版订阅付费额度
+  DOUBAOTEAMGIFTQUOTA(6), // 豆包团队版赠送额度
+  DOUBAOTEAMUPGRADEQUOTA(7), // 豆包团队版专属扩容包额度
+  DOUBAOAITRIALQUOTA(8), // 豆包通用额度
   ;
   private Integer value;
 

@@ -89,6 +89,15 @@ public class ListTalentReq {
   @SerializedName("query_option")
   private String queryOption;
 
+  /**
+   * 人才库 ID，用于筛选人才列表
+   *
+   * <p>示例值：6891560630172518670
+   */
+  @Query
+  @SerializedName("talent_pool_id")
+  private String talentPoolId;
+
   public String getKeyword() {
     return this.keyword;
   }
@@ -153,6 +162,14 @@ public class ListTalentReq {
     this.queryOption = queryOption;
   }
 
+  public String getTalentPoolId() {
+    return this.talentPoolId;
+  }
+
+  public void setTalentPoolId(String talentPoolId) {
+    this.talentPoolId = talentPoolId;
+  }
+
   // builder 开始
   public ListTalentReq() {}
 
@@ -205,6 +222,12 @@ public class ListTalentReq {
      * <p>示例值：ignore_empty_error
      */
     this.queryOption = builder.queryOption;
+    /**
+     * 人才库 ID，用于筛选人才列表
+     *
+     * <p>示例值：6891560630172518670
+     */
+    this.talentPoolId = builder.talentPoolId;
   }
 
   public static class Builder {
@@ -218,6 +241,7 @@ public class ListTalentReq {
     // 获取查询结果
     private String userIdType; // 用户 ID 类型
     private String queryOption; // 请求控制参数
+    private String talentPoolId; // 人才库 ID，用于筛选人才列表
 
     /**
      * 搜索关键词，支持布尔语言（使用 and、or、not 连接关键词）
@@ -320,6 +344,19 @@ public class ListTalentReq {
      */
     public Builder queryOption(String queryOption) {
       this.queryOption = queryOption;
+      return this;
+    }
+
+    /**
+     * 人才库 ID，用于筛选人才列表
+     *
+     * <p>示例值：6891560630172518670
+     *
+     * @param talentPoolId
+     * @return
+     */
+    public Builder talentPoolId(String talentPoolId) {
+      this.talentPoolId = talentPoolId;
       return this;
     }
 

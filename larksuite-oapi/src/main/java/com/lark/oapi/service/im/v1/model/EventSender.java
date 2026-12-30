@@ -43,6 +43,14 @@ public class EventSender {
   @SerializedName("tenant_key")
   private String tenantKey;
 
+  /**
+   * 发送者是否为agent employee
+   *
+   * <p>示例值：
+   */
+  @SerializedName("is_agent")
+  private Boolean isAgent;
+
   public UserId getSenderId() {
     return this.senderId;
   }
@@ -65,6 +73,14 @@ public class EventSender {
 
   public void setTenantKey(String tenantKey) {
     this.tenantKey = tenantKey;
+  }
+
+  public Boolean getIsAgent() {
+    return this.isAgent;
+  }
+
+  public void setIsAgent(Boolean isAgent) {
+    this.isAgent = isAgent;
   }
 
   // builder 开始
@@ -91,6 +107,12 @@ public class EventSender {
      * <p>示例值：736588c9260f175e
      */
     this.tenantKey = builder.tenantKey;
+    /**
+     * 发送者是否为agent employee
+     *
+     * <p>示例值：
+     */
+    this.isAgent = builder.isAgent;
   }
 
   public static class Builder {
@@ -116,6 +138,13 @@ public class EventSender {
      * <p>示例值：736588c9260f175e
      */
     private String tenantKey;
+
+    /**
+     * 发送者是否为agent employee
+     *
+     * <p>示例值：
+     */
+    private Boolean isAgent;
 
     /**
      * 用户
@@ -155,6 +184,19 @@ public class EventSender {
      */
     public Builder tenantKey(String tenantKey) {
       this.tenantKey = tenantKey;
+      return this;
+    }
+
+    /**
+     * 发送者是否为agent employee
+     *
+     * <p>示例值：
+     *
+     * @param isAgent
+     * @return
+     */
+    public Builder isAgent(Boolean isAgent) {
+      this.isAgent = isAgent;
       return this;
     }
 

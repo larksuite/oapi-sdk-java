@@ -17,20 +17,28 @@ import com.google.gson.annotations.SerializedName;
 import com.lark.oapi.service.corehr.v2.enums.*;
 
 public class EmergencyContactForUpdate {
-  /** 示例值： */
+  /**
+   * 紧急联系人姓名
+   *
+   * <p>示例值：王冰
+   */
   @SerializedName("legal_name")
   private String legalName;
 
   /**
-   * 紧急联系人与本人亲属关系，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * object_api_name：emergency_contact;- custom_api_name：relationship
+   * 紧急联系人与本人亲属关系，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "emergency_contact" -
+   * custom_api_name = "relationship"
    *
-   * <p>示例值：parent
+   * <p>示例值：x
    */
   @SerializedName("relationship")
   private String relationship;
 
-  /** 示例值： */
+  /**
+   * 电话
+   *
+   * <p>示例值：
+   */
   @SerializedName("phones")
   private PhoneForUpdate[] phones;
 
@@ -51,9 +59,9 @@ public class EmergencyContactForUpdate {
   private EmailForUpdate email;
 
   /**
-   * 主要联系人，若有多个联系人，只能有一个联系人的「is_primary」为true
+   * 主要联系人,若有多个联系人，只能有一个联系人的「is_primary」为true
    *
-   * <p>示例值：
+   * <p>示例值：true
    */
   @SerializedName("is_primary")
   private Boolean isPrimary;
@@ -126,16 +134,24 @@ public class EmergencyContactForUpdate {
   public EmergencyContactForUpdate() {}
 
   public EmergencyContactForUpdate(Builder builder) {
-    /** 示例值： */
+    /**
+     * 紧急联系人姓名
+     *
+     * <p>示例值：王冰
+     */
     this.legalName = builder.legalName;
     /**
-     * 紧急联系人与本人亲属关系，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：emergency_contact;- custom_api_name：relationship
+     * 紧急联系人与本人亲属关系，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "emergency_contact" -
+     * custom_api_name = "relationship"
      *
-     * <p>示例值：parent
+     * <p>示例值：x
      */
     this.relationship = builder.relationship;
-    /** 示例值： */
+    /**
+     * 电话
+     *
+     * <p>示例值：
+     */
     this.phones = builder.phones;
     /**
      * 地址
@@ -150,9 +166,9 @@ public class EmergencyContactForUpdate {
      */
     this.email = builder.email;
     /**
-     * 主要联系人，若有多个联系人，只能有一个联系人的「is_primary」为true
+     * 主要联系人,若有多个联系人，只能有一个联系人的「is_primary」为true
      *
-     * <p>示例值：
+     * <p>示例值：true
      */
     this.isPrimary = builder.isPrimary;
     /**
@@ -164,18 +180,26 @@ public class EmergencyContactForUpdate {
   }
 
   public static class Builder {
-    /** 示例值： */
+    /**
+     * 紧急联系人姓名
+     *
+     * <p>示例值：王冰
+     */
     private String legalName;
 
     /**
-     * 紧急联系人与本人亲属关系，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：emergency_contact;- custom_api_name：relationship
+     * 紧急联系人与本人亲属关系，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "emergency_contact" -
+     * custom_api_name = "relationship"
      *
-     * <p>示例值：parent
+     * <p>示例值：x
      */
     private String relationship;
 
-    /** 示例值： */
+    /**
+     * 电话
+     *
+     * <p>示例值：
+     */
     private PhoneForUpdate[] phones;
 
     /**
@@ -193,9 +217,9 @@ public class EmergencyContactForUpdate {
     private EmailForUpdate email;
 
     /**
-     * 主要联系人，若有多个联系人，只能有一个联系人的「is_primary」为true
+     * 主要联系人,若有多个联系人，只能有一个联系人的「is_primary」为true
      *
-     * <p>示例值：
+     * <p>示例值：true
      */
     private Boolean isPrimary;
 
@@ -207,7 +231,9 @@ public class EmergencyContactForUpdate {
     private ObjectFieldData[] customFields;
 
     /**
-     * 示例值：
+     * 紧急联系人姓名
+     *
+     * <p>示例值：王冰
      *
      * @param legalName
      * @return
@@ -218,10 +244,10 @@ public class EmergencyContactForUpdate {
     }
 
     /**
-     * 紧急联系人与本人亲属关系，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：emergency_contact;- custom_api_name：relationship
+     * 紧急联系人与本人亲属关系，枚举值可查询【获取字段详情】接口获取，按如下参数查询即可：- object_api_name = "emergency_contact" -
+     * custom_api_name = "relationship"
      *
-     * <p>示例值：parent
+     * <p>示例值：x
      *
      * @param relationship
      * @return
@@ -232,7 +258,9 @@ public class EmergencyContactForUpdate {
     }
 
     /**
-     * 示例值：
+     * 电话
+     *
+     * <p>示例值：
      *
      * @param phones
      * @return
@@ -269,9 +297,9 @@ public class EmergencyContactForUpdate {
     }
 
     /**
-     * 主要联系人，若有多个联系人，只能有一个联系人的「is_primary」为true
+     * 主要联系人,若有多个联系人，只能有一个联系人的「is_primary」为true
      *
-     * <p>示例值：
+     * <p>示例值：true
      *
      * @param isPrimary
      * @return

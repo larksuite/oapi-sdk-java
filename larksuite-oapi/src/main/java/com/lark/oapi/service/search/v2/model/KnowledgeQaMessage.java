@@ -100,10 +100,12 @@ public class KnowledgeQaMessage {
      *
      * <p>示例值：1
      *
-     * @param role {@link com.lark.oapi.service.search.v2.enums.KnowledgeQaMessageRoleEnum}
+     * @param role {@link
+     *     com.lark.oapi.service.search.v2.enums.KnowledgeQaMessageKnowledgeQaMessageRoleEnum}
      * @return
      */
-    public Builder role(com.lark.oapi.service.search.v2.enums.KnowledgeQaMessageRoleEnum role) {
+    public Builder role(
+        com.lark.oapi.service.search.v2.enums.KnowledgeQaMessageKnowledgeQaMessageRoleEnum role) {
       this.role = role.getValue();
       return this;
     }

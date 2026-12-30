@@ -54,6 +54,15 @@ public class UpdateReactionCommentReactionReqBody {
   @SerializedName("reaction_type")
   private String reactionType;
 
+  /**
+   * 是否发送本次添加 reaction 的通知。仅 action 为 add 时生效；不传或为 true 时沿用现有通知策略，为 false 时不发送主动通知，但仍更新 reaction
+   * 展示和协同状态。重复添加已存在的 reaction 不会补发通知。
+   *
+   * <p>示例值：false
+   */
+  @SerializedName("notify")
+  private Boolean notify;
+
   public String getAction() {
     return this.action;
   }
@@ -76,6 +85,14 @@ public class UpdateReactionCommentReactionReqBody {
 
   public void setReactionType(String reactionType) {
     this.reactionType = reactionType;
+  }
+
+  public Boolean getNotify() {
+    return this.notify;
+  }
+
+  public void setNotify(Boolean notify) {
+    this.notify = notify;
   }
 
   // builder 开始
@@ -113,6 +130,13 @@ public class UpdateReactionCommentReactionReqBody {
      * <p>示例值：ANGRY
      */
     this.reactionType = builder.reactionType;
+    /**
+     * 是否发送本次添加 reaction 的通知。仅 action 为 add 时生效；不传或为 true 时沿用现有通知策略，为 false 时不发送主动通知，但仍更新 reaction
+     * 展示和协同状态。重复添加已存在的 reaction 不会补发通知。
+     *
+     * <p>示例值：false
+     */
+    this.notify = builder.notify;
   }
 
   public static class Builder {
@@ -149,6 +173,14 @@ public class UpdateReactionCommentReactionReqBody {
      * <p>示例值：ANGRY
      */
     private String reactionType;
+
+    /**
+     * 是否发送本次添加 reaction 的通知。仅 action 为 add 时生效；不传或为 true 时沿用现有通知策略，为 false 时不发送主动通知，但仍更新 reaction
+     * 展示和协同状态。重复添加已存在的 reaction 不会补发通知。
+     *
+     * <p>示例值：false
+     */
+    private Boolean notify;
 
     /**
      * 操作类型
@@ -214,6 +246,20 @@ public class UpdateReactionCommentReactionReqBody {
      */
     public Builder reactionType(String reactionType) {
       this.reactionType = reactionType;
+      return this;
+    }
+
+    /**
+     * 是否发送本次添加 reaction 的通知。仅 action 为 add 时生效；不传或为 true 时沿用现有通知策略，为 false 时不发送主动通知，但仍更新 reaction
+     * 展示和协同状态。重复添加已存在的 reaction 不会补发通知。
+     *
+     * <p>示例值：false
+     *
+     * @param notify
+     * @return
+     */
+    public Builder notify(Boolean notify) {
+      this.notify = notify;
       return this;
     }
 

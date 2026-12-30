@@ -36,6 +36,102 @@ public class PreHire {
   }
 
   /**
+   * 加签/减签审批人，在员工入职流程的审批流转环节中，支持对当前审批节点执行添加审批人、移除已有审批人操作。
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=add_or_remove_approver&project=corehr&resource=pre_hire&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=add_or_remove_approver&project=corehr&resource=pre_hire&version=v2</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/corehrv2/AddOrRemoveApproverPreHireSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/corehrv2/AddOrRemoveApproverPreHireSample.java</a>
+   * ;
+   */
+  public AddOrRemoveApproverPreHireResp addOrRemoveApprover(
+      AddOrRemoveApproverPreHireReq req, RequestOptions reqOptions) throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/corehr/v2/pre_hires/:pre_hire_id/add_or_remove_approver",
+            Sets.newHashSet(AccessTokenType.Tenant),
+            req);
+
+    // 反序列化
+    AddOrRemoveApproverPreHireResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, AddOrRemoveApproverPreHireResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/corehr/v2/pre_hires/:pre_hire_id/add_or_remove_approver",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 加签/减签审批人，在员工入职流程的审批流转环节中，支持对当前审批节点执行添加审批人、移除已有审批人操作。
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=add_or_remove_approver&project=corehr&resource=pre_hire&version=v2">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=add_or_remove_approver&project=corehr&resource=pre_hire&version=v2</a>
+   * ;
+   *
+   * <p>使用Demo链接: <a
+   * href="https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/corehrv2/AddOrRemoveApproverPreHireSample.java">https://github.com/larksuite/oapi-sdk-java/tree/v2_main/sample/src/main/java/com/lark/oapi/sample/apiall/corehrv2/AddOrRemoveApproverPreHireSample.java</a>
+   * ;
+   */
+  public AddOrRemoveApproverPreHireResp addOrRemoveApprover(AddOrRemoveApproverPreHireReq req)
+      throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/corehr/v2/pre_hires/:pre_hire_id/add_or_remove_approver",
+            Sets.newHashSet(AccessTokenType.Tenant),
+            req);
+
+    // 反序列化
+    AddOrRemoveApproverPreHireResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, AddOrRemoveApproverPreHireResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/corehr/v2/pre_hires/:pre_hire_id/add_or_remove_approver",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
    * 操作员工完成入职，操作待入职员工完成入职，正式入职建立员工和公司/组织的雇佣关系
    *
    * <p>官网API文档链接:<a
@@ -413,7 +509,7 @@ public class PreHire {
   }
 
   /**
-   * 查询待入职，该接口用于根据待入职人员 ID(支持批量)查询待入职人员信息，信息包含姓名、手机号等个人信息和任职信息。;- 延迟说明：数据库主从延迟 2s
+   * 查询待入职信息，该接口用于根据待入职人员 ID(支持批量)查询待入职人员信息，信息包含姓名、手机号等个人信息和任职信息。;- 延迟说明：数据库主从延迟 2s
    * 以内，即：直接创建待入职后2s内调用此接口可能查询不到数据。;- 性能说明：本接口返回数据量较多，查询时请控制每批次数量（<10）和适当减少查询字段数(<50)
    *
    * <p>该接口会按照应用拥有的「待入职人员」的权限范围返回数据，请提前在「开发者后台 - 权限管理 - 数据权限-飞书人事(企业版)数据权限范围」中申请「待入职人员」权限范围 ;
@@ -463,7 +559,7 @@ public class PreHire {
   }
 
   /**
-   * 查询待入职，该接口用于根据待入职人员 ID(支持批量)查询待入职人员信息，信息包含姓名、手机号等个人信息和任职信息。;- 延迟说明：数据库主从延迟 2s
+   * 查询待入职信息，该接口用于根据待入职人员 ID(支持批量)查询待入职人员信息，信息包含姓名、手机号等个人信息和任职信息。;- 延迟说明：数据库主从延迟 2s
    * 以内，即：直接创建待入职后2s内调用此接口可能查询不到数据。;- 性能说明：本接口返回数据量较多，查询时请控制每批次数量（<10）和适当减少查询字段数(<50)
    *
    * <p>该接口会按照应用拥有的「待入职人员」的权限范围返回数据，请提前在「开发者后台 - 权限管理 - 数据权限-飞书人事(企业版)数据权限范围」中申请「待入职人员」权限范围 ;

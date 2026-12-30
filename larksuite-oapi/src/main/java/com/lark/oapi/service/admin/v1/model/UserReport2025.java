@@ -50,9 +50,9 @@ public class UserReport2025 {
   private String feishuActiveDays;
 
   /**
-   * 用户2025年飞书在线时长最长的那个月（字符串，取值'01'~'12'）
+   * 用户2025年飞书在线时长最长的那个月（字符串，取值'202501'~'202512'）
    *
-   * <p>示例值：12
+   * <p>示例值：202512
    */
   @SerializedName("feishu_duration_busy_month")
   private String feishuDurationBusyMonth;
@@ -162,7 +162,7 @@ public class UserReport2025 {
   private String imEmojiTop2Cnt;
 
   /**
-   * 用户2025年使用最第三多的表情（排除自定义）
+   * 用户2025年使用第三多的表情（排除自定义）
    *
    * <p>示例值：lightthumbsup
    */
@@ -1009,9 +1009,9 @@ public class UserReport2025 {
      */
     this.feishuActiveDays = builder.feishuActiveDays;
     /**
-     * 用户2025年飞书在线时长最长的那个月（字符串，取值'01'~'12'）
+     * 用户2025年飞书在线时长最长的那个月（字符串，取值'202501'~'202512'）
      *
-     * <p>示例值：12
+     * <p>示例值：202512
      */
     this.feishuDurationBusyMonth = builder.feishuDurationBusyMonth;
     /**
@@ -1093,7 +1093,7 @@ public class UserReport2025 {
      */
     this.imEmojiTop2Cnt = builder.imEmojiTop2Cnt;
     /**
-     * 用户2025年使用最第三多的表情（排除自定义）
+     * 用户2025年使用第三多的表情（排除自定义）
      *
      * <p>示例值：lightthumbsup
      */
@@ -1379,9 +1379,9 @@ public class UserReport2025 {
     private String feishuActiveDays;
 
     /**
-     * 用户2025年飞书在线时长最长的那个月（字符串，取值'01'~'12'）
+     * 用户2025年飞书在线时长最长的那个月（字符串，取值'202501'~'202512'）
      *
-     * <p>示例值：12
+     * <p>示例值：202512
      */
     private String feishuDurationBusyMonth;
 
@@ -1477,7 +1477,7 @@ public class UserReport2025 {
     private String imEmojiTop2Cnt;
 
     /**
-     * 用户2025年使用最第三多的表情（排除自定义）
+     * 用户2025年使用第三多的表情（排除自定义）
      *
      * <p>示例值：lightthumbsup
      */
@@ -1826,9 +1826,9 @@ public class UserReport2025 {
     }
 
     /**
-     * 用户2025年飞书在线时长最长的那个月（字符串，取值'01'~'12'）
+     * 用户2025年飞书在线时长最长的那个月（字符串，取值'202501'~'202512'）
      *
-     * <p>示例值：12
+     * <p>示例值：202512
      *
      * @param feishuDurationBusyMonth
      * @return
@@ -2008,7 +2008,7 @@ public class UserReport2025 {
     }
 
     /**
-     * 用户2025年使用最第三多的表情（排除自定义）
+     * 用户2025年使用第三多的表情（排除自定义）
      *
      * <p>示例值：lightthumbsup
      *

@@ -33,6 +33,14 @@ public class CreatePlantumlWhiteboardNodeRespBody {
   @SerializedName("extra")
   private Map<String, String[]> extra;
 
+  /**
+   * 本次更新写入前的画板版本号
+   *
+   * <p>示例值：10
+   */
+  @SerializedName("previous_revision")
+  private String previousRevision;
+
   public String getNodeId() {
     return this.nodeId;
   }
@@ -47,5 +55,13 @@ public class CreatePlantumlWhiteboardNodeRespBody {
 
   public void setExtra(Map<String, String[]> extra) {
     this.extra = extra;
+  }
+
+  public String getPreviousRevision() {
+    return this.previousRevision;
+  }
+
+  public void setPreviousRevision(String previousRevision) {
+    this.previousRevision = previousRevision;
   }
 }

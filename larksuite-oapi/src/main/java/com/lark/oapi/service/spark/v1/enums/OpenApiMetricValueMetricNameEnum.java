@@ -17,6 +17,10 @@ package com.lark.oapi.service.spark.v1.enums;
 public enum OpenApiMetricValueMetricNameEnum {
   CPU_USAGE("cpu_usage"), // CPU 使用率
   MEM_USAGE("mem_usage"), // 内存使用率
+  SERVER_QPS("server_qps"), // 容器服务端 QPS
+  DB_CONNECTION_COUNT("db_connection_count"), // 数据库连接数
+  DB_CPU_USAGE("db_cpu_usage"), // 数据库 CPU 使用率
+  DB_MEM_USAGE("db_mem_usage"), // 数据库内存使用率
   CLIENT_API_REQUEST_QPS("client_api_request_qps"), // API 请求 QPS
   CLIENT_API_REQUEST_COUNT("client_api_request_count"), // API 请求数
   CLIENT_API_REQUEST_LATENCY_P_50("client_api_request_latency_p50"), // API 请求延迟 P50 分位

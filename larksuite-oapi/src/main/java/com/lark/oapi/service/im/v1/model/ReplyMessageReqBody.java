@@ -59,6 +59,14 @@ public class ReplyMessageReqBody {
   @SerializedName("uuid")
   private String uuid;
 
+  /**
+   * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+   *
+   * <p>示例值：delegated
+   */
+  @SerializedName("send_mode")
+  private String sendMode;
+
   public String getContent() {
     return this.content;
   }
@@ -89,6 +97,14 @@ public class ReplyMessageReqBody {
 
   public void setUuid(String uuid) {
     this.uuid = uuid;
+  }
+
+  public String getSendMode() {
+    return this.sendMode;
+  }
+
+  public void setSendMode(String sendMode) {
+    this.sendMode = sendMode;
   }
 
   // builder 开始
@@ -130,6 +146,12 @@ public class ReplyMessageReqBody {
      * <p>示例值：选填，每次调用前请更换，如a0d69e20-1dd1-458b-k525-dfeca4015204
      */
     this.uuid = builder.uuid;
+    /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     */
+    this.sendMode = builder.sendMode;
   }
 
   public static class Builder {
@@ -171,6 +193,13 @@ public class ReplyMessageReqBody {
      * <p>示例值：选填，每次调用前请更换，如a0d69e20-1dd1-458b-k525-dfeca4015204
      */
     private String uuid;
+
+    /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     */
+    private String sendMode;
 
     /**
      * 消息内容，JSON 结构序列化后的字符串。该参数的取值与 `msg_type` 对应，例如 `msg_type` 取值为
@@ -232,6 +261,19 @@ public class ReplyMessageReqBody {
      */
     public Builder uuid(String uuid) {
       this.uuid = uuid;
+      return this;
+    }
+
+    /**
+     * UAT 消息发送模式，delegated 表示代发，proactive 表示主动发送
+     *
+     * <p>示例值：delegated
+     *
+     * @param sendMode
+     * @return
+     */
+    public Builder sendMode(String sendMode) {
+      this.sendMode = sendMode;
       return this;
     }
 

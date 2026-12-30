@@ -53,7 +53,7 @@ public class JobConfig {
 
   /**
    * 面试评价表
-   * ID，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;-
+   * biz_id，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;-
    * `update_option_list`包含`更新面试评价表`;- 「飞书招聘」-「设置」-「面试轮次类型设置」-「启用面试轮次类型」开关关闭
    *
    * <p>示例值：
@@ -270,7 +270,7 @@ public class JobConfig {
     this.updateOptionList = builder.updateOptionList;
     /**
      * 面试评价表
-     * ID，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;-
+     * biz_id，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;-
      * `update_option_list`包含`更新面试评价表`;- 「飞书招聘」-「设置」-「面试轮次类型设置」-「启用面试轮次类型」开关关闭
      *
      * <p>示例值：
@@ -368,7 +368,7 @@ public class JobConfig {
 
     /**
      * 面试评价表
-     * ID，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;-
+     * biz_id，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;-
      * `update_option_list`包含`更新面试评价表`;- 「飞书招聘」-「设置」-「面试轮次类型设置」-「启用面试轮次类型」开关关闭
      *
      * <p>示例值：
@@ -496,7 +496,7 @@ public class JobConfig {
 
     /**
      * 面试评价表
-     * ID，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;-
+     * biz_id，可通过[获取面试评价表列表](https://open.feishu.cn/document/ukTMukTMukTM/uMzM1YjLzMTN24yMzUjN/hire-v1/interview_feedback_form/list)接口获取，当同时满足以下两个条件时，该参数必填：;-
      * `update_option_list`包含`更新面试评价表`;- 「飞书招聘」-「设置」-「面试轮次类型设置」-「启用面试轮次类型」开关关闭
      *
      * <p>示例值：

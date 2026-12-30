@@ -17,7 +17,7 @@ import com.google.gson.annotations.SerializedName;
 
 public class GetJobRespBody {
   /**
-   * 职位
+   * 职位数据
    *
    * <p>示例值：
    */

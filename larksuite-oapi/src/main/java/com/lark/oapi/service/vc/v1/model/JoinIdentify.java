@@ -20,7 +20,7 @@ public class JoinIdentify {
   /**
    * 会议号，用于定位需加入的目标会议。可通过会议创建接口或会议列表查询接口获取。
    *
-   * <p>示例值：MTG202405201030001
+   * <p>示例值：123456789
    */
   @SerializedName("meeting_no")
   private String meetingNo;
@@ -40,7 +40,7 @@ public class JoinIdentify {
     /**
      * 会议号，用于定位需加入的目标会议。可通过会议创建接口或会议列表查询接口获取。
      *
-     * <p>示例值：MTG202405201030001
+     * <p>示例值：123456789
      */
     this.meetingNo = builder.meetingNo;
   }
@@ -49,14 +49,14 @@ public class JoinIdentify {
     /**
      * 会议号，用于定位需加入的目标会议。可通过会议创建接口或会议列表查询接口获取。
      *
-     * <p>示例值：MTG202405201030001
+     * <p>示例值：123456789
      */
     private String meetingNo;
 
     /**
      * 会议号，用于定位需加入的目标会议。可通过会议创建接口或会议列表查询接口获取。
      *
-     * <p>示例值：MTG202405201030001
+     * <p>示例值：123456789
      *
      * @param meetingNo
      * @return

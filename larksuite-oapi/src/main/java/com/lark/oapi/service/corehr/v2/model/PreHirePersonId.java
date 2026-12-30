@@ -209,6 +209,54 @@ public class PreHirePersonId {
   @SerializedName("custom_fields")
   private CustomFieldData[] customFields;
 
+  /**
+   * 地址列表，lookup 字段同时返回 ID 和多语名称
+   *
+   * <p>示例值：
+   */
+  @SerializedName("addresses")
+  private PreHireAddressForAi[] addresses;
+
+  /**
+   * 教育经历列表，国家或地区同时返回 ID 和多语名称
+   *
+   * <p>示例值：
+   */
+  @SerializedName("educations")
+  private PreHireEducationForAi[] educations;
+
+  /**
+   * 工作履历列表
+   *
+   * <p>示例值：
+   */
+  @SerializedName("work_experiences")
+  private WorkExperienceInfo[] workExperiences;
+
+  /**
+   * 银行账户列表，银行、国家或地区及币种同时返回 ID 和多语名称
+   *
+   * <p>示例值：
+   */
+  @SerializedName("bank_accounts")
+  private PreHireBankAccountForAi[] bankAccounts;
+
+  /**
+   * 国家证件列表，国家或地区和证件类型同时返回 ID 和多语名称
+   *
+   * <p>示例值：
+   */
+  @SerializedName("national_ids")
+  private PreHireNationalIdForAi[] nationalIds;
+
+  /**
+   * 个人资料及带下载 token 的附件元信息
+   *
+   * <p>示例值：
+   */
+  @SerializedName("personal_profiles")
+  private PreHirePersonalProfileForAi[] personalProfiles;
+
   public I18n[] getPreferredNames() {
     return this.preferredNames;
   }
@@ -401,6 +449,54 @@ public class PreHirePersonId {
     this.customFields = customFields;
   }
 
+  public PreHireAddressForAi[] getAddresses() {
+    return this.addresses;
+  }
+
+  public void setAddresses(PreHireAddressForAi[] addresses) {
+    this.addresses = addresses;
+  }
+
+  public PreHireEducationForAi[] getEducations() {
+    return this.educations;
+  }
+
+  public void setEducations(PreHireEducationForAi[] educations) {
+    this.educations = educations;
+  }
+
+  public WorkExperienceInfo[] getWorkExperiences() {
+    return this.workExperiences;
+  }
+
+  public void setWorkExperiences(WorkExperienceInfo[] workExperiences) {
+    this.workExperiences = workExperiences;
+  }
+
+  public PreHireBankAccountForAi[] getBankAccounts() {
+    return this.bankAccounts;
+  }
+
+  public void setBankAccounts(PreHireBankAccountForAi[] bankAccounts) {
+    this.bankAccounts = bankAccounts;
+  }
+
+  public PreHireNationalIdForAi[] getNationalIds() {
+    return this.nationalIds;
+  }
+
+  public void setNationalIds(PreHireNationalIdForAi[] nationalIds) {
+    this.nationalIds = nationalIds;
+  }
+
+  public PreHirePersonalProfileForAi[] getPersonalProfiles() {
+    return this.personalProfiles;
+  }
+
+  public void setPersonalProfiles(PreHirePersonalProfileForAi[] personalProfiles) {
+    this.personalProfiles = personalProfiles;
+  }
+
   // builder 开始
   public PreHirePersonId() {}
 
@@ -549,6 +645,42 @@ public class PreHirePersonId {
      * <p>示例值：
      */
     this.customFields = builder.customFields;
+    /**
+     * 地址列表，lookup 字段同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     */
+    this.addresses = builder.addresses;
+    /**
+     * 教育经历列表，国家或地区同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     */
+    this.educations = builder.educations;
+    /**
+     * 工作履历列表
+     *
+     * <p>示例值：
+     */
+    this.workExperiences = builder.workExperiences;
+    /**
+     * 银行账户列表，银行、国家或地区及币种同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     */
+    this.bankAccounts = builder.bankAccounts;
+    /**
+     * 国家证件列表，国家或地区和证件类型同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     */
+    this.nationalIds = builder.nationalIds;
+    /**
+     * 个人资料及带下载 token 的附件元信息
+     *
+     * <p>示例值：
+     */
+    this.personalProfiles = builder.personalProfiles;
   }
 
   public static class Builder {
@@ -719,6 +851,48 @@ public class PreHirePersonId {
      * <p>示例值：
      */
     private CustomFieldData[] customFields;
+
+    /**
+     * 地址列表，lookup 字段同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     */
+    private PreHireAddressForAi[] addresses;
+
+    /**
+     * 教育经历列表，国家或地区同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     */
+    private PreHireEducationForAi[] educations;
+
+    /**
+     * 工作履历列表
+     *
+     * <p>示例值：
+     */
+    private WorkExperienceInfo[] workExperiences;
+
+    /**
+     * 银行账户列表，银行、国家或地区及币种同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     */
+    private PreHireBankAccountForAi[] bankAccounts;
+
+    /**
+     * 国家证件列表，国家或地区和证件类型同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     */
+    private PreHireNationalIdForAi[] nationalIds;
+
+    /**
+     * 个人资料及带下载 token 的附件元信息
+     *
+     * <p>示例值：
+     */
+    private PreHirePersonalProfileForAi[] personalProfiles;
 
     /**
      * 常用姓名
@@ -1029,6 +1203,84 @@ public class PreHirePersonId {
      */
     public Builder customFields(CustomFieldData[] customFields) {
       this.customFields = customFields;
+      return this;
+    }
+
+    /**
+     * 地址列表，lookup 字段同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     *
+     * @param addresses
+     * @return
+     */
+    public Builder addresses(PreHireAddressForAi[] addresses) {
+      this.addresses = addresses;
+      return this;
+    }
+
+    /**
+     * 教育经历列表，国家或地区同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     *
+     * @param educations
+     * @return
+     */
+    public Builder educations(PreHireEducationForAi[] educations) {
+      this.educations = educations;
+      return this;
+    }
+
+    /**
+     * 工作履历列表
+     *
+     * <p>示例值：
+     *
+     * @param workExperiences
+     * @return
+     */
+    public Builder workExperiences(WorkExperienceInfo[] workExperiences) {
+      this.workExperiences = workExperiences;
+      return this;
+    }
+
+    /**
+     * 银行账户列表，银行、国家或地区及币种同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     *
+     * @param bankAccounts
+     * @return
+     */
+    public Builder bankAccounts(PreHireBankAccountForAi[] bankAccounts) {
+      this.bankAccounts = bankAccounts;
+      return this;
+    }
+
+    /**
+     * 国家证件列表，国家或地区和证件类型同时返回 ID 和多语名称
+     *
+     * <p>示例值：
+     *
+     * @param nationalIds
+     * @return
+     */
+    public Builder nationalIds(PreHireNationalIdForAi[] nationalIds) {
+      this.nationalIds = nationalIds;
+      return this;
+    }
+
+    /**
+     * 个人资料及带下载 token 的附件元信息
+     *
+     * <p>示例值：
+     *
+     * @param personalProfiles
+     * @return
+     */
+    public Builder personalProfiles(PreHirePersonalProfileForAi[] personalProfiles) {
+      this.personalProfiles = personalProfiles;
       return this;
     }
 

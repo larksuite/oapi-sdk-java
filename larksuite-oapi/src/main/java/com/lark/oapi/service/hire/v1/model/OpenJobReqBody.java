@@ -22,7 +22,7 @@ public class OpenJobReqBody {
    * <p>示例值：1830259120000
    */
   @SerializedName("expiry_time")
-  private Integer expiryTime;
+  private Long expiryTime;
 
   /**
    * 是否长期有效;**可选值有**：;* `true`：长期有效;* `false`：指定到期日期
@@ -32,11 +32,11 @@ public class OpenJobReqBody {
   @SerializedName("is_never_expired")
   private Boolean isNeverExpired;
 
-  public Integer getExpiryTime() {
+  public Long getExpiryTime() {
     return this.expiryTime;
   }
 
-  public void setExpiryTime(Integer expiryTime) {
+  public void setExpiryTime(Long expiryTime) {
     this.expiryTime = expiryTime;
   }
 
@@ -72,7 +72,7 @@ public class OpenJobReqBody {
      *
      * <p>示例值：1830259120000
      */
-    private Integer expiryTime;
+    private Long expiryTime;
 
     /**
      * 是否长期有效;**可选值有**：;* `true`：长期有效;* `false`：指定到期日期
@@ -89,7 +89,7 @@ public class OpenJobReqBody {
      * @param expiryTime
      * @return
      */
-    public Builder expiryTime(Integer expiryTime) {
+    public Builder expiryTime(Long expiryTime) {
       this.expiryTime = expiryTime;
       return this;
     }

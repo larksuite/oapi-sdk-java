@@ -20,7 +20,7 @@ public class AiUsageDetail {
   /**
    * 实体类型
    *
-   * <p>示例值：
+   * <p>示例值：2
    */
   @SerializedName("entity_type")
   private Integer entityType;
@@ -56,6 +56,46 @@ public class AiUsageDetail {
    */
   @SerializedName("usage_value_feishu_aily_quota")
   private Double usageValueFeishuAilyQuota;
+
+  /**
+   * AI 月度额度消耗量
+   *
+   * <p>示例值：1
+   */
+  @SerializedName("usage_value_general_ai_plan_quota")
+  private Double usageValueGeneralAiPlanQuota;
+
+  /**
+   * 豆包团队版付费额度消耗量
+   *
+   * <p>示例值：1
+   */
+  @SerializedName("usage_value_doubao_team_subscription_quota")
+  private Double usageValueDoubaoTeamSubscriptionQuota;
+
+  /**
+   * 豆包团队版赠送额度消耗量
+   *
+   * <p>示例值：1
+   */
+  @SerializedName("usage_value_doubao_team_gift_quota")
+  private Double usageValueDoubaoTeamGiftQuota;
+
+  /**
+   * 豆包团队版专属扩容包消耗量
+   *
+   * <p>示例值：1
+   */
+  @SerializedName("usage_value_doubao_team_upgrade_quota")
+  private Double usageValueDoubaoTeamUpgradeQuota;
+
+  /**
+   * 豆包通用额度
+   *
+   * <p>示例值：1
+   */
+  @SerializedName("usage_value_doubao_ai_trial_quota")
+  private Double usageValueDoubaoAiTrialQuota;
 
   public Integer getEntityType() {
     return this.entityType;
@@ -97,6 +137,47 @@ public class AiUsageDetail {
     this.usageValueFeishuAilyQuota = usageValueFeishuAilyQuota;
   }
 
+  public Double getUsageValueGeneralAiPlanQuota() {
+    return this.usageValueGeneralAiPlanQuota;
+  }
+
+  public void setUsageValueGeneralAiPlanQuota(Double usageValueGeneralAiPlanQuota) {
+    this.usageValueGeneralAiPlanQuota = usageValueGeneralAiPlanQuota;
+  }
+
+  public Double getUsageValueDoubaoTeamSubscriptionQuota() {
+    return this.usageValueDoubaoTeamSubscriptionQuota;
+  }
+
+  public void setUsageValueDoubaoTeamSubscriptionQuota(
+      Double usageValueDoubaoTeamSubscriptionQuota) {
+    this.usageValueDoubaoTeamSubscriptionQuota = usageValueDoubaoTeamSubscriptionQuota;
+  }
+
+  public Double getUsageValueDoubaoTeamGiftQuota() {
+    return this.usageValueDoubaoTeamGiftQuota;
+  }
+
+  public void setUsageValueDoubaoTeamGiftQuota(Double usageValueDoubaoTeamGiftQuota) {
+    this.usageValueDoubaoTeamGiftQuota = usageValueDoubaoTeamGiftQuota;
+  }
+
+  public Double getUsageValueDoubaoTeamUpgradeQuota() {
+    return this.usageValueDoubaoTeamUpgradeQuota;
+  }
+
+  public void setUsageValueDoubaoTeamUpgradeQuota(Double usageValueDoubaoTeamUpgradeQuota) {
+    this.usageValueDoubaoTeamUpgradeQuota = usageValueDoubaoTeamUpgradeQuota;
+  }
+
+  public Double getUsageValueDoubaoAiTrialQuota() {
+    return this.usageValueDoubaoAiTrialQuota;
+  }
+
+  public void setUsageValueDoubaoAiTrialQuota(Double usageValueDoubaoAiTrialQuota) {
+    this.usageValueDoubaoAiTrialQuota = usageValueDoubaoAiTrialQuota;
+  }
+
   // builder 开始
   public AiUsageDetail() {}
 
@@ -104,7 +185,7 @@ public class AiUsageDetail {
     /**
      * 实体类型
      *
-     * <p>示例值：
+     * <p>示例值：2
      */
     this.entityType = builder.entityType;
     /**
@@ -131,13 +212,43 @@ public class AiUsageDetail {
      * <p>示例值：1
      */
     this.usageValueFeishuAilyQuota = builder.usageValueFeishuAilyQuota;
+    /**
+     * AI 月度额度消耗量
+     *
+     * <p>示例值：1
+     */
+    this.usageValueGeneralAiPlanQuota = builder.usageValueGeneralAiPlanQuota;
+    /**
+     * 豆包团队版付费额度消耗量
+     *
+     * <p>示例值：1
+     */
+    this.usageValueDoubaoTeamSubscriptionQuota = builder.usageValueDoubaoTeamSubscriptionQuota;
+    /**
+     * 豆包团队版赠送额度消耗量
+     *
+     * <p>示例值：1
+     */
+    this.usageValueDoubaoTeamGiftQuota = builder.usageValueDoubaoTeamGiftQuota;
+    /**
+     * 豆包团队版专属扩容包消耗量
+     *
+     * <p>示例值：1
+     */
+    this.usageValueDoubaoTeamUpgradeQuota = builder.usageValueDoubaoTeamUpgradeQuota;
+    /**
+     * 豆包通用额度
+     *
+     * <p>示例值：1
+     */
+    this.usageValueDoubaoAiTrialQuota = builder.usageValueDoubaoAiTrialQuota;
   }
 
   public static class Builder {
     /**
      * 实体类型
      *
-     * <p>示例值：
+     * <p>示例值：2
      */
     private Integer entityType;
 
@@ -170,9 +281,44 @@ public class AiUsageDetail {
     private Double usageValueFeishuAilyQuota;
 
     /**
+     * AI 月度额度消耗量
+     *
+     * <p>示例值：1
+     */
+    private Double usageValueGeneralAiPlanQuota;
+
+    /**
+     * 豆包团队版付费额度消耗量
+     *
+     * <p>示例值：1
+     */
+    private Double usageValueDoubaoTeamSubscriptionQuota;
+
+    /**
+     * 豆包团队版赠送额度消耗量
+     *
+     * <p>示例值：1
+     */
+    private Double usageValueDoubaoTeamGiftQuota;
+
+    /**
+     * 豆包团队版专属扩容包消耗量
+     *
+     * <p>示例值：1
+     */
+    private Double usageValueDoubaoTeamUpgradeQuota;
+
+    /**
+     * 豆包通用额度
+     *
+     * <p>示例值：1
+     */
+    private Double usageValueDoubaoAiTrialQuota;
+
+    /**
      * 实体类型
      *
-     * <p>示例值：
+     * <p>示例值：2
      *
      * @param entityType
      * @return
@@ -185,7 +331,7 @@ public class AiUsageDetail {
     /**
      * 实体类型
      *
-     * <p>示例值：
+     * <p>示例值：2
      *
      * @param entityType {@link com.lark.oapi.service.admin.v1.enums.AiUsageDetailEntityTypeEnum}
      * @return
@@ -245,6 +391,72 @@ public class AiUsageDetail {
      */
     public Builder usageValueFeishuAilyQuota(Double usageValueFeishuAilyQuota) {
       this.usageValueFeishuAilyQuota = usageValueFeishuAilyQuota;
+      return this;
+    }
+
+    /**
+     * AI 月度额度消耗量
+     *
+     * <p>示例值：1
+     *
+     * @param usageValueGeneralAiPlanQuota
+     * @return
+     */
+    public Builder usageValueGeneralAiPlanQuota(Double usageValueGeneralAiPlanQuota) {
+      this.usageValueGeneralAiPlanQuota = usageValueGeneralAiPlanQuota;
+      return this;
+    }
+
+    /**
+     * 豆包团队版付费额度消耗量
+     *
+     * <p>示例值：1
+     *
+     * @param usageValueDoubaoTeamSubscriptionQuota
+     * @return
+     */
+    public Builder usageValueDoubaoTeamSubscriptionQuota(
+        Double usageValueDoubaoTeamSubscriptionQuota) {
+      this.usageValueDoubaoTeamSubscriptionQuota = usageValueDoubaoTeamSubscriptionQuota;
+      return this;
+    }
+
+    /**
+     * 豆包团队版赠送额度消耗量
+     *
+     * <p>示例值：1
+     *
+     * @param usageValueDoubaoTeamGiftQuota
+     * @return
+     */
+    public Builder usageValueDoubaoTeamGiftQuota(Double usageValueDoubaoTeamGiftQuota) {
+      this.usageValueDoubaoTeamGiftQuota = usageValueDoubaoTeamGiftQuota;
+      return this;
+    }
+
+    /**
+     * 豆包团队版专属扩容包消耗量
+     *
+     * <p>示例值：1
+     *
+     * @param usageValueDoubaoTeamUpgradeQuota
+     * @return
+     */
+    public Builder usageValueDoubaoTeamUpgradeQuota(Double usageValueDoubaoTeamUpgradeQuota) {
+      this.usageValueDoubaoTeamUpgradeQuota = usageValueDoubaoTeamUpgradeQuota;
+      return this;
+    }
+
+    /**
+     * 豆包通用额度
+     *
+     * <p>示例值：1
+     *
+     * @param usageValueDoubaoAiTrialQuota
+     * @return
+     */
+    public Builder usageValueDoubaoAiTrialQuota(Double usageValueDoubaoAiTrialQuota) {
+      this.usageValueDoubaoAiTrialQuota = usageValueDoubaoAiTrialQuota;
       return this;
     }
 

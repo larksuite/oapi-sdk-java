@@ -551,7 +551,7 @@ public class Message {
             reqOptions,
             "POST",
             "/open-apis/im/v1/messages/merge_forward",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -597,7 +597,7 @@ public class Message {
             reqOptions,
             "POST",
             "/open-apis/im/v1/messages/merge_forward",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -854,7 +854,7 @@ public class Message {
             reqOptions,
             "GET",
             "/open-apis/im/v1/messages/:message_id/read_users",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -905,7 +905,7 @@ public class Message {
             reqOptions,
             "GET",
             "/open-apis/im/v1/messages/:message_id/read_users",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1060,7 +1060,7 @@ public class Message {
             reqOptions,
             "POST",
             "/open-apis/im/v1/messages/search",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1105,7 +1105,7 @@ public class Message {
             reqOptions,
             "POST",
             "/open-apis/im/v1/messages/search",
-            Sets.newHashSet(AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1153,7 +1153,7 @@ public class Message {
             reqOptions,
             "PUT",
             "/open-apis/im/v1/messages/:message_id",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -1198,7 +1198,7 @@ public class Message {
             reqOptions,
             "PUT",
             "/open-apis/im/v1/messages/:message_id",
-            Sets.newHashSet(AccessTokenType.Tenant),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

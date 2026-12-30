@@ -121,6 +121,14 @@ public class DocFilter {
   @SerializedName("original_creator_ids")
   private String[] originalCreatorIds;
 
+  /**
+   * 文档密级ID列表
+   *
+   * <p>示例值：
+   */
+  @SerializedName("secure_label_ids")
+  private String[] secureLabelIds;
+
   public String[] getCreatorIds() {
     return this.creatorIds;
   }
@@ -225,6 +233,14 @@ public class DocFilter {
     this.originalCreatorIds = originalCreatorIds;
   }
 
+  public String[] getSecureLabelIds() {
+    return this.secureLabelIds;
+  }
+
+  public void setSecureLabelIds(String[] secureLabelIds) {
+    this.secureLabelIds = secureLabelIds;
+  }
+
   // builder 开始
   public DocFilter() {}
 
@@ -307,6 +323,12 @@ public class DocFilter {
      * <p>示例值：
      */
     this.originalCreatorIds = builder.originalCreatorIds;
+    /**
+     * 文档密级ID列表
+     *
+     * <p>示例值：
+     */
+    this.secureLabelIds = builder.secureLabelIds;
   }
 
   public static class Builder {
@@ -400,6 +422,13 @@ public class DocFilter {
      * <p>示例值：
      */
     private String[] originalCreatorIds;
+
+    /**
+     * 文档密级ID列表
+     *
+     * <p>示例值：
+     */
+    private String[] secureLabelIds;
 
     /**
      * 文档所有者OpenID
@@ -580,6 +609,19 @@ public class DocFilter {
      */
     public Builder originalCreatorIds(String[] originalCreatorIds) {
       this.originalCreatorIds = originalCreatorIds;
+      return this;
+    }
+
+    /**
+     * 文档密级ID列表
+     *
+     * <p>示例值：
+     *
+     * @param secureLabelIds
+     * @return
+     */
+    public Builder secureLabelIds(String[] secureLabelIds) {
+      this.secureLabelIds = secureLabelIds;
       return this;
     }
 

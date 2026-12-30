@@ -20,7 +20,7 @@ public class AttachmentDownloadFailedReason {
   /**
    * 附件 ID
    *
-   * <p>示例值：YQqYbQHoQoDqXjxWKhJbo8Gicjf
+   * <p>示例值：ZQqYbQHoQoDqXjxWKhJbo8Gicjf
    */
   @SerializedName("attachment_id")
   private String attachmentId;
@@ -56,7 +56,7 @@ public class AttachmentDownloadFailedReason {
     /**
      * 附件 ID
      *
-     * <p>示例值：YQqYbQHoQoDqXjxWKhJbo8Gicjf
+     * <p>示例值：ZQqYbQHoQoDqXjxWKhJbo8Gicjf
      */
     this.attachmentId = builder.attachmentId;
     /**
@@ -71,7 +71,7 @@ public class AttachmentDownloadFailedReason {
     /**
      * 附件 ID
      *
-     * <p>示例值：YQqYbQHoQoDqXjxWKhJbo8Gicjf
+     * <p>示例值：ZQqYbQHoQoDqXjxWKhJbo8Gicjf
      */
     private String attachmentId;
 
@@ -85,7 +85,7 @@ public class AttachmentDownloadFailedReason {
     /**
      * 附件 ID
      *
-     * <p>示例值：YQqYbQHoQoDqXjxWKhJbo8Gicjf
+     * <p>示例值：ZQqYbQHoQoDqXjxWKhJbo8Gicjf
      *
      * @param attachmentId
      * @return

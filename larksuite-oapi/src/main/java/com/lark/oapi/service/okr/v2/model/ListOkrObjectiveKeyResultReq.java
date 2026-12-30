@@ -55,6 +55,15 @@ public class ListOkrObjectiveKeyResultReq {
   @SerializedName("department_id_type")
   private String departmentIdType;
 
+  /**
+   * 是否优先获取草稿态关键结果内容
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("prefer_draft")
+  private Boolean preferDraft;
+
   public Integer getPageSize() {
     return this.pageSize;
   }
@@ -85,6 +94,14 @@ public class ListOkrObjectiveKeyResultReq {
 
   public void setDepartmentIdType(String departmentIdType) {
     this.departmentIdType = departmentIdType;
+  }
+
+  public Boolean getPreferDraft() {
+    return this.preferDraft;
+  }
+
+  public void setPreferDraft(Boolean preferDraft) {
+    this.preferDraft = preferDraft;
   }
 
   /**
@@ -133,6 +150,12 @@ public class ListOkrObjectiveKeyResultReq {
      */
     this.departmentIdType = builder.departmentIdType;
     /**
+     * 是否优先获取草稿态关键结果内容
+     *
+     * <p>示例值：
+     */
+    this.preferDraft = builder.preferDraft;
+    /**
      * 目标 ID。ID 类型必须与 user_id_type 参数的取值保持一致。获取方式：调用「获取用户 OKR 周期内的目标」接口。
      *
      * <p>示例值：7342342398472398473
@@ -147,6 +170,7 @@ public class ListOkrObjectiveKeyResultReq {
     // 获取查询结果
     private String userIdType; // 此次调用中使用的用户 ID 的类型
     private String departmentIdType; // 此次调用中使用的部门 ID 的类型
+    private Boolean preferDraft; // 是否优先获取草稿态关键结果内容
 
     /**
      * 分页大小，最大 100
@@ -228,6 +252,19 @@ public class ListOkrObjectiveKeyResultReq {
         com.lark.oapi.service.okr.v2.enums.ListOkrObjectiveKeyResultDepartmentIdTypeEnum
             departmentIdType) {
       this.departmentIdType = departmentIdType.getValue();
+      return this;
+    }
+
+    /**
+     * 是否优先获取草稿态关键结果内容
+     *
+     * <p>示例值：
+     *
+     * @param preferDraft
+     * @return
+     */
+    public Builder preferDraft(Boolean preferDraft) {
+      this.preferDraft = preferDraft;
       return this;
     }
 

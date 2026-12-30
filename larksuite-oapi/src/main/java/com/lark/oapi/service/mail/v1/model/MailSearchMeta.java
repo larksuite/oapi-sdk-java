@@ -57,6 +57,14 @@ public class MailSearchMeta {
   @SerializedName("from")
   private MailAddress from;
 
+  /**
+   * 邮件链接
+   *
+   * <p>示例值：https://applink.xxx
+   */
+  @SerializedName("app_link")
+  private String appLink;
+
   public String getTitle() {
     return this.title;
   }
@@ -97,6 +105,14 @@ public class MailSearchMeta {
     this.from = from;
   }
 
+  public String getAppLink() {
+    return this.appLink;
+  }
+
+  public void setAppLink(String appLink) {
+    this.appLink = appLink;
+  }
+
   // builder 开始
   public MailSearchMeta() {}
 
@@ -131,6 +147,12 @@ public class MailSearchMeta {
      * <p>示例值：
      */
     this.from = builder.from;
+    /**
+     * 邮件链接
+     *
+     * <p>示例值：https://applink.xxx
+     */
+    this.appLink = builder.appLink;
   }
 
   public static class Builder {
@@ -168,6 +190,13 @@ public class MailSearchMeta {
      * <p>示例值：
      */
     private MailAddress from;
+
+    /**
+     * 邮件链接
+     *
+     * <p>示例值：https://applink.xxx
+     */
+    private String appLink;
 
     /**
      * 邮件主题
@@ -231,6 +260,19 @@ public class MailSearchMeta {
      */
     public Builder from(MailAddress from) {
       this.from = from;
+      return this;
+    }
+
+    /**
+     * 邮件链接
+     *
+     * <p>示例值：https://applink.xxx
+     *
+     * @param appLink
+     * @return
+     */
+    public Builder appLink(String appLink) {
+      this.appLink = appLink;
       return this;
     }
 

@@ -17,27 +17,34 @@ import com.google.gson.annotations.SerializedName;
 import com.lark.oapi.service.corehr.v2.enums.*;
 
 public class EmailForUpdate {
-  /** 示例值： */
+  /**
+   * 邮箱地址
+   *
+   * <p>示例值：1234567@bytedance.com
+   */
   @SerializedName("email")
   private String email;
 
   /**
-   * 是否为主要邮箱，若有多个邮箱，只能有一个邮箱的「is_primary」为true
+   * 是否为主要邮箱,若有多个邮箱，只能有一个邮箱的「is_primary」为true
    *
-   * <p>示例值：
+   * <p>示例值：true
    */
   @SerializedName("is_primary")
   private Boolean isPrimary;
 
-  /** 示例值： */
+  /**
+   * 是否为公开邮箱
+   *
+   * <p>示例值：true
+   */
   @SerializedName("is_public")
   private Boolean isPublic;
 
   /**
-   * 邮箱用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-   * object_api_name：email;- custom_api_name：email_usage
+   * 邮箱用途，枚举值可通过文档【飞书人事枚举常量】邮箱用途（email_usage）枚举定义获得
    *
-   * <p>示例值：
+   * <p>示例值：work
    */
   @SerializedName("email_usage")
   private String emailUsage;
@@ -78,49 +85,65 @@ public class EmailForUpdate {
   public EmailForUpdate() {}
 
   public EmailForUpdate(Builder builder) {
-    /** 示例值： */
+    /**
+     * 邮箱地址
+     *
+     * <p>示例值：1234567@bytedance.com
+     */
     this.email = builder.email;
     /**
-     * 是否为主要邮箱，若有多个邮箱，只能有一个邮箱的「is_primary」为true
+     * 是否为主要邮箱,若有多个邮箱，只能有一个邮箱的「is_primary」为true
      *
-     * <p>示例值：
+     * <p>示例值：true
      */
     this.isPrimary = builder.isPrimary;
-    /** 示例值： */
+    /**
+     * 是否为公开邮箱
+     *
+     * <p>示例值：true
+     */
     this.isPublic = builder.isPublic;
     /**
-     * 邮箱用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：email;- custom_api_name：email_usage
+     * 邮箱用途，枚举值可通过文档【飞书人事枚举常量】邮箱用途（email_usage）枚举定义获得
      *
-     * <p>示例值：
+     * <p>示例值：work
      */
     this.emailUsage = builder.emailUsage;
   }
 
   public static class Builder {
-    /** 示例值： */
+    /**
+     * 邮箱地址
+     *
+     * <p>示例值：1234567@bytedance.com
+     */
     private String email;
 
     /**
-     * 是否为主要邮箱，若有多个邮箱，只能有一个邮箱的「is_primary」为true
+     * 是否为主要邮箱,若有多个邮箱，只能有一个邮箱的「is_primary」为true
      *
-     * <p>示例值：
+     * <p>示例值：true
      */
     private Boolean isPrimary;
 
-    /** 示例值： */
+    /**
+     * 是否为公开邮箱
+     *
+     * <p>示例值：true
+     */
     private Boolean isPublic;
 
     /**
-     * 邮箱用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：email;- custom_api_name：email_usage
+     * 邮箱用途，枚举值可通过文档【飞书人事枚举常量】邮箱用途（email_usage）枚举定义获得
      *
-     * <p>示例值：
+     * <p>示例值：work
      */
     private String emailUsage;
 
     /**
-     * 示例值：
+     * 邮箱地址
+     *
+     * <p>示例值：1234567@bytedance.com
      *
      * @param email
      * @return
@@ -131,9 +154,9 @@ public class EmailForUpdate {
     }
 
     /**
-     * 是否为主要邮箱，若有多个邮箱，只能有一个邮箱的「is_primary」为true
+     * 是否为主要邮箱,若有多个邮箱，只能有一个邮箱的「is_primary」为true
      *
-     * <p>示例值：
+     * <p>示例值：true
      *
      * @param isPrimary
      * @return
@@ -144,7 +167,9 @@ public class EmailForUpdate {
     }
 
     /**
-     * 示例值：
+     * 是否为公开邮箱
+     *
+     * <p>示例值：true
      *
      * @param isPublic
      * @return
@@ -155,10 +180,9 @@ public class EmailForUpdate {
     }
 
     /**
-     * 邮箱用途，枚举值可查询[获取字段详情](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/corehr-v1/custom_field/get_by_param)接口获取，按如下参数查询即可：;-
-     * object_api_name：email;- custom_api_name：email_usage
+     * 邮箱用途，枚举值可通过文档【飞书人事枚举常量】邮箱用途（email_usage）枚举定义获得
      *
-     * <p>示例值：
+     * <p>示例值：work
      *
      * @param emailUsage
      * @return

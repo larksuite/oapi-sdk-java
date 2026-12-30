@@ -82,6 +82,15 @@ public class ListTaskReq {
   private String endTimestamp;
 
   /**
+   * 搜索关键词
+   *
+   * <p>示例值：
+   */
+  @Query
+  @SerializedName("keyword")
+  private String keyword;
+
+  /**
    * 此次调用中使用的用户ID的类型
    *
    * <p>示例值：
@@ -146,6 +155,14 @@ public class ListTaskReq {
     this.endTimestamp = endTimestamp;
   }
 
+  public String getKeyword() {
+    return this.keyword;
+  }
+
+  public void setKeyword(String keyword) {
+    this.keyword = keyword;
+  }
+
   public String getUserIdType() {
     return this.userIdType;
   }
@@ -201,6 +218,12 @@ public class ListTaskReq {
      */
     this.endTimestamp = builder.endTimestamp;
     /**
+     * 搜索关键词
+     *
+     * <p>示例值：
+     */
+    this.keyword = builder.keyword;
+    /**
      * 此次调用中使用的用户ID的类型
      *
      * <p>示例值：
@@ -218,6 +241,7 @@ public class ListTaskReq {
     private String definitionCode; // 审批定义 Code （与approval_code是同一概念，与响应值中definition_code对应）
     private String startTimestamp; // 按时间查询任务，时间范围的开始区间时间戳，精确到秒
     private String endTimestamp; // 按时间查询任务，时间范围的结束区间时间戳，精确到秒
+    private String keyword; // 搜索关键词
     private String userIdType; // 此次调用中使用的用户ID的类型
 
     /**
@@ -334,6 +358,19 @@ public class ListTaskReq {
      */
     public Builder endTimestamp(String endTimestamp) {
       this.endTimestamp = endTimestamp;
+      return this;
+    }
+
+    /**
+     * 搜索关键词
+     *
+     * <p>示例值：
+     *
+     * @param keyword
+     * @return
+     */
+    public Builder keyword(String keyword) {
+      this.keyword = keyword;
       return this;
     }
 

@@ -55,6 +55,15 @@ public class FilterDepartmentReq {
   @SerializedName("tenant_id")
   private String tenantId;
 
+  /**
+   * 查询结果是否包含智能体员工部门
+   *
+   * <p>示例值：false
+   */
+  @Query
+  @SerializedName("with_agent_department")
+  private Boolean withAgentDepartment;
+
   public String getEmployeeIdType() {
     return this.employeeIdType;
   }
@@ -85,6 +94,14 @@ public class FilterDepartmentReq {
 
   public void setTenantId(String tenantId) {
     this.tenantId = tenantId;
+  }
+
+  public Boolean getWithAgentDepartment() {
+    return this.withAgentDepartment;
+  }
+
+  public void setWithAgentDepartment(Boolean withAgentDepartment) {
+    this.withAgentDepartment = withAgentDepartment;
   }
 
   @Body private FilterDepartmentReqBody body;
@@ -125,6 +142,12 @@ public class FilterDepartmentReq {
      * <p>示例值：1
      */
     this.tenantId = builder.tenantId;
+    /**
+     * 查询结果是否包含智能体员工部门
+     *
+     * <p>示例值：false
+     */
+    this.withAgentDepartment = builder.withAgentDepartment;
     this.body = builder.body;
   }
 
@@ -133,6 +156,7 @@ public class FilterDepartmentReq {
     private String departmentIdType; // 此次调用中使用的部门ID的类型
     private Boolean isAdminRole; // adminRole鉴权
     private String tenantId; // 租户ID
+    private Boolean withAgentDepartment; // 查询结果是否包含智能体员工部门
 
     /**
      * 此次调用中使用的用户ID的类型
@@ -215,6 +239,19 @@ public class FilterDepartmentReq {
      */
     public Builder tenantId(String tenantId) {
       this.tenantId = tenantId;
+      return this;
+    }
+
+    /**
+     * 查询结果是否包含智能体员工部门
+     *
+     * <p>示例值：false
+     *
+     * @param withAgentDepartment
+     * @return
+     */
+    public Builder withAgentDepartment(Boolean withAgentDepartment) {
+      this.withAgentDepartment = withAgentDepartment;
       return this;
     }
 

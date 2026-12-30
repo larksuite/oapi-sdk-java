@@ -63,7 +63,7 @@ public class TaskSubtask {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/subtasks",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -112,7 +112,7 @@ public class TaskSubtask {
             reqOptions,
             "POST",
             "/open-apis/task/v2/tasks/:task_guid/subtasks",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -164,7 +164,7 @@ public class TaskSubtask {
             reqOptions,
             "GET",
             "/open-apis/task/v2/tasks/:task_guid/subtasks",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化
@@ -213,7 +213,7 @@ public class TaskSubtask {
             reqOptions,
             "GET",
             "/open-apis/task/v2/tasks/:task_guid/subtasks",
-            Sets.newHashSet(AccessTokenType.Tenant, AccessTokenType.User),
+            Sets.newHashSet(AccessTokenType.User, AccessTokenType.Tenant),
             req);
 
     // 反序列化

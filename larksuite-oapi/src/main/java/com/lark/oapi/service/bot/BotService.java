@@ -13,14 +13,22 @@
 package com.lark.oapi.service.bot;
 
 import com.lark.oapi.core.Config;
+import com.lark.oapi.service.bot.v3.V3;
+import com.lark.oapi.service.bot.v3.model.*;
 import com.lark.oapi.service.bot.v4.V4;
 import com.lark.oapi.service.bot.v4.model.*;
 
 public class BotService {
+  private final V3 v3;
   private final V4 v4;
 
   public BotService(Config config) {
+    this.v3 = new V3(config);
     this.v4 = new V4(config);
+  }
+
+  public V3 v3() {
+    return v3;
   }
 
   public V4 v4() {

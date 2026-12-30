@@ -27,7 +27,10 @@ public enum BatchCreatePermissionMemberTokenTypeV2Enum {
   MINDNOTE("mindnote"), // 思维笔记
   MINUTES("minutes"), // 妙记。目前妙记还不支持 full_access 权限角色
   SLIDES("slides"), // 幻灯片
-  APPS("apps"), // 妙搭应用
+  WHITEBOARD("whiteboard"), // 画板
+  APPS("apps"), // 妙搭创意模式
+  MIAODA_APPS("miaoda_apps"), // 妙搭应用开发
+  HTML("html"), // HTML 网页
   ;
   private String value;
 
