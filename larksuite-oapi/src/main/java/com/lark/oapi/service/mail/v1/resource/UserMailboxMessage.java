@@ -827,6 +827,100 @@ public class UserMailboxMessage {
   }
 
   /**
+   * 回复邮件，回复某一封邮件
+   *
+   * <p>回复邮件时使用 base64url 编码。与普通 base64 的区别是将「+/」替换为「-_」。;对于 Golang 使用
+   * base64.URLEncoding。;;该接口基于单个用户加锁，只能串行调用 ;
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=reply_message&project=mail&resource=user_mailbox.message&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=reply_message&project=mail&resource=user_mailbox.message&version=v1</a>
+   * ;
+   */
+  public ReplyMessageUserMailboxMessageResp replyMessage(
+      ReplyMessageUserMailboxMessageReq req, RequestOptions reqOptions) throws Exception {
+    // 请求参数选项
+    if (reqOptions == null) {
+      reqOptions = new RequestOptions();
+    }
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/messages/:message_id/reply",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    ReplyMessageUserMailboxMessageResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, ReplyMessageUserMailboxMessageResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/messages/:message_id/reply",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
+   * 回复邮件，回复某一封邮件
+   *
+   * <p>回复邮件时使用 base64url 编码。与普通 base64 的区别是将「+/」替换为「-_」。;对于 Golang 使用
+   * base64.URLEncoding。;;该接口基于单个用户加锁，只能串行调用 ;
+   *
+   * <p>官网API文档链接:<a
+   * href="https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=reply_message&project=mail&resource=user_mailbox.message&version=v1">https://open.feishu.cn/api-explorer?from=op_doc_tab&apiName=reply_message&project=mail&resource=user_mailbox.message&version=v1</a>
+   * ;
+   */
+  public ReplyMessageUserMailboxMessageResp replyMessage(ReplyMessageUserMailboxMessageReq req)
+      throws Exception {
+    // 请求参数选项
+    RequestOptions reqOptions = new RequestOptions();
+
+    // 发起请求
+    RawResponse httpResponse =
+        Transport.send(
+            config,
+            reqOptions,
+            "POST",
+            "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/messages/:message_id/reply",
+            Sets.newHashSet(AccessTokenType.User),
+            req);
+
+    // 反序列化
+    ReplyMessageUserMailboxMessageResp resp =
+        UnmarshalRespUtil.unmarshalResp(httpResponse, ReplyMessageUserMailboxMessageResp.class);
+    if (resp == null) {
+      log.error(
+          String.format(
+              "%s,callError,req=%s,respHeader=%s,respStatusCode=%s,respBody=%s,",
+              "/open-apis/mail/v1/user_mailboxes/:user_mailbox_id/messages/:message_id/reply",
+              Jsons.DEFAULT.toJson(req),
+              Jsons.DEFAULT.toJson(httpResponse.getHeaders()),
+              httpResponse.getStatusCode(),
+              new String(httpResponse.getBody(), StandardCharsets.UTF_8)));
+      throw new IllegalArgumentException("The result returned by the server is illegal");
+    }
+
+    resp.setRawResponse(httpResponse);
+    resp.setRequest(req);
+
+    return resp;
+  }
+
+  /**
    * 发送邮件，发送邮件
    *
    * <p>该接口基于单个用户加锁，只能串行调用;;发送邮件使用 base64url 编码。与普通 base64 的区别是将「+/」替换为「-_」。;对于 Golang 使用
